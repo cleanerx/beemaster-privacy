@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacybeleid | Beemaster</title>
+    <style>
+:root {
+  --honey-gold: #E9CF00;
+  --honey-accent: #FFB300;
+  --honey-cream: #FFF8E1;
+  --honey-light: #FFEBB4;
+  --honey-brown: #4D3B13;
+  --honey-brown-very-light: #F5F0E6;
+  --hive-brown: #8D6E63;
+  --status-active: #4CAF50;
+  --status-critical: #FF5722;
+  --surface: #FFFFFF;
+  --line: #E8E0D2;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--honey-brown);
+  background-color: var(--honey-cream);
+  background-image: radial-gradient(circle at 50% 0, #FFFDF5 0%, var(--honey-cream) 55%);
+  min-height: 100vh;
+}
+.container { max-width: 900px; margin: 0 auto; padding: 1.5rem 1.25rem 0; }
+header {
+  background: var(--honey-gold);
+  color: var(--honey-brown);
+  border-radius: var(--radius-lg);
+  border-bottom: 4px solid var(--honey-accent);
+  box-shadow: 0 4px 16px rgba(77, 59, 19, .16);
+  padding: 2rem 1.5rem 1.75rem;
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+.brand-mark { width: 72px; height: 72px; margin: 0 auto .9rem; }
+.brand-mark svg { display: block; width: 100%; height: 100%; border-radius: 18px; box-shadow: 0 2px 8px rgba(77, 59, 19, .28); }
+.app-name { margin: 0 0 .35rem; font-size: 2.1rem; font-weight: 800; letter-spacing: -.02em; color: var(--honey-brown); }
+.app-name span { color: var(--honey-brown); }
+.subtitle { margin: 0; font-size: 1.05rem; font-weight: 500; color: var(--honey-brown); }
+.last-updated { margin: .6rem 0 0; font-size: .9rem; font-weight: 500; color: var(--honey-brown); }
+.bee-icon { font-size: 3rem; margin-bottom: 1rem; }
+.lang-switch { margin: 0 0 1rem; text-align: right; font-size: .9rem; color: var(--honey-brown); }
+.lang-switch a { color: var(--honey-brown); font-weight: 600; text-decoration: underline; text-decoration-color: var(--honey-accent); text-underline-offset: 2px; }
+.lang-switch a.active { background: var(--honey-light); border-radius: var(--radius-pill); padding: .05rem .55rem; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 0 0 1.75rem; }
+nav a { display: inline-block; padding: .6rem 1.15rem; border-radius: var(--radius-pill); border: 2px solid var(--honey-gold); background: var(--surface); color: var(--honey-brown); font-weight: 600; text-decoration: none; }
+nav a:hover { background: var(--honey-light); }
+nav a.active { background: var(--honey-gold); border-color: var(--honey-gold); }
+main { background: var(--surface); border: 1px solid var(--honey-brown-very-light); border-radius: var(--radius-lg); box-shadow: 0 6px 24px rgba(77, 59, 19, .10); padding: 2.25rem; overflow-wrap: anywhere; }
+main > :first-child { margin-top: 0; }
+h1 { margin: 0 0 1.25rem; padding-bottom: .6rem; border-bottom: 3px solid var(--honey-gold); color: var(--honey-brown); font-size: 1.75rem; line-height: 1.3; }
+h2 { margin: 2rem 0 .75rem; color: var(--honey-brown); font-size: 1.3rem; line-height: 1.35; }
+h3 { margin: 1.5rem 0 .5rem; padding-left: .6rem; border-left: 4px solid var(--honey-accent); color: var(--honey-brown); font-size: 1.08rem; }
+p { margin: 0 0 .9rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.5rem; }
+li { margin-bottom: .4rem; }
+a { color: var(--honey-brown); text-decoration: underline; text-decoration-color: var(--honey-accent); text-underline-offset: 2px; }
+a:hover { background: var(--honey-light); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--honey-accent); outline-offset: 2px; }
+code { background: var(--honey-brown-very-light); border-radius: 6px; padding: .1em .35em; font-size: .92em; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 1.75rem 0; }
+.highlight, .warning, .success { margin: 1.25rem 0; padding: 1rem 1.25rem; border-radius: var(--radius-md); border-left: 4px solid var(--honey-gold); background: var(--honey-cream); }
+.highlight { background: #FFFBEB; }
+.warning { border-left-color: var(--status-critical); background: #FFF4F1; }
+.success { border-left-color: var(--status-active); background: #F3F9F0; }
+.highlight > :last-child, .warning > :last-child, .success > :last-child { margin-bottom: 0; }
+.data-table { width: 100%; margin: 1.25rem 0; border-collapse: collapse; font-size: .95rem; }
+.data-table th, .data-table td { padding: .7rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.data-table th { background: var(--honey-gold); color: var(--honey-brown); font-weight: 700; }
+.data-table tr:nth-child(even) td { background: #FDFBF4; }
+.contact-box { margin-top: 2rem; padding: 1.5rem; border-radius: var(--radius-md); background: var(--honey-brown); color: var(--honey-cream); }
+.contact-box h2, .contact-box h3 { margin-top: 0; padding-left: 0; border-left: 0; color: var(--honey-gold); }
+.contact-box a { color: var(--honey-cream); text-decoration-color: var(--honey-gold); }
+.contact-box a:hover { background: rgba(233, 207, 0, .18); }
+.section { margin-bottom: 2rem; }
+.card { margin: 1.25rem 0; padding: 1.25rem; border-radius: var(--radius-md); background: var(--honey-brown-very-light); }
+.btn { display: inline-block; padding: .6rem 1.2rem; border-radius: var(--radius-pill); background: var(--honey-gold); color: var(--honey-brown); font-weight: 700; text-decoration: none; }
+.muted, .secondary { color: var(--hive-brown); }
+.legal-small { font-size: .9em; opacity: .85; }
+footer { padding: 2rem 1rem 2.5rem; text-align: center; color: var(--honey-brown); font-size: .85rem; opacity: .8; }
+footer p { margin: .25rem 0; }
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .container { padding: 1rem .85rem 0; }
+  header { padding: 1.6rem 1rem 1.4rem; }
+  .brand-mark { width: 60px; height: 60px; }
+  .app-name { font-size: 1.75rem; }
+  main { padding: 1.35rem 1.1rem; border-radius: var(--radius-md); }
+  h1 { font-size: 1.45rem; }
+  .data-table { font-size: .85rem; }
+  .data-table th, .data-table td { padding: .5rem .45rem; }
+  nav a { padding: .5rem .9rem; font-size: .95rem; }
+}
+/* Bewusst KEIN Dark-Theme-Block: Die App ist light-only
+   (BeemasterTheme(darkTheme = false)), der WebView wuerde aber dem System-Darkmode
+   folgen. Ohne Block bleibt das Dokument im Beemaster-Hell-Schema. */
+</style>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="beemaster-legal-version" content="1.3">
+    <meta name="beemaster-legal-date" content="2026-12-01">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><g transform="translate(0,-28.362183)"><rect style="opacity:1;fill:#ffebb4;fill-opacity:1;stroke:#eed089;stroke-width:1.1200;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0" width="1027.7296" height="1025.6576" x="-2.0720356" y="0.41440767" transform="translate(0,28.362183)" /><path style="fill:none;stroke:#4d3b13;stroke-width:103.0734;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 279.67949,144.96004 461.96951,0 230.02567,398.43271 -230.21659,398.72895 -460.35409,0 L 50.847968,543.32695 z" /><path transform="matrix(0,45.525231,-45.525231,0,1207.3846,88.81291)" style="fill:#e9cf00;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 15.15259,15.246049 a 4.2801147,2.115459 0 1 1 -8.560229,0 4.2801147,2.115459 0 1 1 8.560229,0 z" /><path style="fill:#4d3b13;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 6.6907539,15.39364 a 1.0331311,0.88554096 0 1 1 -2.0662622,0 1.0331311,0.88554096 0 1 1 2.0662622,0 z" transform="matrix(0,45.525231,-45.525231,0,1215.2236,85.453375)" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 442.17407,670.32348 c 0,0 -75.06701,-13.55586 -82.34308,99.26431 -7.27612,112.82017 -7.27612,112.82017 -7.27612,112.82017" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 586.27854,670.32348 c 0,0 75.06701,-13.55586 82.34308,99.26431 7.27611,112.82017 7.27611,112.82017 7.27611,112.82017" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 588.24764,546.39215 c 0,0 72.63555,-23.30004 94.66999,87.58645 22.03444,110.88649 22.03444,110.88649 22.03444,110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 440.63495,546.39215 c 0,0 -72.63551,-23.30004 -94.66999,87.58645 -22.03444,110.88649 -22.03444,110.88649 -22.03444,110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 591.57372,501.70609 c 0,0 72.63555,23.30008 94.66999,-87.58645 22.03444,-110.88649 22.03444,-110.88649 22.03444,-110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7630;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 437.27542,501.70609 c 0,0 -72.6356,23.30008 -94.67004,-87.58645 C 320.57094,303.23315 320.57094,303.23315 320.57094,303.23315" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 602.89243,588.26426 c 0,0 -85.12053,-26.10212 -182.53492,0" /><path style="fill:#4d3b13;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 6.6907539,15.39364 a 1.0331311,0.88554096 0 1 1 -2.0662622,0 1.0331311,0.88554096 0 1 1 2.0662622,0 z" transform="matrix(0,45.525231,-45.525231,0,1223.0625,177.28077)" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 602.33247,472.7189 c 0,0 -85.12053,26.10212 -182.53492,0" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 603.45234,674.69363 c 0,0 -85.12053,-26.10212 -182.53491,0" /><path style="fill:none;stroke:#4d3b13;stroke-width:9.1050;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 546.63084,295.97493 c 0,0 -24.29044,-37.33921 0.81354,-72.35485 18.59815,-25.94132 28.26211,-14.86294 28.26211,-14.86294" /><path style="fill:none;stroke:#4d3b13;stroke-width:9.1050;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 488.96786,295.97493 c 0,0 24.29044,-37.33921 -0.81354,-72.35485 -18.59815,-25.94132 -28.26211,-14.86294 -28.26211,-14.86294" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.5300;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 459.4229,499.89963 c 5.52253,-177.88816 -37.63614,-39.9807 -184.68831,102.6488 -51.7562,42.1308 -54.56323,53.5187 -43.93758,91.2697 16.96589,45.1676 70.62016,-0.2341 125.99856,-19.5984 34.904,-12.2049 100.22838,-88.6947 102.62733,-174.3201 z" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.5300;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 568.043,499.89963 c -5.52253,-177.88816 37.63614,-39.9807 184.68831,102.6488 51.7562,42.1308 54.56323,53.5187 43.93758,91.2697 -16.96589,45.1676 -70.62016,-0.2341 -125.99856,-19.5984 -34.904,-12.2049 -100.22838,-88.6947 -102.62733,-174.3201 z" /></g></svg></div>
+            <h1 class="app-name">Bee<span>master</span></h1>
+            <p class="subtitle">De bijenkorfbeheer-app voor imkers</p>
+            <p class="last-updated">Privacybeleid – Versie 2026-12-01</p>
+        </header>
+
+        <div class="lang-switch"><a href="index.html">🇩🇪 Deutsch</a> | <a href="privacy_at.html">🇦🇹 Deutsch (AT)</a> | <a href="privacy_hu.html">🇭🇺 Magyar</a></div>
+
+        <nav>
+            <a href="privacy_nl.html" class="active">Privacybeleid</a>
+            <a href="agb_nl.html">Algemene voorwaarden</a>
+            <a href="eula_nl.html">EULA</a>
+            <a href="impressum_nl.html">Colofon</a>
+            <a href="konto-loeschen_nl.html">Account verwijderen</a>
+            <a href="daten-anfordern_nl.html">Uw gegevens opvragen</a>
+        </nav>
+
+        <main>
+<h1>Privacybeleid</h1>
+
+<div class="highlight">
+<p><strong>Belangrijke taalopmerking :</strong> Dit privacybeleid is de geldende en bindende versie voor Nederland. Het is opgesteld in de Nederlandse taal. De andere taalversies zijn niet-bindende vertalingen. <strong>Bij afwijking is enkel de Nederlandse versie bindend.</strong></p>
+</div>
+
+<div class="highlight">
+<p><strong>Samenvatting :</strong> Beemaster slaat alle gegevens lokaal op uw toestel op. De persoonlijke gegevens worden versleuteld. Er worden geen reclame- of marketinggegevens verzameld. Uw bijenkorfgegevens blijven bij u.</p>
+</div>
+
+<h2>1. Verwerkingsverantwoordelijke (art. 4, punt 7, AVG)</h2>
+
+<p>De verwerkingsverantwoordelijke in de zin van de AVG is :</p>
+
+<ul>
+<li><strong>Naam :</strong> Jens Kübler</li>
+<li><strong>Adres :</strong> Max-Beckmann-Straße 39, 76227 Karlsruhe, Duitsland</li>
+<li><strong>E-mail :</strong> <a href="mailto:support@dolphincrusher.com">support@dolphincrusher.com</a></li>
+</ul>
+
+<p>Er is geen functionaris voor gegevensbescherming aangesteld (wettelijk niet vereist).</p>
+
+<h2>1a. Rechtsgronden voor de verwerking</h2>
+
+<p>Wanneer wij persoonsgegevens verwerken, berust de verwerking op de volgende rechtsgronden :</p>
+
+<ul>
+<li><strong>Art. 6, lid 1, onder a), AVG</strong> toestemming. Dit geldt uitsluitend voor de : fout- en gebruikstatistieken (rubriek 6.1) en het verzenden van feedback (rubriek 6.5). Beide zijn standaard uitgeschakeld of louter vrijwillig en kunnen op elk moment worden ingetrokken.</li>
+<li><strong>Art. 6, lid 1, onder b), AVG</strong> uitvoering van een overeenkomst: het leveren van de app-functies, de kaartweergave, het ophalen van weergegevens, het ontgrendelen van aangekochte functies.</li>
+<li><strong>Art. 6, lid 1, onder c), AVG</strong> wettelijke verplichting (bv. bewaarverplichtingen in het handels- en belastingrecht).</li>
+<li><strong>Art. 6, lid 1, onder f), AVG</strong> gerechtvaardigd belang: preventie van misbruik en waarborging van de technische werking.</li>
+</ul>
+
+<div class="success">
+<p><strong>Geen koppelingsverbod overtreden :</strong> Het aanvaarden van de EULA, de Algemene voorwaarden en dit privacybeleid bij de eerste start is een <em>instemming met de contractvoorwaarden</em> en is <strong>geen</strong> toestemming in de zin van de gegevensbescherming. De verwerking die toestemming vereist, wordt afzonderlijk, vrijwillig en herroepbaar gevraagd (art. 7, lid 4, AVG).</p>
+</div>
+
+<p>Rechtsbronnen : De algemene verordening gegevensbescherming is beschikbaar op <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">eur-lex.europa.eu/eli/reg/2016/679/oj</a> (verordening (EU) 2016/679). De Nederlandse uitvoeringswetgeving is vastgelegd in de Uitvoeringswet Algemene verordening gegevensbescherming (UAVG), beschikbaar op <a href="https://wetten.overheid.nl/BWBR0040940/" target="_blank" rel="noopener">UAVG – wetten.overheid.nl</a>.</p>
+
+<h2>2. Welke gegevens worden verzameld ?</h2>
+
+<h3>📱 Vereiste app-gegevens</h3>
+
+<p>Gegevens die nodig zijn voor de basisfuncties van de app :</p>
+
+<table class="data-table">
+<tr>
+<th>Soort gegevens</th>
+<th>Doel</th>
+<th>Opslag</th>
+</tr>
+<tr>
+<td>Bijenkorfgegevens</td>
+<td>Beheer van uw bijenstand</td>
+<td>Lokaal op het toestel</td>
+</tr>
+<tr>
+<td>Inspectienotities</td>
+<td>Documentatie</td>
+<td>Lokaal op het toestel</td>
+</tr>
+<tr>
+<td>GPS-posities</td>
+<td>Kaartweergave van de bijenkasten</td>
+<td>Lokaal op het toestel</td>
+</tr>
+<tr>
+<td>Herinneringen</td>
+<td>Meldingen</td>
+<td>Lokaal op het toestel</td>
+</tr>
+</table>
+
+<h3>👤 Optionele persoonlijke gegevens</h3>
+
+<p>U kunt voor uw imkerprofiel eventueel de volgende gegevens verstrekken :</p>
+
+<ul>
+<li>Naam / naam van de bijenstand</li>
+<li>E-mailadres</li>
+<li>Telefoonnummer</li>
+<li>Adres / woonplaats</li>
+</ul>
+
+<div class="success">
+<p><strong>✓ Versleuteling :</strong> De persoonlijke gegevens worden versleuteld opgeslagen met behulp van de Android Keystore.</p>
+</div>
+
+<h3>🔐 Accountgegevens (premium-functies)</h3>
+
+<p>Voor het gebruik van de premium-functies (cloud-back-up, GDPR-incidentmelding) kunt u een account aanmaken :</p>
+
+<table class="data-table">
+<tr>
+<th>Soort gegevens</th>
+<th>Doel</th>
+<th>Opslag</th>
+</tr>
+<tr>
+<td>E-mailadres</td>
+<td>Accountaanmaak, aanmelding</td>
+<td>Versleuteld bij Supabase (EU)</td>
+</tr>
+<tr>
+<td>Wachtwoordafdruk (hash)</td>
+<td>Authenticatie</td>
+<td>Versleuteld bij Supabase (EU)</td>
+</tr>
+<tr>
+<td>Accountstatus</td>
+<td>Premium ontgrendeling</td>
+<td>Versleuteld bij Supabase (EU)</td>
+</tr>
+<tr>
+<td>40 gratis credits</td>
+<td>Gratis proefgebruik</td>
+<td>Versleuteld bij Supabase (EU)</td>
+</tr>
+</table>
+
+<p>Om herhaald gebruik van de eenmalige gratis credits te voorkomen, slaan we daarnaast een <strong>pseudonieme hash van je e-mailadres</strong> op (HMAC-SHA256 met een uitsluitend server-side geheim). Deze bevat geen leesbare tekst, wordt alleen voor dit doel gebruikt en wordt 24 maanden na de laatste toekenning automatisch verwijderd (rechtsgrondslag art. 6 lid 1 sub f AVG – misbruikpreventie).</p>
+
+<div class="success">
+<p><strong>✓ AVG-conformiteit :</strong> De accountgegevens worden versleuteld opgeslagen in een EU-datacenter (Ierland).</p>
+</div>
+
+<p><strong>Optioneel :</strong> Het aanmaken van een account is vrijwillig. De basisfuncties van de app zijn beschikbaar zonder account.</p>
+
+<h3>📝 Feedback-systeem (optioneel)</h3>
+
+<p>Om de app te verbeteren, kunt u feedback verstrekken :</p>
+
+<ul>
+<li><strong>Gegevens :</strong> feedbacktekst, categorie (Bug, Feature, UI/UX, Prestaties, Overig), beoordeling (1-5 sterren)</li>
+<li><strong>Opslag :</strong> Lokaal + versleuteld naar de server (Supabase)</li>
+<li><strong>Optioneel :</strong> U beslist zelf of u feedback wilt verzenden</li>
+<li><strong>Anoniem :</strong> Geen verband met uw persoon, tenzij u uw e-mailadres verstrekt</li>
+</ul>
+
+<h3>📸 Media</h3>
+
+<ul>
+<li><strong>Foto's :</strong> Afbeeldingen van bijenkasten (optioneel, lokaal opgeslagen)</li>
+<li><strong>Spraaknotities :</strong> Audio-opnamen (optioneel, lokaal opgeslagen)</li>
+</ul>
+
+<h3>📊 Fout- en gebruikstatistieken (alleen met toestemming)</h3>
+
+<div class="success">
+<p><strong>Standaard uitgeschakeld.</strong> Zonder uw uitdrukkelijke toestemming worden <strong>geen</strong> foutrapporten en <strong>geen</strong> gebruikstatistieken verzameld of verzonden. U kunt ze – indien gewenst – in de app-instellingen onder « Fout- en gebruikstatistieken » inschakelen en op elk moment opnieuw uitschakelen.</p>
+</div>
+
+<p>Indien toestemming is gegeven, worden de volgende gegevens verwerkt :</p>
+
+<table class="data-table">
+<tr>
+<th>Soort gegevens</th>
+<th>Doel</th>
+<th>Ontvanger</th>
+</tr>
+<tr>
+<td>Foutrapporten (stacktrace, app-/OS-versie, toestelmodel)</td>
+<td>Opsporen en verhelpen van fouten</td>
+<td>Firebase Crashlytics</td>
+</tr>
+<tr>
+<td>Geaggregeerde gebruikgebeurtenissen (bv. geopende schermen)</td>
+<td>Verbetering van de app</td>
+<td>Firebase Analytics</td>
+</tr>
+<tr>
+<td>Willekeurig gegenereerde installatie-identificator</td>
+<td>Correlatie van meerdere rapporten van hetzelfde toestel</td>
+<td>Firebase</td>
+</tr>
+</table>
+
+<p><strong>Rechtsgrond :</strong> Art. 6, lid 1, onder a), AVG (toestemming). De intrekking is op elk moment voor de toekomst mogelijk en heeft onmiddellijke werking. De app kan zonder deze toestemming onbeperkt worden gebruikt – er is <strong>geen koppeling</strong> met de aanvaarding van de juridische documenten.</p>
+
+<h3>🗄️ Supabase (backend-infrastructuur)</h3>
+
+<ul>
+<li><strong>Doel :</strong> database, authenticatie, cloud-functies voor account en premium-functies</li>
+<li><strong>Bedrijf :</strong> Supabase Inc., Verenigde Staten</li>
+<li><strong>Gegevensbescherming :</strong> <a href="https://supabase.com/legal/dpa" target="_blank" rel="noopener">supabase.com/legal/dpa</a></li>
+<li><strong>Opslagplaats :</strong> EU-datacenter (Ierland) – selecteerbaar</li>
+<li><strong>Rechtsgrond :</strong> art. 6, lid 1, onder b), AVG (uitvoering van de overeenkomst)</li>
+<li><strong>Verwerkersovereenkomst :</strong> Er bestaat een verwerkersovereenkomst (DPA) met Supabase overeenkomstig art. 28 AVG. Supabase verbindt zich tot naleving van de AVG, technische beveiligingsmaatregelen (TLS, AES-256) en tot melding van gegevenslekken binnen 72 uur.</li>
+</ul>
+
+<div class="success">
+<p><strong>✓ EU-gegevensbescherming :</strong> Uw gegevens worden opgeslagen in het EU-datacenter (Ierland). Supabase heeft voor elke gegevensoverdracht naar de VS de EU-standaardcontractbepalingen (SCC) ondertekend.</p>
+</div>
+
+<h2>3. Gegevens die NIET worden verzameld</h2>
+
+<div class="success">
+<p>Beemaster verzamelt <strong>niet</strong> :</p>
+
+<ul>
+<li>❌ Geen advertentie-identificator</li>
+<li>❌ Geen marketinggegevens</li>
+<li>❌ Geen contacten zonder toestemming</li>
+<li>❌ Geen sms-berichten of oproepen</li>
+<li>❌ Geen browsegeschiedenis</li>
+<li>❌ Geen gezondheidsgegevens</li>
+<li>❌ Geen financiële gegevens</li>
+<li>❌ Geen sociale-mediaprofielen</li>
+</ul>
+</div>
+
+<h2>4. Toestemmingen</h2>
+
+<table class="data-table">
+<tr>
+<th>Toestemming</th>
+<th>Gebruik</th>
+</tr>
+<tr>
+<td>Locatie (GPS)</td>
+<td>Bijenkasten op de kaart weergeven</td>
+</tr>
+<tr>
+<td>Camera</td>
+<td>Foto's van bijenkasten</td>
+</tr>
+<tr>
+<td>Microfoon</td>
+<td>Spraaknotities</td>
+</tr>
+<tr>
+<td>Meldingen</td>
+<td>Herinneringen voor imkertaken</td>
+</tr>
+<tr>
+<td>Opslag</td>
+<td>Cache van kaarttegels (MapLibre) en export-/importbestanden</td>
+</tr>
+</table>
+
+<h2>5. Opslag van gegevens</h2>
+
+<h3>Lokaal op uw toestel</h3>
+
+<ul>
+<li><strong>Room-database :</strong> alle bijenkorfgegevens</li>
+<li><strong>DataStore :</strong> app-instellingen</li>
+<li><strong>Android Keystore :</strong> versleutelde gevoelige gegevens</li>
+</ul>
+
+<h3>Geen cloud (basisversie)</h3>
+
+<div class="success">
+<p><strong>✓ Uw gegevens blijven bij u :</strong> In de gratis versie worden geen gegevens op servers opgeslagen. Alle gegevens blijven lokaal op uw toestel.</p>
+</div>
+
+<h2>6. Ontvangers en dienstverleners van derden</h2>
+
+<p>Hieronder worden alle partijen opgesomd waaraan persoonsgegevens kunnen worden doorgegeven bij het gebruik van de app. Een doorgifte gebeurt enkel in het respectieve beschreven geval.</p>
+
+<h3>6.1 Firebase Crashlytics en Firebase Analytics (Google Ireland Limited)</h3>
+
+<ul>
+<li><strong>Doel :</strong> foutrapporten en geaggregeerde gebruikstatistieken voor bugfixes en app-verbetering.</li>
+<li><strong>Gegevens :</strong> toestelmodel, OS-versie, app-versie, stacktrace, willekeurig gegenereerde installatie-identificator, tijdstempel, globale regio.</li>
+<li><strong>Rechtsgrond :</strong> <strong>toestemming</strong>, art. 6, lid 1, onder a), AVG.</li>
+<li><strong>Standaard uitgeschakeld.</strong> De verzameling begint pas nadat u deze in de app-instellingen onder « Fout- en gebruikstatistieken » inschakelt. U kunt ze op elk moment opnieuw uitschakelen ; de verzameling stopt dan onmiddellijk. De app kan zonder deze toestemming volledig worden gebruikt.</li>
+<li><strong>Privacy-informatie :</strong> <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
+</ul>
+
+<ul>
+<li><strong>Advertentie-ID / Play Install Referrer:</strong> Er wordt geen advertentie-ID verzameld (uitgeschakeld). Voor het meten van installatiecampagnes kan de Play Install Referrer (campagne-/referrergegevens) worden verwerkt.</li>
+</ul>
+
+<h3>6.2 Google Play Billing en Google Play Core (Google Commerce Limited / Google Ireland Limited)</h3>
+
+<ul>
+<li><strong>Doel :</strong> afhandeling van aankopen en abonnementen, verificatie van de aankoopstatus en levering van app-updates.</li>
+<li><strong>Gegevens :</strong> Google-account-ID, aankoop-token, product-ID, app- en toesteldetails. De dienstverlener ontvangt <strong>geen</strong> betalingsgegevens.</li>
+<li><strong>Rechtsgrond :</strong> art. 6, lid 1, onder b), AVG (uitvoering van een overeenkomst / levering van aangekochte functies).</li>
+<li><strong>Opmerking :</strong> De verkoper van de premium-functies is Google Commerce Limited, en niet de dienstverlener. Zie <a href="agb_nl.html">Algemene voorwaarden §9</a>.</li>
+</ul>
+
+<ul>
+<li><strong>In-app beoordelingen:</strong> de app kan de Google Play-beoordelingsdialoog tonen. Informatie over de app- en apparaatstatus wordt naar Google Play verzonden; er wordt geen inhoud van bijenkastgegevens gedeeld.</li>
+</ul>
+
+<h3>6.3 Kaartweergave : MapLibre en CARTO-achtergrondkaarten</h3>
+
+<ul>
+<li><strong>Doel :</strong> weergave van de locaties van uw bijenkasten op een kaart.</li>
+<li><strong>Gegevens :</strong> bij het laden van de kaarttegels wordt uw <strong>IP-adres</strong> doorgegeven aan de kaartdienst <em>CARTO</em> (basemaps.cartocdn.com), alsook het opgevraagde kaartfragment. De kaartgegevens zijn afkomstig van de bijdragers van OpenStreetMap.</li>
+<li><strong>Rechtsgrond :</strong> art. 6, lid 1, onder b), AVG (levering van de kaartfunctie).</li>
+<li><strong>Vermijdbaarheid :</strong> de doorgifte gebeurt enkel wanneer u een kaartweergave opent. De MapLibre Native-bibliotheek zelf zendt geen gebruik- of telemetriegegevens door.</li>
+</ul>
+
+<h3>6.4 Weergegevens</h3>
+
+<p>Voor de weergave van weergegevens en de afleiding van behandelingsaanbevelingen (bv. geschiktheid van varroabehandeling) worden naargelang de locatie de volgende aanbieders gebruikt:</p>
+
+<ul>
+<li><strong>Bright Sky (particulier open-sourceproject; databron: Duitse weerdienst)</strong> voor Duitsland en Bulgarije (CC BY 4.0). Daarbij worden de <strong>geografische coördinaten</strong> van de opgevraagde locatie en het IP-adres doorgegeven aan <em>api.brightsky.dev</em>. Er worden geen accountgegevens of identificators meegestuurd.</li>
+<li><strong>Nationale weerdiensten</strong> voor Tsjechië (CHMI/ČHMÚ), Hongarije (HungaroMet), Polen (IMGW-PIB) en Slowakije (SHMÚ) (respectievelijk CC BY 4.0 / CC BY-SA). Deze krijgen toegang tot <strong>openbare stationsgegevens</strong>; daarbij worden <strong>geen locatiecoördinaten van de gebruiker</strong> aan de diensten doorgegeven. Enkel het IP-adres van het toestel wordt technisch meegestuurd.</li>
+</ul>
+
+<p><strong>Rechtsgrond :</strong> art. 6, lid 1, onder b) AVG.</p>
+
+<p><strong>Opmerking :</strong> Bij Bright Sky kunnen de coördinaten conclusies mogelijk maken over de locatie van uw bijenstanden. De aanvraag gebeurt enkel indien voor een locatie coördinaten zijn opgeslagen.</p>
+
+<h3>6.5 Feedback-functie (Supabase, EU-regio Ierland)</h3>
+
+<ul>
+<li><strong>Doel :</strong> doorzending van optionele gebruikersfeedback.</li>
+<li><strong>Gegevens :</strong> categorie, beoordeling, vrije-tekstfeedback, app-versie en een <strong>pseudonieme toestel-identificator</strong>. Deze wordt gevormd als SHA-256-hash van de Android-toestelidentificator en dient uitsluitend om het aantal verzendingen te beperken tot één per toestel per periode. Hij maakt het voor de dienstverlener niet mogelijk u te identificeren.</li>
+<li><strong>Rechtsgrond :</strong> art. 6, lid 1, onder a), AVG (vrijwillige doorgifte door actief te verzenden van het formulier).</li>
+<li><strong>Verwerking voor onze rekening :</strong> Supabase Inc., hosting in de EU (Ierland), overeenkomst overeenkomstig art. 28 AVG, standaardcontractbepalingen.</li>
+</ul>
+
+<h3>6.6 Accountbeheer en AI-saldo (credits)</h3>
+
+<p>Voor AI-functies (met name de spraakassistent) kan de gebruiker een <strong>account</strong> aanmaken en <strong>credits</strong> (AI-saldo) aanschaffen. Daarbij worden de volgende gegevens verwerkt :</p>
+
+<ul>
+<li><strong>Accountgegevens :</strong> e-mailadres en wachtwoord-hash voor de aanmelding alsook de Supabase-gebruikers-ID. De verwerking gebeurt via Supabase Inc. (EU, Ierland), rechtsgrond art. 6, lid 1, onder b), AVG (uitvoering van de overeenkomst).</li>
+<li><strong>Credit-saldo en -verbruik :</strong> het actuele credit-saldo alsook het verbruik per AI-aanvraag worden serverzijdig opgeslagen (bewijs van de dienstverlening, art. 6, lid 1, onder b), AVG).</li>
+<li><strong>Geaggregeerde gebruiksstatistieken :</strong> ter waarborging van de werking en voor capaciteitsplanning worden geaggregeerde, niet tot personen herleidbare cijfers (bv. aantal AI-interacties en gemiddelde gesprekslengte) verzameld op basis van ons gerechtvaardigd belang (art. 6, lid 1, onder f), AVG).</li>
+<li><strong>Toestemmingsregisters :</strong> de bij het gebruik van het account verleende toestemmingen worden overeenkomstig § 6.8 opgeslagen.</li>
+</ul>
+
+<p>Het saldo vervalt niet. Bij verwijdering van het account wordt een eventueel resterend saldo op verzoek terugbetaald ; de bijbehorende gegevens worden met het account verwijderd (verwijdering van het account, art. 17 AVG).</p>
+
+<h3>6.7 Toestelgerelateerde systeemdiensten</h3>
+
+<ul>
+<li><strong>Spraakherkenning / -synthese :</strong> als u dictaat of voorlezen gebruikt, verwerkt de op uw toestel geconfigureerde dienst (naargelang de fabrikant, bv. Google of Samsung) de spraakinvoer. Deze dienst valt onder het privacybeleid van de respectieve aanbieder ; de dienstverlener van deze app ontvangt de audio-gegevens niet.</li>
+<li><strong>Locatiediensten :</strong> de locatie wordt bepaald via de diensten van uw toestel en enkel nadat u de toestemming uitdrukkelijk hebt verleend.</li>
+</ul>
+
+<h3>6.8 Toestemmingsregisters (art. 7, lid 1, AVG)</h3>
+
+<p>Om verleende toestemmingen aan te tonen (bewijslast van de verwerkingsverantwoordelijke overeenkomstig art. 7, lid 1, AVG) wordt bij het aanvaarden van de EULA, de Algemene voorwaarden en dit privacybeleid een toestemmingsbewijs opgeslagen. Dit gebeurt zodra een <strong>account</strong> wordt aangemaakt of gebruikt. Het bewijs wordt versleuteld bij Supabase (EU, Ierland) opgeslagen en bevat :</p>
+
+<ul>
+<li>Gebruikersidentificator (Supabase-gebruikers-ID) en e-mailadres</li>
+<li>Versie van het aanvaarde beleid en het tijdstip van de instemming</li>
+<li>SHA-256-controlesom (hash) van de beleidstekst die van kracht was op het moment van instemming</li>
+<li>User-Agent (app-versie/toestel) en – door de server vastgesteld – IP-adres</li>
+<li>Soort toestemming (bv. PRIVACY, EULA, TERMS) en rechtsgebied</li>
+</ul>
+
+<p><strong>Bewaring :</strong> Zonder premium-aankopen wordt het bewijs verwijderd bij de verwijdering van het account. Bij premium-aankopen geldt de wettelijke bewaarplicht op fiscaal vlak (10 jaar) ; bij juridische geschillen wordt de verwijdering uitgesteld tot het einde van de procedure plus 3 jaar (legal hold).</p>
+
+<p><strong>Rechtsgrond :</strong> art. 6, lid 1, onder f), AVG (gerechtvaardigd belang bij het leveren van bewijs of bij de naleving van wettelijke bewaarplichten).</p>
+
+<h3>6.9 Mollie (Alternatieve facturatie)</h3>
+
+<p>Voor de « Alternatieve facturatie » (Google User Choice Billing) stelt de dienstverlener een betalingsverwerking via een betaaldienstverlener ter beschikking :</p>
+
+<ul>
+<li><strong>Doel :</strong> afhandeling van alternatieve betalingen in de app (bv. AI-credits, premium-tiers) buiten de Google Play-facturatie.</li>
+<li><strong>Bedrijf :</strong> Mollie B.V. (betaaldienstverlener).</li>
+<li><strong>Gegevens :</strong> bestel-/betalingsgegevens (bedrag, valuta, beschrijving, betaalmethode) en een referentie voor de toewijzing. De dienstverlener ontvangt geen betalingsgegevens.</li>
+<li><strong>Verwerking :</strong> de toegang tot de Mollie-API gebeurt <strong>serverzijdig</strong> (Supabase Edge Function, EU) ; de API-sleutel wordt niet in de app opgeslagen. De app opent enkel de door Mollie ter beschikking gestelde betaalpagina.</li>
+<li><strong>Rechtsgrond :</strong> art. 6, lid 1, onder b), AVG (uitvoering van de overeenkomst).</li>
+<li><strong>Opmerking :</strong> deze facturatiemethode is momenteel alleen in testversies beschikbaar ; ze wordt pas geactiveerd na de vrijgave door Google Play.</li>
+</ul>
+
+<h3>6.10 AI-spraakassistent – Microsoft Azure AI Speech</h3>
+
+<p>Voor de optionele AI-spraakassistent (premium-functie) worden spraakinvoer (spraakherkenning, STT) en spraakuitvoer (text-to-speech, TTS) verwerkt via de dienst <strong>Azure AI Speech</strong> van Microsoft. Hierbij geldt het volgende :</p>
+
+<ul>
+<li><strong>Doel :</strong> omzetting van uw spraakinvoer in tekst (STT) voor de interactie met de spraakassistent, alsmede de uitvoer van het antwoord als spraak (TTS).</li>
+<li><strong>Bedrijf :</strong> Microsoft Corporation (Microsoft Ireland Operations Ltd. als dienstverlener in de EU).</li>
+<li><strong>Gegevens :</strong> audio-gegevens (spraakopname) alsmede de voor de verwerking benodigde technische gegevens. De overdracht gebeurt <strong>versleuteld</strong> (TLS). De Azure-abonnementssleutel wordt uitsluitend serverzijdig opgeslagen ; de app verzendt alleen een kortstondig, door JWT beveiligd toegangstoken.</li>
+<li><strong>Opslagplaats :</strong> EU-datacenter (regio Zweden Centraal, <em>swedencentral</em>). Azure AI Speech verwerkt gegevens uitsluitend in de regio van de resource-locatie.</li>
+<li><strong>Rechtsgrond :</strong> art. 6, lid 1, onder b), AVG (uitvoering van een overeenkomst, levering van de aangekochte premium-functie) of toestemming, voor zover spraakherkenning op het toestel niet volstaat.</li>
+<li><strong>Verwerking voor onze rekening :</strong> er bestaat een verwerkersovereenkomst (DPA) met Microsoft overeenkomstig art. 28 AVG in het kader van de Microsoft Online Services Terms en het Microsoft Data Protection Addendum. Microsoft gebruikt de gegevens niet om eigen AI-modellen te verbeteren.</li>
+<li><strong>Privacy-informatie :</strong> <a href="https://www.microsoft.com/privacy" target="_blank" rel="noopener">microsoft.com/privacy</a> en <a href="https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all" target="_blank" rel="noopener">Data Protection Addendum</a>.</li>
+</ul>
+
+<h3>6.11 Brevo (e-mailverzending voor accountfuncties)</h3>
+
+<p>Voor het verzenden van e-mails in het kader van de accountfuncties (bv. bevestiging van het e-mailadres, wachtwoordherstel) maakt de dienstverlener gebruik van de e-maildienst <strong>Brevo</strong> :</p>
+
+<ul>
+<li><strong>Doel :</strong> verzending van transactionele account-e-mails.</li>
+<li><strong>Bedrijf :</strong> Brevo (voorheen Sendinblue), Parijs, Frankrijk (EU).</li>
+<li><strong>Gegevens :</strong> het e-mailadres van de ontvanger alsmede de voor het respectieve e-mailtype benodigde inhoud. Er vindt geen tracking voor reclamedoeleinden plaats.</li>
+<li><strong>Opslagplaats :</strong> EU-datacenters (Frankrijk).</li>
+<li><strong>Rechtsgrond :</strong> art. 6, lid 1, onder b), AVG (uitvoering van een overeenkomst, levering van de accountfunctie).</li>
+<li><strong>Verwerking voor onze rekening :</strong> er bestaat een verwerkersovereenkomst (DPA) met Brevo overeenkomstig art. 28 AVG ; Brevo verwerkt de gegevens uitsluitend volgens instructies.</li>
+<li><strong>Privacy-informatie :</strong> <a href="https://www.brevo.com/legal/termsofuse" target="_blank" rel="noopener">brevo.com/legal/termsofuse</a> (zie daar de sectie « Data Processing Agreement »).</li>
+</ul>
+
+<h3>6.12 Google OAuth (Google Ireland Limited)</h3>
+
+<p>Voor het inloggen met uw Google-account (« Sign in with Google ») wordt Google OAuth 2.0 aangeboden als inlogmethode. Daarbij worden de volgende gegevens verwerkt :</p>
+
+<ul>
+<li><strong>Doel :</strong> authenticatie en accountaanmaak bij het inloggen met uw Google-account.</li>
+<li><strong>Gegevens :</strong> e-mailadres van het Google-account, naam van het Google-profiel, Google-profielfoto (optioneel) en de Google-gebruikers-ID. De app vraagt uitsluitend de scopes <code>openid</code>, <code>email</code> en <code>profile</code> op – geen toegang tot Gmail, Google Drive of andere Google-diensten.</li>
+<li><strong>Bedrijf :</strong> Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ierland (voor gebruikers in de EU).</li>
+<li><strong>Rechtsgrond :</strong> art. 6, lid 1, onder b), AVG (uitvoering van een overeenkomst – levering van de gekozen inlogmethode).</li>
+<li><strong>Doorgifte aan Supabase :</strong> de authenticatiegegevens worden via Supabase Inc. (EU, Ierland) als verwerker verwerkt (JWT-beheer, accounts), contract overeenkomstig art. 28 AVG, EU-standaardcontractbepalingen.</li>
+<li><strong>Privacy-informatie :</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+<li><strong>Intrekking :</strong> u kunt de toegang van uw Google-account tot de app te allen tijde intrekken in uw Google-account, onder « toegang van derden ».</li>
+</ul>
+
+<h3>6.13 Cloudback-up (optionele premium-functie, Scaleway Object Storage)</h3>
+
+<p>Voor premiumgebruikers bestaat de optionele mogelijkheid om een <strong>versleutelde cloudback-up</strong> van uw bijenkastgegevens te maken (back-up bij verlies of wissel van toestel). Hierbij geldt het volgende:</p>
+
+<ul>
+<li><strong>Doel :</strong> versleutelde back-up van uw lokale bijenkastgegevens (kasten, volken, controles, foto's, financiën) in de cloud, zodat u deze na verlies of wissel van een toestel kunt herstellen.</li>
+<li><strong>Versleuteling (E2E) :</strong> de back-up wordt <strong>client-side</strong> versleuteld met een door u gekozen passphrase (PBKDF2 → AES-256-GCM) <strong>voordat</strong> deze wordt geüpload. De aanbieders kunnen de inhoud niet lezen. De passphrase wordt niet op servers opgeslagen ; <strong>verliest u deze, dan is herstel niet mogelijk</strong> (geen herstelmogelijkheid).</li>
+<li><strong>Bedrijf (opslag) :</strong> Scaleway S.A.S. (Frankrijk) – Scaleway Object Storage (S3-compatibel), EU-datacenters. De versleutelde containers worden daar opgeslagen.</li>
+<li><strong>Beheer (Supabase) :</strong> het beheer (welk toestel mag uploaden, metadata van de back-ups) verloopt via Supabase Inc. (EU, Ierland) als verwerker. Supabase ontvangt uitsluitend metadata (tijdstip, grootte, controlesom) – <strong>niet</strong> de inhoud.</li>
+<li><strong>Mastertoestel-model :</strong> precies één toestel („Master“) mag back-ups uploaden ; andere toestellen kunnen back-ups alleen herstellen. U kunt het mastertoestel op elk moment wisselen.</li>
+<li><strong>Automatische back-ups :</strong> na activering maakt de app ongeveer elke twee weken automatisch een back-up (alleen met netwerkverbinding), voor zover de passphrase op het toestel is opgeslagen.</li>
+<li><strong>Bewaring :</strong> back-ups worden <strong>maximaal 9 maanden</strong> bewaard. Na het einde van het abonnement worden ze <strong>uiterlijk 30 dagen</strong> daarna verwijderd; binnen deze termijn blijven ze beschikbaar voor export en herstel.</li>
+<li><strong>Toestemming :</strong> de opslag vindt uitsluitend plaats na uw uitdrukkelijke toestemming (art. 6, lid 1, onder a), AVG). U kunt de toestemming op elk moment intrekken – alle cloudback-ups worden dan verwijderd (art. 17 AVG).</li>
+<li><strong>Accountverwijdering :</strong> bij verwijdering van uw account worden ook alle cloudback-ups verwijderd.</li>
+</ul>
+
+<h3>6.14 Mistral AI (AI-taalmoedel, OCR en spraakverwerking)</h3>
+
+<p>Voor AI-functies gebruikt de Dienstverlener diensten van <strong>Mistral AI SAS</strong>, 15 rue des Halles, 75001 Paris, Frankrijk (EU):</p>
+
+<ul>
+<li><strong>Doel:</strong> antwoorden van de AI-assistent, kenniszoekopdrachten (embeddings), tekstherkenning van gescande bonnen (OCR), spraakherkenning (STT) en spraakuitvoer (TTS).</li>
+<li><strong>Gegevens:</strong> tekstinhoud en prompts, spraakopnamen en transcripties, technische metadata. De overdracht is versleuteld (TLS); de API-sleutel wordt uitsluitend server-side bewaard.</li>
+<li><strong>Geen training:</strong> het gebruik van API-aanroepen om de Mistral-modellen te trainen is uitgeschakeld. De App biedt geen feedbackfunctie (duim omhoog/omlaag).</li>
+<li><strong>Bewaring:</strong> invoer en uitvoer worden bewaard voor de duur van de verwerking en tot 30 dagen voor misbruikcontrole (zero data retention is niet overeengekomen).</li>
+<li><strong>Locatie en verwerking:</strong> EU (Frankrijk); verwerkersovereenkomst (DPA) volgens art. 28 AVG; subverwerkers: <a href="https://trust.mistral.ai/subprocessors" target="_blank" rel="noopener">trust.mistral.ai/subprocessors</a>.</li>
+<li><strong>Rechtsgrondslag:</strong> art. 6 lid 1 sub b AVG (uitvoering van de gekochte premiumfunctie) of toestemming.</li>
+<li><strong>Privacyverklaring:</strong> <a href="https://legal.mistral.ai/terms/privacy-policy" target="_blank" rel="noopener">legal.mistral.ai/terms/privacy-policy</a>.</li>
+</ul>
+
+<ul>
+<li><strong>Lokale bonherkenning (ML Kit):</strong> de optionele tekstherkenning van bonnen gebeurt volledig op het apparaat via Google ML Kit. Er worden geen afbeeldings- of tekstgegevens naar Google verzonden.</li>
+</ul>
+
+<h3>6.15 Cloudflare Turnstile (CAPTCHA bij aanmelden)</h3>
+
+<p>Ter bescherming tegen geautomatiseerde aanmeldingen kan bij het aanmelden <strong>Cloudflare Turnstile</strong> worden gebruikt:</p>
+
+<ul>
+<li><strong>Doel:</strong> onderscheid maken tussen menselijke en geautomatiseerde toegang (CAPTCHA) bij aanmelden en registreren.</li>
+<li><strong>Gegevens:</strong> IP-adres, browser- en apparaatinformatie en interactiegegevens; de widget wordt geladen van <em>challenges.cloudflare.com</em> in een WebView. Volgens de aanbieder plaatst Turnstile geen advertentiecookies.</li>
+<li><strong>Bedrijf:</strong> Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, VS (Cloudflare Germany GmbH als EU-vertegenwoordiger).</li>
+<li><strong>Verwerking:</strong> verwerkersovereenkomst (DPA) volgens art. 28 AVG; doorgifte naar de VS op basis van de EU-standaardcontractbepalingen (art. 46 AVG).</li>
+<li><strong>Rechtsgrondslag:</strong> art. 6 lid 1 sub f AVG (beveiliging van de aanmelding, misbruikpreventie) of sub b voor zover nodig voor de aanmelding.</li>
+<li><strong>Privacyverklaring:</strong> <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a>.</li>
+</ul>
+
+<h3>6.16 Google Play services (locatie)</h3>
+
+<ul>
+<li><strong>Doel:</strong> bepalen van de huidige locatie voor de kaartweergave van de bijenkasten en voor weeraanvragen.</li>
+<li><strong>Aanbieder:</strong> Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ierland.</li>
+<li><strong>Gegevens:</strong> locatiegegevens (GPS/netwerk), IP-adres en apparaat- en app-informatie.</li>
+<li><strong>Rechtsgrondslag:</strong> art. 6 lid 1 sub a AVG (toestemming via de Android-locatietoestemming). Zonder deze toestemming vindt geen locatiebepaling plaats.</li>
+<li><strong>Opmerking:</strong> de app gebruikt de Fused Location Provider van Google Play services. De locatiegegevens worden niet aan de aanbieder van de app doorgegeven, maar alleen lokaal gebruikt voor weergave en weeraanvragen.</li>
+</ul>
+
+<h3>6.17 Netcup (hosting van LiteLLM en de spraakrelay)</h3>
+
+<ul>
+<li><strong>Doel:</strong> exploitatie van de AI-gateway (LiteLLM), de realtime spraakrelay en de statusspiegel.</li>
+<li><strong>Bedrijf:</strong> Netcup GmbH, Emmy-Noether-Straße 10, 76131 Karlsruhe, Duitsland.</li>
+<li><strong>Gegevens:</strong> technische verbindingsgegevens (IP-adres, tijdstempel), authenticatietokens en spraak- en tekstgegevens voor zover nodig voor doorsturing naar Azure Speech of Mistral AI. Audiodata worden niet permanent opgeslagen.</li>
+<li><strong>Opslaglocatie:</strong> EU (Duitsland).</li>
+<li><strong>Rechtsgrondslag:</strong> art. 6 lid 1 sub b AVG (levering van de functie).</li>
+<li><strong>Verwerking door derden:</strong> met Netcup bestaat een verwerkersovereenkomst (DPA) conform art. 28 AVG.</li>
+</ul>
+
+<h2>7. Uw rechten (AVG)</h2>
+
+<p>Dit privacybeleid voldoet tevens aan de informatieplicht van <strong>artikel 13 AVG</strong> (informatie bij het verzamelen van persoonsgegevens).</p>
+
+<p>U heeft het recht op :</p>
+
+<ul>
+<li><strong>Inzage (art. 15 AVG) :</strong> welke gegevens over u worden opgeslagen</li>
+<li><strong>Rectificatie (art. 16 AVG) :</strong> correctie van onjuiste gegevens</li>
+<li><strong>Verwijdering (art. 17 AVG) :</strong> volledige verwijdering van alle gegevens</li>
+<li><strong>Beperking van de verwerking (art. 18 AVG)</strong></li>
+<li><strong>Gegevensoverdraagbaarheid (art. 20 AVG) :</strong> export in een gestructureerde, machineleesbare vorm</li>
+<li><strong>Bezwaar (art. 21 AVG) :</strong> tegen verwerking op basis van gerechtvaardigde belangen</li>
+<li><strong>Intrekking van toestemming (art. 7, lid 3, AVG) :</strong> voor de toekomst</li>
+</ul>
+
+<h3>Recht om een klacht in te dienen bij een toezichthoudende autoriteit (art. 77 AVG)</h3>
+
+<p>Onverminderd andere beroepsrechten heeft u het recht een klacht in te dienen bij een toezichthoudende autoriteit voor gegevensbescherming, in het bijzonder die van uw gewone verblijfplaats. Voor Nederland is de bevoegde toezichthoudende autoriteit :</p>
+
+<p><strong>Autoriteit Persoonsgegevens (AP)</strong> Postbus 93374 2509 AJ Den Haag, Nederland Web : <a href="https://www.autoriteitpersoonsgegevens.nl/" target="_blank" rel="noopener">www.autoriteitpersoonsgegevens.nl</a></p>
+
+<p>Als verwerkingsverantwoordelijke gevestigd in Duitsland kunt u ook een klacht indienen bij de toezichthoudende autoriteit van Baden-Württemberg :</p>
+
+<p><strong>Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg</strong> (Staatscommissaris voor gegevensbescherming en informatievrijheid van Baden-Württemberg) Lautenschlagerstraße 20, 70173 Stuttgart, Duitsland E-mail : poststelle@lfdi.bwl.de Web : <a href="https://www.baden-wuerttemberg.datenschutz.de" target="_blank" rel="noopener">www.baden-wuerttemberg.datenschutz.de</a></p>
+
+<h2>8. Bescherming van kinderen en minderjarigen</h2>
+
+<p>Deze app richt zich tot imkers en is niet bedoeld voor kinderen. Er worden geen gegevens opzettelijk van kinderen verzameld en er wordt geen op kinderen gerichte inhoud aangeboden.</p>
+
+<p>Wanneer de verwerking berust op toestemming (zie rubrieken 6.1 en 6.5), wordt de leeftijdsgrens voor zelfstandige toestemmingsbevoegdheid overeenkomstig art. 8 AVG bepaald door de respectieve lidstaat – <strong>16 jaar in Nederland</strong>. Beneden deze leeftijd is de toestemming van de houder van het ouderlijk gezag vereist.</p>
+
+<h2>9. Beveiliging van gegevens</h2>
+
+<ul>
+<li>✅ Versleutelde gegevensoverdracht (HTTPS/TLS)</li>
+<li>✅ Versleutelde opslag (Android Keystore)</li>
+<li>✅ Geen cloudopslag (lokale gegevens)</li>
+<li>✅ Regelmatige beveiligingsupdates</li>
+</ul>
+
+<h2>10. Wijzigingen</h2>
+
+<p>Dit privacybeleid kan worden bijgewerkt. U wordt binnen de app op de hoogte gesteld van wezenlijke wijzigingen.</p>
+
+<h2>11. Taal</h2>
+
+<p>Dit privacybeleid is opgesteld in de Nederlandse taal. De andere taalversies zijn niet-bindende vertalingen. <strong>Bij afwijking is enkel de Nederlandse versie bindend.</strong></p>
+
+<h3>Contact bij vragen</h3>
+
+<p>Voor vragen over gegevensbescherming of om uw rechten uit te oefenen :</p>
+
+<ul>
+<li>📧 E-mail : <a href="mailto:support@dolphincrusher.com">support@dolphincrusher.com</a></li>
+<li>📮 Adres : Jens Kübler, Max-Beckmann-Straße 39, 76227 Karlsruhe, Duitsland</li>
+</ul>
+</main>
+
+        <footer>
+            <p>Beemaster – bijenbeheer</p>
+            <p>© 2026 Jens Kübler | <a href="agb_nl.html">Algemene voorwaarden</a> | <a href="eula_nl.html">EULA</a> | <a href="impressum_nl.html">Colofon</a></p>
+            <p>Privacybeleid Versie 1.3 (2026-12-01).</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Condizioni di vendita e di utilizzo | Beemaster</title>
+    <style>
+:root {
+  --honey-gold: #E9CF00;
+  --honey-accent: #FFB300;
+  --honey-cream: #FFF8E1;
+  --honey-light: #FFEBB4;
+  --honey-brown: #4D3B13;
+  --honey-brown-very-light: #F5F0E6;
+  --hive-brown: #8D6E63;
+  --status-active: #4CAF50;
+  --status-critical: #FF5722;
+  --surface: #FFFFFF;
+  --line: #E8E0D2;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--honey-brown);
+  background-color: var(--honey-cream);
+  background-image: radial-gradient(circle at 50% 0, #FFFDF5 0%, var(--honey-cream) 55%);
+  min-height: 100vh;
+}
+.container { max-width: 900px; margin: 0 auto; padding: 1.5rem 1.25rem 0; }
+header {
+  background: var(--honey-gold);
+  color: var(--honey-brown);
+  border-radius: var(--radius-lg);
+  border-bottom: 4px solid var(--honey-accent);
+  box-shadow: 0 4px 16px rgba(77, 59, 19, .16);
+  padding: 2rem 1.5rem 1.75rem;
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+.brand-mark { width: 72px; height: 72px; margin: 0 auto .9rem; }
+.brand-mark svg { display: block; width: 100%; height: 100%; border-radius: 18px; box-shadow: 0 2px 8px rgba(77, 59, 19, .28); }
+.app-name { margin: 0 0 .35rem; font-size: 2.1rem; font-weight: 800; letter-spacing: -.02em; color: var(--honey-brown); }
+.app-name span { color: var(--honey-brown); }
+.subtitle { margin: 0; font-size: 1.05rem; font-weight: 500; color: var(--honey-brown); }
+.last-updated { margin: .6rem 0 0; font-size: .9rem; font-weight: 500; color: var(--honey-brown); }
+.bee-icon { font-size: 3rem; margin-bottom: 1rem; }
+.lang-switch { margin: 0 0 1rem; text-align: right; font-size: .9rem; color: var(--honey-brown); }
+.lang-switch a { color: var(--honey-brown); font-weight: 600; text-decoration: underline; text-decoration-color: var(--honey-accent); text-underline-offset: 2px; }
+.lang-switch a.active { background: var(--honey-light); border-radius: var(--radius-pill); padding: .05rem .55rem; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 0 0 1.75rem; }
+nav a { display: inline-block; padding: .6rem 1.15rem; border-radius: var(--radius-pill); border: 2px solid var(--honey-gold); background: var(--surface); color: var(--honey-brown); font-weight: 600; text-decoration: none; }
+nav a:hover { background: var(--honey-light); }
+nav a.active { background: var(--honey-gold); border-color: var(--honey-gold); }
+main { background: var(--surface); border: 1px solid var(--honey-brown-very-light); border-radius: var(--radius-lg); box-shadow: 0 6px 24px rgba(77, 59, 19, .10); padding: 2.25rem; overflow-wrap: anywhere; }
+main > :first-child { margin-top: 0; }
+h1 { margin: 0 0 1.25rem; padding-bottom: .6rem; border-bottom: 3px solid var(--honey-gold); color: var(--honey-brown); font-size: 1.75rem; line-height: 1.3; }
+h2 { margin: 2rem 0 .75rem; color: var(--honey-brown); font-size: 1.3rem; line-height: 1.35; }
+h3 { margin: 1.5rem 0 .5rem; padding-left: .6rem; border-left: 4px solid var(--honey-accent); color: var(--honey-brown); font-size: 1.08rem; }
+p { margin: 0 0 .9rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.5rem; }
+li { margin-bottom: .4rem; }
+a { color: var(--honey-brown); text-decoration: underline; text-decoration-color: var(--honey-accent); text-underline-offset: 2px; }
+a:hover { background: var(--honey-light); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--honey-accent); outline-offset: 2px; }
+code { background: var(--honey-brown-very-light); border-radius: 6px; padding: .1em .35em; font-size: .92em; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 1.75rem 0; }
+.highlight, .warning, .success { margin: 1.25rem 0; padding: 1rem 1.25rem; border-radius: var(--radius-md); border-left: 4px solid var(--honey-gold); background: var(--honey-cream); }
+.highlight { background: #FFFBEB; }
+.warning { border-left-color: var(--status-critical); background: #FFF4F1; }
+.success { border-left-color: var(--status-active); background: #F3F9F0; }
+.highlight > :last-child, .warning > :last-child, .success > :last-child { margin-bottom: 0; }
+.data-table { width: 100%; margin: 1.25rem 0; border-collapse: collapse; font-size: .95rem; }
+.data-table th, .data-table td { padding: .7rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.data-table th { background: var(--honey-gold); color: var(--honey-brown); font-weight: 700; }
+.data-table tr:nth-child(even) td { background: #FDFBF4; }
+.contact-box { margin-top: 2rem; padding: 1.5rem; border-radius: var(--radius-md); background: var(--honey-brown); color: var(--honey-cream); }
+.contact-box h2, .contact-box h3 { margin-top: 0; padding-left: 0; border-left: 0; color: var(--honey-gold); }
+.contact-box a { color: var(--honey-cream); text-decoration-color: var(--honey-gold); }
+.contact-box a:hover { background: rgba(233, 207, 0, .18); }
+.section { margin-bottom: 2rem; }
+.card { margin: 1.25rem 0; padding: 1.25rem; border-radius: var(--radius-md); background: var(--honey-brown-very-light); }
+.btn { display: inline-block; padding: .6rem 1.2rem; border-radius: var(--radius-pill); background: var(--honey-gold); color: var(--honey-brown); font-weight: 700; text-decoration: none; }
+.muted, .secondary { color: var(--hive-brown); }
+.legal-small { font-size: .9em; opacity: .85; }
+footer { padding: 2rem 1rem 2.5rem; text-align: center; color: var(--honey-brown); font-size: .85rem; opacity: .8; }
+footer p { margin: .25rem 0; }
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .container { padding: 1rem .85rem 0; }
+  header { padding: 1.6rem 1rem 1.4rem; }
+  .brand-mark { width: 60px; height: 60px; }
+  .app-name { font-size: 1.75rem; }
+  main { padding: 1.35rem 1.1rem; border-radius: var(--radius-md); }
+  h1 { font-size: 1.45rem; }
+  .data-table { font-size: .85rem; }
+  .data-table th, .data-table td { padding: .5rem .45rem; }
+  nav a { padding: .5rem .9rem; font-size: .95rem; }
+}
+/* Bewusst KEIN Dark-Theme-Block: Die App ist light-only
+   (BeemasterTheme(darkTheme = false)), der WebView wuerde aber dem System-Darkmode
+   folgen. Ohne Block bleibt das Dokument im Beemaster-Hell-Schema. */
+</style>
+    <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><g transform="translate(0,-28.362183)"><rect style="opacity:1;fill:#ffebb4;fill-opacity:1;stroke:#eed089;stroke-width:1.1200;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0" width="1027.7296" height="1025.6576" x="-2.0720356" y="0.41440767" transform="translate(0,28.362183)" /><path style="fill:none;stroke:#4d3b13;stroke-width:103.0734;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 279.67949,144.96004 461.96951,0 230.02567,398.43271 -230.21659,398.72895 -460.35409,0 L 50.847968,543.32695 z" /><path transform="matrix(0,45.525231,-45.525231,0,1207.3846,88.81291)" style="fill:#e9cf00;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 15.15259,15.246049 a 4.2801147,2.115459 0 1 1 -8.560229,0 4.2801147,2.115459 0 1 1 8.560229,0 z" /><path style="fill:#4d3b13;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 6.6907539,15.39364 a 1.0331311,0.88554096 0 1 1 -2.0662622,0 1.0331311,0.88554096 0 1 1 2.0662622,0 z" transform="matrix(0,45.525231,-45.525231,0,1215.2236,85.453375)" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 442.17407,670.32348 c 0,0 -75.06701,-13.55586 -82.34308,99.26431 -7.27612,112.82017 -7.27612,112.82017 -7.27612,112.82017" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 586.27854,670.32348 c 0,0 75.06701,-13.55586 82.34308,99.26431 7.27611,112.82017 7.27611,112.82017 7.27611,112.82017" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 588.24764,546.39215 c 0,0 72.63555,-23.30004 94.66999,87.58645 22.03444,110.88649 22.03444,110.88649 22.03444,110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 440.63495,546.39215 c 0,0 -72.63551,-23.30004 -94.66999,87.58645 -22.03444,110.88649 -22.03444,110.88649 -22.03444,110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 591.57372,501.70609 c 0,0 72.63555,23.30008 94.66999,-87.58645 22.03444,-110.88649 22.03444,-110.88649 22.03444,-110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7630;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 437.27542,501.70609 c 0,0 -72.6356,23.30008 -94.67004,-87.58645 C 320.57094,303.23315 320.57094,303.23315 320.57094,303.23315" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 602.89243,588.26426 c 0,0 -85.12053,-26.10212 -182.53492,0" /><path style="fill:#4d3b13;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 6.6907539,15.39364 a 1.0331311,0.88554096 0 1 1 -2.0662622,0 1.0331311,0.88554096 0 1 1 2.0662622,0 z" transform="matrix(0,45.525231,-45.525231,0,1223.0625,177.28077)" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 602.33247,472.7189 c 0,0 -85.12053,26.10212 -182.53492,0" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 603.45234,674.69363 c 0,0 -85.12053,-26.10212 -182.53491,0" /><path style="fill:none;stroke:#4d3b13;stroke-width:9.1050;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 546.63084,295.97493 c 0,0 -24.29044,-37.33921 0.81354,-72.35485 18.59815,-25.94132 28.26211,-14.86294 28.26211,-14.86294" /><path style="fill:none;stroke:#4d3b13;stroke-width:9.1050;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 488.96786,295.97493 c 0,0 24.29044,-37.33921 -0.81354,-72.35485 -18.59815,-25.94132 -28.26211,-14.86294 -28.26211,-14.86294" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.5300;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 459.4229,499.89963 c 5.52253,-177.88816 -37.63614,-39.9807 -184.68831,102.6488 -51.7562,42.1308 -54.56323,53.5187 -43.93758,91.2697 16.96589,45.1676 70.62016,-0.2341 125.99856,-19.5984 34.904,-12.2049 100.22838,-88.6947 102.62733,-174.3201 z" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.5300;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 568.043,499.89963 c -5.52253,-177.88816 37.63614,-39.9807 184.68831,102.6488 51.7562,42.1308 54.56323,53.5187 43.93758,91.2697 -16.96589,45.1676 -70.62016,-0.2341 -125.99856,-19.5984 -34.904,-12.2049 -100.22838,-88.6947 -102.62733,-174.3201 z" /></g></svg></div>
+            <h1 class="app-name">Bee<span>master</span></h1>
+            <p class="subtitle">L'app per gli apicoltori</p>
+            <p class="last-updated">Informativa privacy – Version 2026-12-01</p>
+        </header>
+
+        <div class="lang-switch"><a href="agb.html">🇩🇪 Deutsch</a> | <a href="agb_at.html">🇦🇹 Deutsch (AT)</a> | <a href="agb_hu.html">🇭🇺 Magyar</a></div>
+
+        <nav>
+            <a href="privacy_it.html">Informativa privacy</a>
+            <a href="agb_it.html" class="active">Condizioni di vendita e di utilizzo</a>
+            <a href="eula_it.html">EULA</a>
+            <a href="impressum_it.html">Impressum</a>
+            <a href="konto-loeschen_it.html">Eliminazione dell'account</a>
+            <a href="daten-anfordern_it.html">Richiesta dei dati</a>
+        </nav>
+
+        <main>
+<h1>Condizioni di vendita e di utilizzo (AGB)</h1>
+
+<p>Le seguenti condizioni si applicano all'utilizzo di Beemaster e all'acquisto di funzioni<br>premium. I rapporti contrattuali sono disciplinati dal diritto italiano (Codice civile, Codice<br>del consumo). Il Decreto Legislativo 6 settembre 2005, n. 206 (Codice del consumo) recepisce<br>la direttiva 2011/83/UE sui diritti dei consumatori.</p>
+
+<p class="legal-small">Riferimento normativo :
+ <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206" target="_blank" rel="noopener">D.Lgs. 206/2005 (Codice del consumo) – Normattiva</a> |
+ <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262" target="_blank" rel="noopener">Codice Civile – Normattiva</a> |
+ <a href="https://eur-lex.europa.eu/eli/dir/2011/83/oj" target="_blank" rel="noopener">Direttiva 2011/83/UE – EUR-Lex</a>.
+</p>
+
+<h2>§1. Fornitore e venditore</h2>
+
+<h3>Responsabile</h3>
+
+<ul>
+<li><strong>Nome :</strong> Jens Kübler</li>
+<li><strong>Indirizzo :</strong> Max-Beckmann-Straße 39, 76227 Karlsruhe, Germania</li>
+<li><strong>E-mail :</strong> <a href="mailto:support@dolphincrusher.com">support@dolphincrusher.com</a></li>
+</ul>
+
+<p>L'acquisto di funzioni premium avviene tramite <strong>Google Play</strong>. Nell'acquisto,<br><strong>Google Commerce Limited</strong>, Dublino, Irlanda, agisce come venditore. Per l'acquisto si<br>applicano inoltre i termini e le condizioni di rimborso di Google Play per i contenuti<br>digitali.</p>
+
+<p><strong>Google è il venditore del pacchetto di crediti; Beemaster fornisce il servizio digitale.</strong></p>
+
+<p>Per gli acquisti effettuati tramite Google Play, <strong>Google Commerce Limited</strong> è il venditore; Google gestisce il pagamento e i rimborsi. Il Fornitore eroga il servizio digitale e resta la Sua controparte contrattuale per la sua fornitura. I Suoi diritti legali restano impregiudicati.</p>
+
+<h2>§2. Abbonamenti e rinnovo automatico</h2>
+
+<p>Le funzioni premium possono essere offerte in abbonamento. **Gli abbonamenti si rinnovano<br>automaticamente** ("rinnovano automaticamente") alla scadenza del rispettivo periodo, a meno<br>che tu non li disattivi entro 24 ore prima della scadenza nelle impostazioni di Google Play. Il<br>pagamento viene addebitato tramite il metodo di pagamento associato al tuo account Google Play.</p>
+
+<h2>Crediti (saldo)</h2>
+
+<p><strong>Crediti di base:</strong> Gli abbonamenti includono un budget di crediti di base per periodo di fatturazione (HOBBY 400, STANDARD 1.200, PREMIUM 4.000 crediti di base al mese; la versione base gratuita non ha un budget mensile e riceve una tantum 40 crediti di benvenuto). I crediti di base non utilizzati rimangono come saldo.</p>
+
+<p>Per le funzioni AI (in particolare l'assistente vocale) l'utente può acquistare pacchetti di crediti tramite il Google Play Store. Venditore e controparte contrattuale del contratto di acquisto è Google (merchant of record); il prezzo indicato nel processo di acquisto Google, IVA applicabile inclusa, è il prezzo fatturato. <strong>Tassi di consumo:</strong> Un credito corrisponde al controvalore di fino a 1.000 token elaborati (prezzo di riferimento ca. 5 centesimi). La funzione vocale cloud viene fatturata con 24 crediti per minuto; la fatturazione avviene al secondo in modo proporzionale (arrotondata per eccesso ai crediti interi, almeno 1 credito per sessione con audio, 0 crediti senza audio). Ciò vale per il riconoscimento in tempo reale e batch. Una domanda della sezione Sapere costa 1 credito per domanda. Una scansione di ricevuta costa 1 credito per ogni pagina iniziata, almeno 1 credito per scansione e al massimo 50 pagine per scansione e complessivamente non più di 400 pagine al mese. I tassi vigenti sono indicati nell'app prima dell'utilizzo; le modifiche si applicano solo previo preavviso. <strong>In caso di modifica del tasso di consumo, il saldo esistente viene adeguato in modo da non comportare svantaggi per l'utente (arrotondato per eccesso a suo favore); i nuovi acquisti sono soggetti al nuovo tasso. Un adeguamento dei crediti esistenti senza questa compensazione è consentito solo con il consenso esplicito dell'utente.</strong></p>
+
+<p><strong>Nessuna scadenza:</strong> I crediti acquistati non scadono, nemmeno dopo un lungo<br>periodo di inattività.</p>
+
+<p><strong>Consumo:</strong> Il consumo avviene con precisione per token per ogni richiesta AI<br>e viene registrato lato server. I crediti non consumati restano come saldo.</p>
+
+<p><strong>Rimborso in caso di cancellazione dell'account:</strong> In caso di cancellazione<br>dell'account, il fornitore rimborsa, su richiesta dell'utente, esclusivamente un eventuale<br>saldo residuo di **crediti aggiuntivi effettivamente acquistati e non ancora rimborsati o<br>stornati** (pacchetti di crediti). Il budget mensile dell'abbonamento e i crediti gratuiti<br>costituiscono un budget di utilizzo e non vengono rimborsati in denaro. Per l'acquisto dei<br>crediti vale inoltre il diritto di recesso legale (vedi sezione „§3. Diritto di recesso").</p>
+
+<h2>§3. Diritto di recesso</h2>
+
+<p>Per i contratti a distanza e fuori dei locali commerciali, i consumatori hanno un diritto di<br>recesso legale di <strong>14 giorni</strong> ai sensi del Codice del consumo (artt. 52 ss.). Per i servizi<br>digitali il diritto di recesso può decadere ai sensi dell'art. 59, comma 1, lett. a) del Codice<br>del consumo se l'esecuzione è iniziata con il tuo espresso consenso prima della scadenza del<br>termine e sei stato informato della perdita del diritto. Se il servizio è eseguito solo<br>parzialmente, devi un importo proporzionale per la parte eseguita fino al recesso.</p>
+
+<h2>§4. Erogazione del servizio</h2>
+
+<p>Beemaster è un'app. La maggior parte delle funzioni funziona <strong>offline</strong>. Le funzioni premium<br>sono fornite per la durata dell'abbonamento. Per alcune funzioni (ad es. meteo, mappe, account<br>facoltativo) è necessaria una connessione a Internet. Ci impegniamo a garantire un'elevata<br>disponibilità, ma non possiamo garantirla. Alla scadenza<br>dell'abbonamento l'uso torna alla versione base gratuita; i dati memorizzati localmente sul<br>dispositivo restano leggibili ed esportabili. I dati memorizzati dal fornitore (in particolare i<br>backup cloud) vengono cancellati entro 30 giorni dalla scadenza. Gli obblighi legali di conservazione restano impregiudicati.</p>
+
+<h2>§5. Limitazione di responsabilità</h2>
+
+<p>Siamo responsabili per dolo e colpa grave nonché per danni a vita, incolumità fisica o salute<br>secondo le disposizioni di legge. Le norme sulla garanzia per vizi della vendita restano<br>invariate. Per violazioni lievemente colpose di obblighi contrattuali essenziali rispondiamo<br>limitatamente al danno prevedibile, esclusi i danni consequenziali. La responsabilità per le<br>raccomandazioni degli esperti di apicoltura è esclusa, salvo dolo o colpa grave.</p>
+
+<h2>La <strong>previsione di bottinatura</strong> (previsione dei periodi di fioritura e della produzione di nettare) è una stima statistica basata su dati pubblici meteorologici e fenologici (Servizio meteorologico tedesco). Può discostarsi a livello regionale e, in casi singoli, di alcuni giorni e non sostituisce l'osservazione sul posto. Non vi è alcuna garanzia che i periodi di fioritura o le condizioni di bottinatura previsti si verifichino.</h2>
+
+<p>§6. Risoluzione alternativa delle controversie</p>
+
+<p>I consumatori italiani possono sottoporre le controversie a una procedura di<br><strong>mediazione</strong> (D.Lgs. 28/2010) o a organismi di composizione delle controversie, nonché,<br>per le controversie transfrontaliere, al <strong>Centro europeo dei consumatori</strong>. Non siamo<br>obbligati né disposti a partecipare a procedure di risoluzione alternativa delle controversie<br>dinanzi a un organismo di composizione, oltre alla mediazione sopra indicata.<br>La funzione di recesso è accessibile tramite le impostazioni dell’app durante il periodo di recesso.</p>
+
+<p class="legal-small">Nota : la precedente piattaforma europea per la
+ risoluzione online delle controversie (ODR) è stata abrogata dal regolamento (UE) 2024/3228 e
+ non è più disponibile dal 20 luglio 2025. Per le controversie transfrontaliere, i consumatori
+ dell'UE possono utilizzare la piattaforma europea per i reclami dei consumatori.
+</p>
+
+<h2>§7. Legge applicabile e foro competente</h2>
+
+<p>Per i contratti con i consumatori si applicano le disposizioni inderogabili del Paese in cui il<br>consumatore ha la residenza abituale, indipendentemente dalla clausola sulla legge applicabile.<br>Se sei un consumatore, si applicano inoltre le disposizioni a tutela del consumatore del tuo<br>Paese. In caso contrario si applica il diritto italiano.</p>
+
+<h2>§8. Modifiche e clausola di salvaguardia</h2>
+
+<p>Ci riserviamo il diritto di modificare le presenti condizioni con un congruo preavviso. Qualora<br>una clausola sia nulla, le restanti clausole restano in vigore (clausola di salvaguardia).</p>
+
+<p><strong>Variazioni di prezzo degli abbonamenti:</strong> Il Fornitore può offrire nuovi prezzi per il futuro. Per gli abbonamenti in corso, un aumento di prezzo diventa efficace solo alla fine del rispettivo periodo e solo se l'utente vi acconsente espressamente in anticipo. Il Fornitore, o Google per gli abbonamenti acquistati tramite Google Play, informa l'utente in anticipo in modo chiaro e comprensibile sul nuovo prezzo, sulla data di decorrenza e sulla possibilità di non acconsentire. Se l'utente non acconsente, il nuovo prezzo non viene addebitato; l'abbonamento termina alla fine del periodo in corso. Le riduzioni di prezzo vengono comunicate; si applicano immediatamente ai nuovi acquisti e, per gli abbonamenti in corso, al rinnovo successivo. I diritti legali dell'utente, in particolare il diritto di recedere per giusta causa e i diritti previsti dalla normativa applicabile, restano impregiudicati.</p>
+
+<p><strong>Aggiornamenti di sicurezza e periodo di supporto (Cyber Resilience Act):</strong> Il fornitore mette a disposizione aggiornamenti di sicurezza per l'app per risolvere le vulnerabilità e rispetta il regolamento (UE) 2024/2847 (Cyber Resilience Act, <a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj" target="_blank" rel="noopener">EUR-Lex</a>). Il periodo di supporto è di almeno cinque anni dalla messa sul mercato della versione interessata; gli aggiornamenti di sicurezza pubblicati restano disponibili per almeno dieci anni o fino alla fine del periodo di supporto. Gli aggiornamenti di sicurezza sono forniti gratuitamente. Gli utenti saranno informati della fine del periodo di supporto; la data di fine prevista (almeno mese e anno) sarà indicata al momento dell'acquisto. Le vulnerabilità possono essere segnalate a <a href="mailto:support@dolphincrusher.com">support@dolphincrusher.com</a>. In caso di cessazione dell'attività, gli utenti e le autorità competenti di vigilanza del mercato saranno informati in anticipo. Informazioni di sicurezza dettagliate (divulgazione coordinata delle vulnerabilità, istruzioni per l’uso sicuro, dichiarazione di conformità UE) sono disponibili nell’app nella sezione “Sicurezza” e sul sito web indicato nelle informazioni legali. Gli aggiornamenti di sicurezza sono forniti gratuitamente anche dopo la fine dell'abbonamento per la versione attuale per almeno cinque anni dall'immissione sul mercato.</p>
+
+<div class="highlight">
+<p><strong>Nota :</strong> gli acquisti tramite Google Play supportano i rimborsi secondo le<br>regole di Google. I Suoi diritti legali restano impregiudicati. Per domande su abbonamenti o rimborsi, si prega di rivolgersi a Google Play.</p>
+</div>
+
+<h2>9. Lingua</h2>
+
+<p>Le presenti condizioni sono redatte in italiano. Le altre versioni linguistiche sono<br>traduzioni non vincolanti. **In caso di divergenza fa fede esclusivamente la versione<br>italiana.**</p>
+</main>
+
+        <footer>
+            <p>Beemaster – apicoltura</p>
+            <p>© 2026 Jens Kübler | <a href="index.html">Informativa privacy</a> | <a href="eula_it.html">EULA</a> | <a href="impressum_it.html">Impressum</a></p>
+            <p>Le presenti condizioni si applicano all'app Beemaster per Android. Version 2026-11-09.</p>
+        </footer>
+    </div>
+</body>
+</html>
