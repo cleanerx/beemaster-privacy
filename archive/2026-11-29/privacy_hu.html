@@ -623,6 +623,24 @@ footer p { margin: .25rem 0; }
 
 <p><strong>Adatminimalizálás és adatvédelmi tervezés (a GDPR 25. cikke):</strong> Az alkalmazás az adattakarékosság elve alapján készült: csak a funkcióhoz szükséges személyes adatok kerülnek feldolgozásra, és az alapértelmezett beállítások adatvédelmi szempontból kedvezőek (pl. hozzájárulás nélkül nincs statisztika-gyűjtés).</p>
 
+<h3>Törlés (a GDPR 17. cikke)</h3>
+
+<p>A <strong>fióktörlés</strong> esetén az adataid aránytalan késedelem nélkül, teljes körűen törlésre kerülnek (fiók, kaptárak/családok/ellenőrzések, felhőalapú biztonsági mentések a titkosított mentési fájlokkal együtt). A <strong>törlési határidők</strong> adattípusonként a 6. pontban (Adatmegőrzés) szerepelnek: fióktörlési audit-napló <strong>3 év</strong> (a teljes törlés igazolására), adóügyi okokból megőrzendő <strong>bizonylatok 8 év</strong> (a fiókra való hivatkozás eltávolítása / anonimizálás), felhőalapú mentések az előfizetés megszűnése után legfeljebb <strong>30 nap</strong>.</p>
+
+<p><strong>Kivételek a azonnali törlés alól</strong> (törvényi kötelezettségek, a GDPR 17. cikk (3) bekezdése):<br>- adóügyi relevanciájú bizonylatok megőrzése (8 év, UStG/§ 147 AO) — lezárt tárolás, tartalmi adatokhoz való hozzáférés nélkül,<br>- igények igazolása vagy védelme a elévülési idő lejártáig (legfeljebb 3 év; folyamatban lévő per esetén az eljárás végéig + 3 év — jogi visszatartás/Legal Hold),<br>- biztonsági mentések hibamentes működése: adatvédelmi incidens esetén gondoskodunk arról, hogy a már törölt adatrekordok a <strong>visszaállított mentésekben zárolva</strong> legyenek, és legkésőbb azok megújításakor véglegesen törlődjenek (a felügyeleti hatóságok gyakorlata szerinti törlési szubsztitútum).</p>
+
+<p>A kivételhez vezető döntést esetenként dokumentáljuk (elszámoltathatóság, a GDPR 5. cikk (2) bekezdése).</p>
+
+<h3>Adathordozhatóság (a GDPR 20. cikke)</h3>
+
+<p>Megkapod az átadott adataidat <strong>strukturált, széles körben használt és géppel olvasható formátumban</strong> (JSON), akadályoztatás nélkül — export az alkalmazásban (Beállítások → Export); terjedelem: kaptárak, családok, ellenőrzések, beállítások (lásd a 6. pont „Export"). Más adatkezelőhöz való átvitelt magad is elvégezheted; közvetlen átadásunkra annyiban kerül sor, amennyiben az technikailag megvalósítható, kérésedre. E jog gyakorlása nem érinti a törlés jogát (a GDPR 17. cikke).</p>
+
+<h3>Tájékoztatás adatvédelmi incidensről (a GDPR 34. cikke)</h3>
+
+<p>Ha az adatvédelmi incidens valószínűsíthetően <strong>magas kockázatot</strong> jelent a jogaidra és szabadságaidra nézve, <strong>azonnal</strong> tájékoztatunk, <strong>különösen erre a célra készített közléssel</strong> (rendszerint <strong>e-mailben</strong>), amelyet nem csomagolunk szabályzat-hírlevelekbe vagy más standard közleményekbe — és <strong>abban a nyelven, amelyet eddig az üzleti kapcsolatban használtunk</strong> (EDSA, 9/2022-es iránymutatás, 88–92. pont). A közlés tartalmazza az incidens jellegét, a várható következményeket, az általunk tett vagy tervezett intézkedéseket (a GDPR 33. cikk (3) bekezdése b–d) és az önvédelmi tanácsokat. Ha a tájékoztatás a GDPR 34. cikk (3) bekezdése (pl. az adatok titkosítása, a kockázat már megszűnt, aránytalan terhelés) miatt marad el, a döntést és annak indokolását dokumentáljuk (idézett iránymutatás 125. pont).</p>
+
+<p>Minden értesítést <strong>naplózunk</strong> (címzett, időpont, csatorna, kézbesítési kísérlet/állapot, tartalom) — a kézbesítési kísérletek bizonyíthatók (elszámoltathatóság, a GDPR 5. cikk (2) bekezdése). A kézbesítés a fiókodban regisztrált e-mail-címre történik; az értesítés nyelve a jogterületed szerinti <strong>hozzájárulási jurisdikciót</strong> követi (ország–nyelv hozzárendelés, 3. pont).</p>
+
 <h3>Panaszjog a felügyeleti hatóságnál (a GDPR 77. cikke)</h3>
 
 <p>Egyéb jogorvoslatok sérelme nélkül panasznak van helye az adatvédelmi felügyeleti hatóságnál, különösen a lakóhelyed szerinti hatóságnál. Az adatkezelőre vonatkozó magyarországi hatóság:</p>
