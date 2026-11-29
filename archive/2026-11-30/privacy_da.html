@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privatlivspolitik | Beemaster</title>
+    <style>
+:root {
+  --honey-gold: #E9CF00;
+  --honey-accent: #FFB300;
+  --honey-cream: #FFF8E1;
+  --honey-light: #FFEBB4;
+  --honey-brown: #4D3B13;
+  --honey-brown-very-light: #F5F0E6;
+  --hive-brown: #8D6E63;
+  --status-active: #4CAF50;
+  --status-critical: #FF5722;
+  --surface: #FFFFFF;
+  --line: #E8E0D2;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--honey-brown);
+  background-color: var(--honey-cream);
+  background-image: radial-gradient(circle at 50% 0, #FFFDF5 0%, var(--honey-cream) 55%);
+  min-height: 100vh;
+}
+.container { max-width: 900px; margin: 0 auto; padding: 1.5rem 1.25rem 0; }
+header {
+  background: var(--honey-gold);
+  color: var(--honey-brown);
+  border-radius: var(--radius-lg);
+  border-bottom: 4px solid var(--honey-accent);
+  box-shadow: 0 4px 16px rgba(77, 59, 19, .16);
+  padding: 2rem 1.5rem 1.75rem;
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+.brand-mark { width: 72px; height: 72px; margin: 0 auto .9rem; }
+.brand-mark svg { display: block; width: 100%; height: 100%; border-radius: 18px; box-shadow: 0 2px 8px rgba(77, 59, 19, .28); }
+.app-name { margin: 0 0 .35rem; font-size: 2.1rem; font-weight: 800; letter-spacing: -.02em; color: var(--honey-brown); }
+.app-name span { color: var(--honey-brown); }
+.subtitle { margin: 0; font-size: 1.05rem; font-weight: 500; color: var(--honey-brown); }
+.last-updated { margin: .6rem 0 0; font-size: .9rem; font-weight: 500; color: var(--honey-brown); }
+.bee-icon { font-size: 3rem; margin-bottom: 1rem; }
+.lang-switch { margin: 0 0 1rem; text-align: right; font-size: .9rem; color: var(--honey-brown); }
+.lang-switch a { color: var(--honey-brown); font-weight: 600; text-decoration: underline; text-decoration-color: var(--honey-accent); text-underline-offset: 2px; }
+.lang-switch a.active { background: var(--honey-light); border-radius: var(--radius-pill); padding: .05rem .55rem; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 0 0 1.75rem; }
+nav a { display: inline-block; padding: .6rem 1.15rem; border-radius: var(--radius-pill); border: 2px solid var(--honey-gold); background: var(--surface); color: var(--honey-brown); font-weight: 600; text-decoration: none; }
+nav a:hover { background: var(--honey-light); }
+nav a.active { background: var(--honey-gold); border-color: var(--honey-gold); }
+main { background: var(--surface); border: 1px solid var(--honey-brown-very-light); border-radius: var(--radius-lg); box-shadow: 0 6px 24px rgba(77, 59, 19, .10); padding: 2.25rem; overflow-wrap: anywhere; }
+main > :first-child { margin-top: 0; }
+h1 { margin: 0 0 1.25rem; padding-bottom: .6rem; border-bottom: 3px solid var(--honey-gold); color: var(--honey-brown); font-size: 1.75rem; line-height: 1.3; }
+h2 { margin: 2rem 0 .75rem; color: var(--honey-brown); font-size: 1.3rem; line-height: 1.35; }
+h3 { margin: 1.5rem 0 .5rem; padding-left: .6rem; border-left: 4px solid var(--honey-accent); color: var(--honey-brown); font-size: 1.08rem; }
+p { margin: 0 0 .9rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.5rem; }
+li { margin-bottom: .4rem; }
+a { color: var(--honey-brown); text-decoration: underline; text-decoration-color: var(--honey-accent); text-underline-offset: 2px; }
+a:hover { background: var(--honey-light); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--honey-accent); outline-offset: 2px; }
+code { background: var(--honey-brown-very-light); border-radius: 6px; padding: .1em .35em; font-size: .92em; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 1.75rem 0; }
+.highlight, .warning, .success { margin: 1.25rem 0; padding: 1rem 1.25rem; border-radius: var(--radius-md); border-left: 4px solid var(--honey-gold); background: var(--honey-cream); }
+.highlight { background: #FFFBEB; }
+.warning { border-left-color: var(--status-critical); background: #FFF4F1; }
+.success { border-left-color: var(--status-active); background: #F3F9F0; }
+.highlight > :last-child, .warning > :last-child, .success > :last-child { margin-bottom: 0; }
+.data-table { width: 100%; margin: 1.25rem 0; border-collapse: collapse; font-size: .95rem; }
+.data-table th, .data-table td { padding: .7rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.data-table th { background: var(--honey-gold); color: var(--honey-brown); font-weight: 700; }
+.data-table tr:nth-child(even) td { background: #FDFBF4; }
+.contact-box { margin-top: 2rem; padding: 1.5rem; border-radius: var(--radius-md); background: var(--honey-brown); color: var(--honey-cream); }
+.contact-box h2, .contact-box h3 { margin-top: 0; padding-left: 0; border-left: 0; color: var(--honey-gold); }
+.contact-box a { color: var(--honey-cream); text-decoration-color: var(--honey-gold); }
+.contact-box a:hover { background: rgba(233, 207, 0, .18); }
+.section { margin-bottom: 2rem; }
+.card { margin: 1.25rem 0; padding: 1.25rem; border-radius: var(--radius-md); background: var(--honey-brown-very-light); }
+.btn { display: inline-block; padding: .6rem 1.2rem; border-radius: var(--radius-pill); background: var(--honey-gold); color: var(--honey-brown); font-weight: 700; text-decoration: none; }
+.muted, .secondary { color: var(--hive-brown); }
+.legal-small { font-size: .9em; opacity: .85; }
+footer { padding: 2rem 1rem 2.5rem; text-align: center; color: var(--honey-brown); font-size: .85rem; opacity: .8; }
+footer p { margin: .25rem 0; }
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .container { padding: 1rem .85rem 0; }
+  header { padding: 1.6rem 1rem 1.4rem; }
+  .brand-mark { width: 60px; height: 60px; }
+  .app-name { font-size: 1.75rem; }
+  main { padding: 1.35rem 1.1rem; border-radius: var(--radius-md); }
+  h1 { font-size: 1.45rem; }
+  .data-table { font-size: .85rem; }
+  .data-table th, .data-table td { padding: .5rem .45rem; }
+  nav a { padding: .5rem .9rem; font-size: .95rem; }
+}
+/* Bewusst KEIN Dark-Theme-Block: Die App ist light-only
+   (BeemasterTheme(darkTheme = false)), der WebView wuerde aber dem System-Darkmode
+   folgen. Ohne Block bleibt das Dokument im Beemaster-Hell-Schema. */
+</style>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="beemaster-legal-version" content="1.2">
+    <meta name="beemaster-legal-date" content="2026-11-30">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><g transform="translate(0,-28.362183)"><rect style="opacity:1;fill:#ffebb4;fill-opacity:1;stroke:#eed089;stroke-width:1.1200;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0" width="1027.7296" height="1025.6576" x="-2.0720356" y="0.41440767" transform="translate(0,28.362183)" /><path style="fill:none;stroke:#4d3b13;stroke-width:103.0734;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 279.67949,144.96004 461.96951,0 230.02567,398.43271 -230.21659,398.72895 -460.35409,0 L 50.847968,543.32695 z" /><path transform="matrix(0,45.525231,-45.525231,0,1207.3846,88.81291)" style="fill:#e9cf00;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 15.15259,15.246049 a 4.2801147,2.115459 0 1 1 -8.560229,0 4.2801147,2.115459 0 1 1 8.560229,0 z" /><path style="fill:#4d3b13;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 6.6907539,15.39364 a 1.0331311,0.88554096 0 1 1 -2.0662622,0 1.0331311,0.88554096 0 1 1 2.0662622,0 z" transform="matrix(0,45.525231,-45.525231,0,1215.2236,85.453375)" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 442.17407,670.32348 c 0,0 -75.06701,-13.55586 -82.34308,99.26431 -7.27612,112.82017 -7.27612,112.82017 -7.27612,112.82017" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 586.27854,670.32348 c 0,0 75.06701,-13.55586 82.34308,99.26431 7.27611,112.82017 7.27611,112.82017 7.27611,112.82017" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 588.24764,546.39215 c 0,0 72.63555,-23.30004 94.66999,87.58645 22.03444,110.88649 22.03444,110.88649 22.03444,110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 440.63495,546.39215 c 0,0 -72.63551,-23.30004 -94.66999,87.58645 -22.03444,110.88649 -22.03444,110.88649 -22.03444,110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 591.57372,501.70609 c 0,0 72.63555,23.30008 94.66999,-87.58645 22.03444,-110.88649 22.03444,-110.88649 22.03444,-110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7630;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 437.27542,501.70609 c 0,0 -72.6356,23.30008 -94.67004,-87.58645 C 320.57094,303.23315 320.57094,303.23315 320.57094,303.23315" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 602.89243,588.26426 c 0,0 -85.12053,-26.10212 -182.53492,0" /><path style="fill:#4d3b13;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 6.6907539,15.39364 a 1.0331311,0.88554096 0 1 1 -2.0662622,0 1.0331311,0.88554096 0 1 1 2.0662622,0 z" transform="matrix(0,45.525231,-45.525231,0,1223.0625,177.28077)" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 602.33247,472.7189 c 0,0 -85.12053,26.10212 -182.53492,0" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 603.45234,674.69363 c 0,0 -85.12053,-26.10212 -182.53491,0" /><path style="fill:none;stroke:#4d3b13;stroke-width:9.1050;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 546.63084,295.97493 c 0,0 -24.29044,-37.33921 0.81354,-72.35485 18.59815,-25.94132 28.26211,-14.86294 28.26211,-14.86294" /><path style="fill:none;stroke:#4d3b13;stroke-width:9.1050;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 488.96786,295.97493 c 0,0 24.29044,-37.33921 -0.81354,-72.35485 -18.59815,-25.94132 -28.26211,-14.86294 -28.26211,-14.86294" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.5300;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 459.4229,499.89963 c 5.52253,-177.88816 -37.63614,-39.9807 -184.68831,102.6488 -51.7562,42.1308 -54.56323,53.5187 -43.93758,91.2697 16.96589,45.1676 70.62016,-0.2341 125.99856,-19.5984 34.904,-12.2049 100.22838,-88.6947 102.62733,-174.3201 z" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.5300;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 568.043,499.89963 c -5.52253,-177.88816 37.63614,-39.9807 184.68831,102.6488 51.7562,42.1308 54.56323,53.5187 43.93758,91.2697 -16.96589,45.1676 -70.62016,-0.2341 -125.99856,-19.5984 -34.904,-12.2049 -100.22838,-88.6947 -102.62733,-174.3201 z" /></g></svg></div>
+            <h1 class="app-name">Bee<span>master</span></h1>
+            <p class="subtitle">Privatlivspolitik for Danmark</p>
+            <p class="last-updated">Privatlivspolitik – Version 1.2 (2026-11-30)</p>
+        </header>
+
+        <div class="lang-switch"><a href="index.html">🇩🇪 Deutsch</a> | <a href="privacy_at.html">🇦🇹 Deutsch (AT)</a> | <a href="privacy_hu.html">🇭🇺 Magyar</a></div>
+
+        <nav>
+            <a href="privacy_da.html" class="active">Privatlivspolitik</a>
+            <a href="agb_da.html">Salgs- og anvendelsesbetingelser</a>
+            <a href="eula_da.html">EULA</a>
+            <a href="impressum_da.html">Kolofon</a>
+            <a href="konto-loeschen_da.html">Sletning af konto</a>
+            <a href="daten-anfordern_da.html">Anmodning om dine data</a>
+        </nav>
+
+        <main>
+<h1>Privatlivspolitik</h1>
+
+<p>Denne privatlivspolitik beskriver, hvordan Beemaster behandler personoplysninger. Vi behandler oplysninger i overensstemmelse med Europa-Parlamentets og Rådets forordning (EU) 2016/679 (databeskyttelsesforordningen) og de danske supplerende regler i databeskyttelsesloven (Lov nr. 502 af 23. maj 2018).</p>
+
+<p>Retsgrundlag : <a href="https://www.retsinformation.dk/eli/lta/2018/502" target="_blank" rel="noopener">Databeskyttelsesloven – retsinformation.dk</a> | <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">Forordning (EU) 2016/679 – EUR-Lex</a>.</p>
+
+<h2>1. Dataansvarlig</h2>
+
+<h3>Dataansvarlig</h3>
+
+<ul>
+<li><strong>Navn :</strong> Jens Kübler</li>
+<li><strong>Adresse :</strong> Max-Beckmann-Straße 39, 76227 Karlsruhe, Tyskland</li>
+<li><strong>E-mail :</strong> <a href="mailto:support@dolphincrusher.com">support@dolphincrusher.com</a></li>
+</ul>
+
+<h2>2. Information i henhold til artikel 13 i databeskyttelsesforordningen</h2>
+
+<p>Vi informerer dig hermed om behandlingen af dine personoplysninger i overensstemmelse med <strong>databeskyttelsesforordningens artikel 13</strong>.</p>
+
+<h3>a) Lokal lagring</h3>
+
+<p>Hovedparten af dine data (hives, biavlere, observationer og meget mere) gemmes <strong>udelukkende lokalt</strong> på din enhed. Disse data forlader ikke din enhed og behandles ikke af os, medmindre du selv eksporterer eller deler dem.</p>
+
+<h3>b) Frivillig konto via Supabase</h3>
+
+<p>Hvis du opretter en valgfri konto, bruges <strong>Supabase</strong> (EU, Irland) som backend. I dette tilfælde behandles de data, der er nødvendige for kontoen (f.eks. e-mailadresse og loginoplysninger), på servere i EU. Du kan slette din konto når som helst.</p>
+
+<h3>c) Firebase Crashlytics / Analytics (opt-in)</h3>
+
+<p>Kun hvis du aktivt har givet dit samtykke (opt-in), bruges <strong>Firebase Crashlytics</strong> og <strong>Firebase Analytics</strong> (Google LLC) til at analysere fejl og forbedre appen. Denne funktionalitet er <strong>standardmæssigt deaktiveret</strong> og aktiveres først efter din udtrykkelige tilladelse. Du kan trække dit samtykke tilbage når som helst i indstillingerne.</p>
+
+<ul>
+<li><strong>Reklame-ID / Play Install Referrer:</strong> Der indsamles ingen reklame-ID (deaktiveret). Til måling af installationskampagner kan Play Install Referrer (kampagne-/referrerdata) blive behandlet.</li>
+</ul>
+
+<h3>d) MapLibre + CARTO-kort</h3>
+
+<p>Til kortvisningen anvendes <strong>MapLibre</strong> og kortdata fra <strong>CARTO</strong> (basemaps.cartocdn.com). Ved indlæsning af kort kan din IP-adresse overføres til denne tjeneste.</p>
+
+<h3>e) Vejrdata</h3>
+
+<p>Til visning af vejrdata og udledning af behandlingsanbefalinger (f.eks. egnethed til varroabehandling) anvendes afhængigt af lokaliteten følgende udbydere:</p>
+
+<ul>
+<li><strong>Bright Sky (privat open source-projekt; datakilde: den tyske vejrtjeneste)</strong> for Tyskland og Bulgarien (CC BY 4.0). I den forbindelse overføres de <strong>geografiske koordinater</strong> for den forespurgte lokalitet samt IP-adressen til <em>api.brightsky.dev</em>. Der sendes ingen kontodata eller identifikatorer med.</li>
+<li><strong>Nationale vejrtjenester</strong> for Tjekkiet (CHMI/ČHMÚ), Ungarn (HungaroMet), Polen (IMGW-PIB) og Slovakiet (SHMÚ) (henholdsvis CC BY 4.0 / CC BY-SA). Disse får adgang til <strong>offentlige stationsdata</strong>; i den forbindelse overføres der <strong>ingen brugerlokationskoordinater</strong> til tjenesterne. Der sendes udelukkende teknisk IP-adressen for enheden med.</li>
+</ul>
+
+<p><strong>Retsgrundlag:</strong> art. 6, stk. 1, litra b) i GDPR.</p>
+
+<p><strong>Bemærkning:</strong> Med Bright Sky kan koordinaterne give mulighed for at drage konklusioner om placeringen af dine bistader. Forespørgslen sker kun, hvis der er gemt koordinater for en lokalitet.</p>
+
+<h3>f) Feedback</h3>
+
+<p>Hvis du sender feedback, behandles de data, du angiver, via <strong>Supabase</strong> (EU, Irland).</p>
+
+<h3>g) Kontoadministration og AI-saldo (credits)</h3>
+
+<p>Til KI-funktioner (især sprogassistenten) kan brugeren oprette en <strong>konto</strong> og købe <strong>credits</strong> (AI-saldo). I den forbindelse behandles følgende data:</p>
+
+<ul>
+<li><strong>Kontodata:</strong> e-mailadresse og adgangskode-hash til login samt Supabase-bruger-ID'et. Behandlingen sker via Supabase Inc. (EU, Irland), retsgrundlag art. 6, stk. 1, litra b) i GDPR (opfyldelse af kontrakt).</li>
+<li><strong>Credit-saldo og -forbrug:</strong> Den aktuelle credit-saldo samt forbruget pr. KI-anmodning gemmes serverside (dokumentation af ydelsesleveringen, art. 6, stk. 1, litra b) i GDPR).</li>
+<li><strong>Pseudonym hash (misbrugsforebyggelse):</strong> Vi gemmer en pseudonym hash af din e-mailadresse (HMAC-SHA256 med en hemmelighed, der kun findes på serveren), så de engangsfrie kreditter ikke kan opnås igen ved at slette og genskabe en konto. Den indeholder ingen læsbar tekst, bruges kun til dette formål og slettes automatisk 24 måneder efter den seneste tildeling (art. 6, stk. 1, litra f, i GDPR).</li>
+<li><strong>Aggregerede brugsstatistikker:</strong> For at sikre driften og til kapacitetsplanlægning indsamles aggregerede, ikke personhenførbare nøgletal (f.eks. antal AI-interaktioner og gennemsnitlig samtalelængde) på grundlag af vores legitime interesse (art. 6, stk. 1, litra f) i GDPR).</li>
+<li><strong>Samtykkedokumentation:</strong> De samtykker, der gives i forbindelse med kontobrugen, gemmes i henhold til afsnit h).</li>
+</ul>
+
+<p>Saldoen udløber ikke. Ved sletning af kontoen refunderes en eventuel restsaldo efter ønske; de tilknyttede data slettes sammen med kontoen (kontosletning, art. 17 i GDPR).</p>
+
+<h3>h) Samtykkeregistre (art. 7, stk. 1, GDPR)</h3>
+
+<p>Til at dokumentere givne samtykker (bevisbyrden påhviler den dataansvarlige i henhold til art. 7, stk. 1, GDPR) gemmes et samtykkebevis, når EULA, salgs- og anvendelsesbetingelserne samt denne privatlivspolitik accepteres. Dette sker, så snart en <strong>konto</strong> oprettes eller anvendes. Beviset gemmes krypteret hos Supabase (EU, Irland) og indeholder:</p>
+
+<ul>
+<li>Bruger-id (Supabase-bruger-id) og e-mailadresse</li>
+<li>Version af den accepterede politik samt tidspunktet for samtykket</li>
+<li>SHA-256-kontrolsum (hash) for den politiktekst, der var gældende på tidspunktet for samtykket</li>
+<li>User-agent (app-version/enhed) og IP-adresse fastslået af serveren</li>
+<li>Type af samtykke (f.eks. PRIVACY, EULA, TERMS) og retsområde</li>
+</ul>
+
+<p><strong>Opbevaring :</strong> Uden premium-køb slettes beviset ved kontosletning. Ved premium-køb gælder den lovpligtige skatteretlige opbevaringspligt (10 år, art. 5, stk. 1, litra e) i GDPR); ved retstvister udskydes sletningen til sagens afslutning plus 3 år (legal hold).</p>
+
+<p><strong>Retsgrundlag :</strong> art. 6, stk. 1, litra f) i GDPR (berettiget interesse i dokumentationen henholdsvis opfyldelsen af lovpligtige opbevaringspligter).</p>
+
+<h3>i) Mollie (alternativ fakturering)</h3>
+
+<p>Til "alternativ fakturering" (Google User Choice Billing) stiller udbyderen en betalingsafvikling via en betalingsudbyder til rådighed:</p>
+
+<ul>
+<li><strong>Formål :</strong> afvikling af alternative in-app-betalinger (f.eks. AI-kreditter, premium-niveauer) uden for Google Play-faktureringen.</li>
+<li><strong>Virksomhed :</strong> Mollie B.V. (betalingsudbyder).</li>
+<li><strong>Data :</strong> ordre-/betalingsdata (beløb, valuta, beskrivelse, betalingsmetode) samt en reference til knytning. Udbyderen modtager ingen betalingsdata.</li>
+<li><strong>Behandling :</strong> adgang til Mollie-API'et sker <strong>serverside</strong> (Supabase Edge Function, EU); API-nøglen gemmes ikke i appen. Appen åbner kun den kasseside, Mollie stiller til rådighed.</li>
+<li><strong>Retsgrundlag :</strong> art. 6, stk. 1, litra b) i GDPR (opfyldelse af kontrakt).</li>
+<li><strong>Bemærkning :</strong> denne faktureringsform er i øjeblikket kun tilgængelig i test-builds; den aktiveres først, når Google Play har godkendt den.</li>
+</ul>
+
+<h3>j) AI-spraakassistent Microsoft Azure AI Speech</h3>
+
+<p>Til den valgfrie AI-spraakassistent (premium-funktion) behandles spraakinput (talegenkendelse, STT) og spraakoutput (text-to-speech, TTS) via tjenesten <strong>Azure AI Speech</strong> fra Microsoft. Følgende gælder:</p>
+
+<ul>
+<li><strong>Formål :</strong> omdannelse af din spraakinput til tekst (STT) til interaktion med spraakassistenten samt afspilning af svaret som tale (TTS).</li>
+<li><strong>Virksomhed :</strong> Microsoft Corporation (Microsoft Ireland Operations Ltd. som EU-udbyder).</li>
+<li><strong>Data :</strong> lyddata (spraakoptagelse) samt de tekniske data, der er nødvendige for behandlingen. Overførslen er <strong>krypteret</strong> (TLS). Azure-abonnementsnøglen ligger udelukkende serverside; appen sender kun et kortlivet, JWT-beskyttet adgangstoken.</li>
+<li><strong>Opbevaringssted :</strong> EU-datacenter (region Sverige Centrale, <em>swedencentral</em>). Azure AI Speech behandler data kun i den region, hvor ressourcen er placeret.</li>
+<li><strong>Retsgrundlag :</strong> art. 6, stk. 1, litra b) i GDPR (opfyldelse af kontrakt, levering af den købte premium-funktion) eller samtykke, for så vidt talegenkendelsen på enheden ikke er tilstrækkelig.</li>
+<li><strong>Databehandleraftale :</strong> Der foreligger en databehandleraftale (DPA) med Microsoft i henhold til art. 28 i GDPR inden for rammerne af Microsoft Online Services Terms og Microsoft Data Protection Addendum. Microsoft anvender ikke dataene til at forbedre egne AI-modeller.</li>
+<li><strong>Privatlivsoplysninger :</strong> <a href="https://www.microsoft.com/privacy" target="_blank" rel="noopener">microsoft.com/privacy</a> og <a href="https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all" target="_blank" rel="noopener">Data Protection Addendum</a>.</li>
+</ul>
+
+<h3>k) Brevo (e-mailafsendelse til kontofunktioner)</h3>
+
+<p>Til afsendelse af e-mails i forbindelse med kontofunktionerne (f.eks. bekræftelse af e-mailadressen, nulstilling af adgangskode) anvender udbyderen e-mailudbyderen <strong>Brevo</strong>:</p>
+
+<ul>
+<li><strong>Formål :</strong> afsendelse af transaktionsmæssige konto-e-mails.</li>
+<li><strong>Virksomhed :</strong> Brevo (tidligere Sendinblue), Paris, Frankrig (EU).</li>
+<li><strong>Data :</strong> modtagerens e-mailadresse samt det indhold, der kræves for den pågældende e-mailtype. Der finder ingen sporing til reklameformål sted.</li>
+<li><strong>Opbevaringssted :</strong> EU-datacentre (Frankrig).</li>
+<li><strong>Retsgrundlag :</strong> art. 6, stk. 1, litra b) i GDPR (opfyldelse af kontrakt, levering af kontofunktionen).</li>
+<li><strong>Databehandleraftale :</strong> Der foreligger en databehandleraftale (DPA) med Brevo i henhold til art. 28 i GDPR; Brevo behandler dataene udelukkende efter instruks.</li>
+<li><strong>Privatlivsoplysninger :</strong> <a href="https://www.brevo.com/legal/termsofuse" target="_blank" rel="noopener">brevo.com/legal/termsofuse</a> (se der i afsnittet "Data Processing Agreement").</li>
+</ul>
+
+<h3>l) Google OAuth (Google Ireland Limited)</h3>
+
+<p>Til login med din Google-konto ("Sign in with Google") tilbydes Google OAuth 2.0 som login-metode. I den forbindelse behandles følgende data:</p>
+
+<ul>
+<li><strong>Formål :</strong> autentificering og oprettelse af konto ved login med din Google-konto.</li>
+<li><strong>Data :</strong> Google-kontoens e-mailadresse, Google-profilnavn, Google-profilbillede (valgfrit) samt Google-bruger-ID'et. Appen anmoder udelukkende om scopes <code>openid</code>, <code>email</code> og <code>profile</code> – ingen adgang til Gmail, Google Drive eller andre Google-tjenester.</li>
+<li><strong>Virksomhed :</strong> Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland (for brugere i EU).</li>
+<li><strong>Retsgrundlag :</strong> art. 6, stk. 1, litra b) i GDPR (opfyldelse af kontrakt – levering af den valgte login-metode).</li>
+<li><strong>Videresendelse til Supabase :</strong> Autentificeringsdataene behandles via Supabase Inc. (EU, Irland) som databehandler (JWT-administration, konti), kontrakt i henhold til art. 28 i GDPR, EU-standardkontraktklausuler.</li>
+<li><strong>Privatlivsoplysninger :</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+<li><strong>Tilbagekaldelse :</strong> Du kan til enhver tid tilbagekalde din Google-kontos adgang til appen i din Google-konto under "tredjepartsadgang".</li>
+</ul>
+
+<h3>m) Cloud-backup (valgfri premiumfunktion, Scaleway Object Storage)</h3>
+
+<p>For premiumbrugere er der den valgfri mulighed for at oprette en <strong>krypteret cloud-backup</strong> af dine statedata (sikkerhedskopi i tilfælde af tab eller skift af enhed). Der gælder følgende:</p>
+
+<ul>
+<li><strong>Formål :</strong> krypteret sikkerhedskopi af dine lokale statedata (stader, folk, kontroller, fotos, finanser) i skyen, så du kan gendanne dem efter tab eller skift af enhed.</li>
+<li><strong>Kryptering (E2E) :</strong> backup'en krypteres <strong>på klientsiden</strong> med en af dig valgt passphrase (PBKDF2 → AES-256-GCM) <strong>før</strong> den uploades. Udbydere kan ikke læse indholdet. Passphrase'en gemmes ikke på servere; <strong>mister du den, er en gendannelse ikke mulig</strong> (ingen gendannelsesvej).</li>
+<li><strong>Virksomhed (opbevaring) :</strong> Scaleway S.A.S. (Frankrig) – Scaleway Object Storage (S3-kompatibel), EU-datacentre. De krypterede containere gemmes der.</li>
+<li><strong>Styring (Supabase) :</strong> administrationen (hvilken enhed må uploade, metadata for backup'er) sker via Supabase Inc. (EU, Irland) som databehandler. Supabase modtager kun metadata (tidspunkt, størrelse, kontrolsum) – <strong>ikke</strong> indholdet.</li>
+<li><strong>Master-enhed-model :</strong> præcis én enhed ("Master") må uploade backup'er; andre enheder kan kun gendanne backup'er. Du kan til enhver tid skifte master-enheden.</li>
+<li><strong>Automatiske backup'er :</strong> efter aktivering opretter appen automatisk en backup cirka hver anden uge (kun med netværksforbindelse), forudsat at passphrase'en er gemt på enheden.</li>
+<li><strong>Opbevaring :</strong> backup'er opbevares i <strong>maksimalt 9 måneder</strong>. Efter abonnementets udløb slettes de <strong>senest 30 dage</strong> derefter; i denne periode forbliver de tilgængelige til eksport og gendannelse.</li>
+<li><strong>Samtykke :</strong> opbevaringen sker kun efter dit udtrykkelige samtykke (art. 6, stk. 1, litra a) i GDPR). Du kan til enhver tid trække samtykket tilbage – alle cloud-backup'er slettes derefter (art. 17 i GDPR).</li>
+<li><strong>Kontosletning :</strong> ved sletning af din konto slettes også alle cloud-backup'er.</li>
+</ul>
+
+<div class="warning">
+<p><strong>Bemærkning :</strong> Vores app bruger ingen cookies til analyse, ingen reklamenetværk og ingen sporing. Der findes ingen profilering i henhold til databeskyttelsesforordningens artikel 22.</p>
+</div>
+
+<h3>n) Mistral AI (AI-sprogmodel, OCR og talebehandling)</h3>
+
+<p>Til AI-funktioner bruger Udbyderen tjenester fra <strong>Mistral AI SAS</strong>, 15 rue des Halles, 75001 Paris, Frankrig (EU):</p>
+
+<ul>
+<li><strong>Formål:</strong> svar fra AI-assistenten, videnssøgning (embeddings), tekstgenkendelse af scannede bilag (OCR), talegenkendelse (STT) og taleoutput (TTS).</li>
+<li><strong>Data:</strong> tekstindhold og prompts, taleoptagelser og transskriptioner, tekniske metadata. Overførslen er krypteret (TLS); API-nøglen opbevares udelukkende server-side.</li>
+<li><strong>Ingen træning:</strong> brug af API-kald til at træne Mistral-modellerne er deaktiveret. Appen tilbyder ikke en feedbackfunktion (tommel op/ned).</li>
+<li><strong>Opbevaring:</strong> input og output opbevares i behandlingsperioden og i op til 30 dage til misbrugskontrol (nulopbevaring er ikke aftalt).</li>
+<li><strong>Sted og behandling:</strong> EU (Frankrig); databehandleraftale (DPA) efter art. 28 GDPR; underdatabehandlere: <a href="https://trust.mistral.ai/subprocessors" target="_blank" rel="noopener">trust.mistral.ai/subprocessors</a>.</li>
+<li><strong>Retsgrundlag:</strong> art. 6, stk. 1, litra b, GDPR (levering af den købte premiumfunktion) eller samtykke.</li>
+<li><strong>Privatlivspolitik:</strong> <a href="https://legal.mistral.ai/terms/privacy-policy" target="_blank" rel="noopener">legal.mistral.ai/terms/privacy-policy</a>.</li>
+</ul>
+
+<ul>
+<li><strong>Lokal kvitteringsgenkendelse (ML Kit):</strong> den valgfrie tekstgenkendelse af kvitteringer foregår udelukkende på enheden via Google ML Kit. Der overføres ingen billed- eller tekstdata til Google.</li>
+</ul>
+
+<h3>o) Cloudflare Turnstile (CAPTCHA ved login)</h3>
+
+<p>Til beskyttelse mod automatiserede logins kan <strong>Cloudflare Turnstile</strong> anvendes ved login på kontoen:</p>
+
+<ul>
+<li><strong>Formål:</strong> at skelne menneskelig fra automatiseret adgang (CAPTCHA) ved login og registrering.</li>
+<li><strong>Data:</strong> IP-adresse, browser- og enhedsoplysninger samt interaktionsdata; widgetten indlæses fra <em>challenges.cloudflare.com</em> i en WebView. Ifølge udbyderen sætter Turnstile ikke reklamecookies.</li>
+<li><strong>Virksomhed:</strong> Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA (Cloudflare Germany GmbH som EU-repræsentant).</li>
+<li><strong>Behandling:</strong> databehandleraftale (DPA) efter art. 28 GDPR; overførsel til USA på grundlag af EU's standardkontraktbestemmelser (art. 46 GDPR).</li>
+<li><strong>Retsgrundlag:</strong> art. 6, stk. 1, litra f, GDPR (loginsikkerhed, misbrugsforebyggelse) eller litra b, hvis det er nødvendigt for login.</li>
+<li><strong>Privatlivspolitik:</strong> <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a>.</li>
+</ul>
+
+<h3>p) Google Play services (lokation)</h3>
+
+<ul>
+<li><strong>Formål:</strong> fastlæggelse af den aktuelle lokation til kortvisning af bistaderne og til vejrforespørgsler.</li>
+<li><strong>Udbyder:</strong> Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.</li>
+<li><strong>Data:</strong> lokationsdata (GPS/netværk), IP-adresse samt enheds- og appoplysninger.</li>
+<li><strong>Retsgrundlag:</strong> art. 6, stk. 1, litra a) i GDPR (samtykke via Android-lokationstilladelsen). Uden denne tilladelse foretages ingen lokationsbestemmelse.</li>
+<li><strong>Bemærkning:</strong> appen bruger Fused Location Provider fra Google Play services. Lokationsdataene overføres ikke til appens udbyder, men bruges kun lokalt til visning og vejrforespørgsler.</li>
+</ul>
+
+<h3>q) Netcup (hosting af LiteLLM og tale-relay)</h3>
+
+<ul>
+<li><strong>Formål:</strong> drift af AI-gatewayen (LiteLLM), realtids-tale-relayet og status-spejlet.</li>
+<li><strong>Virksomhed:</strong> Netcup GmbH, Emmy-Noether-Straße 10, 76131 Karlsruhe, Tyskland.</li>
+<li><strong>Data:</strong> tekniske forbindelsesdata (IP-adresse, tidsstempel), godkendelsestokens samt tale- og tekstdata, i det omfang de er nødvendige for videresendelse til Azure Speech eller Mistral AI. Lyddata gemmes ikke permanent.</li>
+<li><strong>Opbevaringssted:</strong> EU (Tyskland).</li>
+<li><strong>Retsgrundlag:</strong> art. 6, stk. 1, litra b) i GDPR (levering af funktionen).</li>
+<li><strong>Databehandleraftale:</strong> der er indgået en databehandleraftale (DPA) med Netcup i henhold til art. 28 i GDPR.</li>
+</ul>
+
+<h2>3. Børn og unge</h2>
+
+<p>I Danmark er den alder, hvortil et barn kan give sit eget samtykke til tjenester i informationssamfundet, fastsat til <strong>13 år</strong> i overensstemmelse med databeskyttelsesforordningens artikel 8. For børn under 13 år er samtykke fra den, der har forældremyndigheden, påkrævet.</p>
+
+<h2>4. Dine rettigheder</h2>
+
+<p>I henhold til databeskyttelsesforordningen har du følgende rettigheder : Ret til indsigt (art. 15) Ret til berigtigelse (art. 16) Ret til sletning (art. 17) Ret til begrænsning af behandling (art. 18) Ret til dataportabilitet (art. 20) Ret til indsigelse (art. 21)</p>
+
+<p>Du kan gøre brug af dine rettigheder ved at kontakte os via e-mailadressen ovenfor.</p>
+
+<h2>5. Tilsynsmyndighed</h2>
+
+<h3>Datatilsynet</h3>
+
+<ul>
+<li><strong>Adresse :</strong> Carl Jacobsens Vej 35, 2500 Valby, Danmark</li>
+<li><strong>Web :</strong> <a href="https://www.datatilsynet.dk/" target="_blank" rel="noopener">www.datatilsynet.dk</a></li>
+</ul>
+
+<p>I henhold til databeskyttelsesforordningens artikel 77 har du ret til at indgive klage til en tilsynsmyndighed. For brugere i Danmark er dette <strong>Datatilsynet</strong>.</p>
+
+<div class="highlight">
+<p><strong>Bemærkning :</strong> Da hovedparten af dataene gemmes lokalt, behandler vi kun personoplysninger i meget begrænset omfang. Du kan bruge appen fuldt ud offline.</p>
+</div>
+
+<h2>6. Sprog</h2>
+
+<p>Denne privatlivspolitik er udarbejdet på dansk. De øvrige sprogversioner er ikke-bindende oversættelser. <strong>Ved afvigelse er udelukkende den danske version bindende.</strong></p>
+</main>
+
+        <footer>
+            <p>Beemaster – biavl</p>
+            <p>© 2026 Jens Kübler | <a href="agb_da.html">Salgs- og anvendelsesbetingelser</a> | <a href="eula_da.html">EULA</a> | <a href="impressum_da.html">Kolofon</a></p>
+            <p>Privatlivspolitik Version 1.2 (2026-11-30).</p>
+        </footer>
+    </div>
+</body>
+</html>

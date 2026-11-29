@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informativa privacy | Beemaster</title>
+    <style>
+:root {
+  --honey-gold: #E9CF00;
+  --honey-accent: #FFB300;
+  --honey-cream: #FFF8E1;
+  --honey-light: #FFEBB4;
+  --honey-brown: #4D3B13;
+  --honey-brown-very-light: #F5F0E6;
+  --hive-brown: #8D6E63;
+  --status-active: #4CAF50;
+  --status-critical: #FF5722;
+  --surface: #FFFFFF;
+  --line: #E8E0D2;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--honey-brown);
+  background-color: var(--honey-cream);
+  background-image: radial-gradient(circle at 50% 0, #FFFDF5 0%, var(--honey-cream) 55%);
+  min-height: 100vh;
+}
+.container { max-width: 900px; margin: 0 auto; padding: 1.5rem 1.25rem 0; }
+header {
+  background: var(--honey-gold);
+  color: var(--honey-brown);
+  border-radius: var(--radius-lg);
+  border-bottom: 4px solid var(--honey-accent);
+  box-shadow: 0 4px 16px rgba(77, 59, 19, .16);
+  padding: 2rem 1.5rem 1.75rem;
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+.brand-mark { width: 72px; height: 72px; margin: 0 auto .9rem; }
+.brand-mark svg { display: block; width: 100%; height: 100%; border-radius: 18px; box-shadow: 0 2px 8px rgba(77, 59, 19, .28); }
+.app-name { margin: 0 0 .35rem; font-size: 2.1rem; font-weight: 800; letter-spacing: -.02em; color: var(--honey-brown); }
+.app-name span { color: var(--honey-brown); }
+.subtitle { margin: 0; font-size: 1.05rem; font-weight: 500; color: var(--honey-brown); }
+.last-updated { margin: .6rem 0 0; font-size: .9rem; font-weight: 500; color: var(--honey-brown); }
+.bee-icon { font-size: 3rem; margin-bottom: 1rem; }
+.lang-switch { margin: 0 0 1rem; text-align: right; font-size: .9rem; color: var(--honey-brown); }
+.lang-switch a { color: var(--honey-brown); font-weight: 600; text-decoration: underline; text-decoration-color: var(--honey-accent); text-underline-offset: 2px; }
+.lang-switch a.active { background: var(--honey-light); border-radius: var(--radius-pill); padding: .05rem .55rem; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 0 0 1.75rem; }
+nav a { display: inline-block; padding: .6rem 1.15rem; border-radius: var(--radius-pill); border: 2px solid var(--honey-gold); background: var(--surface); color: var(--honey-brown); font-weight: 600; text-decoration: none; }
+nav a:hover { background: var(--honey-light); }
+nav a.active { background: var(--honey-gold); border-color: var(--honey-gold); }
+main { background: var(--surface); border: 1px solid var(--honey-brown-very-light); border-radius: var(--radius-lg); box-shadow: 0 6px 24px rgba(77, 59, 19, .10); padding: 2.25rem; overflow-wrap: anywhere; }
+main > :first-child { margin-top: 0; }
+h1 { margin: 0 0 1.25rem; padding-bottom: .6rem; border-bottom: 3px solid var(--honey-gold); color: var(--honey-brown); font-size: 1.75rem; line-height: 1.3; }
+h2 { margin: 2rem 0 .75rem; color: var(--honey-brown); font-size: 1.3rem; line-height: 1.35; }
+h3 { margin: 1.5rem 0 .5rem; padding-left: .6rem; border-left: 4px solid var(--honey-accent); color: var(--honey-brown); font-size: 1.08rem; }
+p { margin: 0 0 .9rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.5rem; }
+li { margin-bottom: .4rem; }
+a { color: var(--honey-brown); text-decoration: underline; text-decoration-color: var(--honey-accent); text-underline-offset: 2px; }
+a:hover { background: var(--honey-light); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--honey-accent); outline-offset: 2px; }
+code { background: var(--honey-brown-very-light); border-radius: 6px; padding: .1em .35em; font-size: .92em; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 1.75rem 0; }
+.highlight, .warning, .success { margin: 1.25rem 0; padding: 1rem 1.25rem; border-radius: var(--radius-md); border-left: 4px solid var(--honey-gold); background: var(--honey-cream); }
+.highlight { background: #FFFBEB; }
+.warning { border-left-color: var(--status-critical); background: #FFF4F1; }
+.success { border-left-color: var(--status-active); background: #F3F9F0; }
+.highlight > :last-child, .warning > :last-child, .success > :last-child { margin-bottom: 0; }
+.data-table { width: 100%; margin: 1.25rem 0; border-collapse: collapse; font-size: .95rem; }
+.data-table th, .data-table td { padding: .7rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.data-table th { background: var(--honey-gold); color: var(--honey-brown); font-weight: 700; }
+.data-table tr:nth-child(even) td { background: #FDFBF4; }
+.contact-box { margin-top: 2rem; padding: 1.5rem; border-radius: var(--radius-md); background: var(--honey-brown); color: var(--honey-cream); }
+.contact-box h2, .contact-box h3 { margin-top: 0; padding-left: 0; border-left: 0; color: var(--honey-gold); }
+.contact-box a { color: var(--honey-cream); text-decoration-color: var(--honey-gold); }
+.contact-box a:hover { background: rgba(233, 207, 0, .18); }
+.section { margin-bottom: 2rem; }
+.card { margin: 1.25rem 0; padding: 1.25rem; border-radius: var(--radius-md); background: var(--honey-brown-very-light); }
+.btn { display: inline-block; padding: .6rem 1.2rem; border-radius: var(--radius-pill); background: var(--honey-gold); color: var(--honey-brown); font-weight: 700; text-decoration: none; }
+.muted, .secondary { color: var(--hive-brown); }
+.legal-small { font-size: .9em; opacity: .85; }
+footer { padding: 2rem 1rem 2.5rem; text-align: center; color: var(--honey-brown); font-size: .85rem; opacity: .8; }
+footer p { margin: .25rem 0; }
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .container { padding: 1rem .85rem 0; }
+  header { padding: 1.6rem 1rem 1.4rem; }
+  .brand-mark { width: 60px; height: 60px; }
+  .app-name { font-size: 1.75rem; }
+  main { padding: 1.35rem 1.1rem; border-radius: var(--radius-md); }
+  h1 { font-size: 1.45rem; }
+  .data-table { font-size: .85rem; }
+  .data-table th, .data-table td { padding: .5rem .45rem; }
+  nav a { padding: .5rem .9rem; font-size: .95rem; }
+}
+/* Bewusst KEIN Dark-Theme-Block: Die App ist light-only
+   (BeemasterTheme(darkTheme = false)), der WebView wuerde aber dem System-Darkmode
+   folgen. Ohne Block bleibt das Dokument im Beemaster-Hell-Schema. */
+</style>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="beemaster-legal-version" content="1.2">
+    <meta name="beemaster-legal-date" content="2026-11-30">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><g transform="translate(0,-28.362183)"><rect style="opacity:1;fill:#ffebb4;fill-opacity:1;stroke:#eed089;stroke-width:1.1200;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0" width="1027.7296" height="1025.6576" x="-2.0720356" y="0.41440767" transform="translate(0,28.362183)" /><path style="fill:none;stroke:#4d3b13;stroke-width:103.0734;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 279.67949,144.96004 461.96951,0 230.02567,398.43271 -230.21659,398.72895 -460.35409,0 L 50.847968,543.32695 z" /><path transform="matrix(0,45.525231,-45.525231,0,1207.3846,88.81291)" style="fill:#e9cf00;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 15.15259,15.246049 a 4.2801147,2.115459 0 1 1 -8.560229,0 4.2801147,2.115459 0 1 1 8.560229,0 z" /><path style="fill:#4d3b13;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 6.6907539,15.39364 a 1.0331311,0.88554096 0 1 1 -2.0662622,0 1.0331311,0.88554096 0 1 1 2.0662622,0 z" transform="matrix(0,45.525231,-45.525231,0,1215.2236,85.453375)" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 442.17407,670.32348 c 0,0 -75.06701,-13.55586 -82.34308,99.26431 -7.27612,112.82017 -7.27612,112.82017 -7.27612,112.82017" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 586.27854,670.32348 c 0,0 75.06701,-13.55586 82.34308,99.26431 7.27611,112.82017 7.27611,112.82017 7.27611,112.82017" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 588.24764,546.39215 c 0,0 72.63555,-23.30004 94.66999,87.58645 22.03444,110.88649 22.03444,110.88649 22.03444,110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 440.63495,546.39215 c 0,0 -72.63551,-23.30004 -94.66999,87.58645 -22.03444,110.88649 -22.03444,110.88649 -22.03444,110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 591.57372,501.70609 c 0,0 72.63555,23.30008 94.66999,-87.58645 22.03444,-110.88649 22.03444,-110.88649 22.03444,-110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7630;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 437.27542,501.70609 c 0,0 -72.6356,23.30008 -94.67004,-87.58645 C 320.57094,303.23315 320.57094,303.23315 320.57094,303.23315" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 602.89243,588.26426 c 0,0 -85.12053,-26.10212 -182.53492,0" /><path style="fill:#4d3b13;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 6.6907539,15.39364 a 1.0331311,0.88554096 0 1 1 -2.0662622,0 1.0331311,0.88554096 0 1 1 2.0662622,0 z" transform="matrix(0,45.525231,-45.525231,0,1223.0625,177.28077)" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 602.33247,472.7189 c 0,0 -85.12053,26.10212 -182.53492,0" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 603.45234,674.69363 c 0,0 -85.12053,-26.10212 -182.53491,0" /><path style="fill:none;stroke:#4d3b13;stroke-width:9.1050;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 546.63084,295.97493 c 0,0 -24.29044,-37.33921 0.81354,-72.35485 18.59815,-25.94132 28.26211,-14.86294 28.26211,-14.86294" /><path style="fill:none;stroke:#4d3b13;stroke-width:9.1050;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 488.96786,295.97493 c 0,0 24.29044,-37.33921 -0.81354,-72.35485 -18.59815,-25.94132 -28.26211,-14.86294 -28.26211,-14.86294" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.5300;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 459.4229,499.89963 c 5.52253,-177.88816 -37.63614,-39.9807 -184.68831,102.6488 -51.7562,42.1308 -54.56323,53.5187 -43.93758,91.2697 16.96589,45.1676 70.62016,-0.2341 125.99856,-19.5984 34.904,-12.2049 100.22838,-88.6947 102.62733,-174.3201 z" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.5300;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 568.043,499.89963 c -5.52253,-177.88816 37.63614,-39.9807 184.68831,102.6488 51.7562,42.1308 54.56323,53.5187 43.93758,91.2697 -16.96589,45.1676 -70.62016,-0.2341 -125.99856,-19.5984 -34.904,-12.2049 -100.22838,-88.6947 -102.62733,-174.3201 z" /></g></svg></div>
+            <h1 class="app-name">Bee<span>master</span></h1>
+            <p class="subtitle">Informativa privacy per l'Italia</p>
+            <p class="last-updated">Informativa privacy – Version 1.2 (2026-11-30)</p>
+        </header>
+
+        <div class="lang-switch"><a href="index.html">🇩🇪 Deutsch</a> | <a href="privacy_at.html">🇦🇹 Deutsch (AT)</a> | <a href="privacy_hu.html">🇭🇺 Magyar</a></div>
+
+        <nav>
+            <a href="privacy_it.html" class="active">Informativa privacy</a>
+            <a href="agb_it.html">Condizioni di vendita e di utilizzo</a>
+            <a href="eula_it.html">EULA</a>
+            <a href="impressum_it.html">Impressum</a>
+            <a href="konto-loeschen_it.html">Eliminazione dell'account</a>
+            <a href="daten-anfordern_it.html">Richiesta dei dati</a>
+        </nav>
+
+        <main>
+<h1>Informativa privacy</h1>
+
+<p>La presente informativa descrive il trattamento dei dati personali da parte di Beemaster. Trattiamo i dati in conformità al Regolamento (UE) 2016/679 (GDPR) e alle disposizioni nazionali italiane, in particolare il Decreto Legislativo 30 giugno 2003, n. 196 (Codice in materia di protezione dei dati personali), come adeguato al GDPR dal Decreto Legislativo 10 agosto 2018, n. 101.</p>
+
+<p>Riferimento normativo : <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-06-30;196" target="_blank" rel="noopener">D.Lgs. 196/2003 (Codice Privacy) – Normattiva</a> | <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">Regolamento (UE) 2016/679 – EUR-Lex</a>.</p>
+
+<h2>1. Titolare del trattamento</h2>
+
+<h3>Titolare del trattamento</h3>
+
+<ul>
+<li><strong>Nome :</strong> Jens Kübler</li>
+<li><strong>Indirizzo :</strong> Max-Beckmann-Straße 39, 76227 Karlsruhe, Germania</li>
+<li><strong>E-mail :</strong> <a href="mailto:support@dolphincrusher.com">support@dolphincrusher.com</a></li>
+</ul>
+
+<h2>2. Informazioni ai sensi dell'art. 13 del GDPR</h2>
+
+<p>Con la presente informativa ti comunichiamo il trattamento dei tuoi dati personali ai sensi dell'<strong>art. 13 del GDPR</strong>.</p>
+
+<h3>a) Archiviazione locale</h3>
+
+<p>La maggior parte dei tuoi dati (arnie, apicoltori, osservazioni e altro) viene archiviata <strong>esclusivamente in locale</strong> sul tuo dispositivo. Questi dati non lasciano il tuo dispositivo e non vengono trattati da noi, a meno che tu non li esporti o li condivida autonomamente.</p>
+
+<h3>b) Account facoltativo tramite Supabase</h3>
+
+<p>Se crei un account facoltativo, viene utilizzato <strong>Supabase</strong> (UE, Irlanda) come backend. In questo caso i dati necessari all'account (ad es. indirizzo e-mail e dati di accesso) vengono trattati su server nell'UE. Puoi eliminare il tuo account in qualsiasi momento.</p>
+
+<h3>c) Firebase Crashlytics / Analytics (opt-in)</h3>
+
+<p>Solo se hai fornito attivamente il tuo consenso (opt-in) vengono utilizzati <strong>Firebase Crashlytics</strong> e <strong>Firebase Analytics</strong> (Google LLC) per analizzare gli errori e migliorare l'app. Questa funzionalità è <strong>disattivata per impostazione predefinita</strong> e viene attivata solo dopo il tuo esplicito consenso. Puoi revocare il tuo consenso in qualsiasi momento nelle impostazioni.</p>
+
+<ul>
+<li><strong>ID pubblicitario / Play Install Referrer:</strong> non viene raccolto alcun ID pubblicitario (disattivato). Per misurare le campagne di installazione può essere trattato il Play Install Referrer (dati di campagna/referrer).</li>
+</ul>
+
+<h3>d) Mappe MapLibre + CARTO</h3>
+
+<p>Per la visualizzazione delle mappe vengono utilizzati <strong>MapLibre</strong> e i dati cartografici di <strong>CARTO</strong> (basemaps.cartocdn.com). Al caricamento delle mappe, il tuo indirizzo IP può essere trasmesso a questo servizio.</p>
+
+<h3>e) Dati meteo</h3>
+
+<p>Per la visualizzazione dei dati meteo e la derivazione di raccomandazioni per il trattamento (ad es. idoneità per il trattamento della varroa), a seconda della località vengono utilizzati i seguenti fornitori:</p>
+
+<ul>
+<li><strong>Bright Sky (progetto open source privato; fonte dei dati: servizio meteorologico tedesco)</strong> per la Germania e la Bulgaria (CC BY 4.0). A tal fine, le <strong>coordinate geografiche</strong> della località richiesta e l'indirizzo IP vengono trasmessi a <em>api.brightsky.dev</em>. Non vengono inviati dati di account o identificatori.</li>
+<li><strong>Servizi meteorologici nazionali</strong> per la Repubblica Ceca (CHMI/ČHMÚ), l'Ungheria (HungaroMet), la Polonia (IMGW-PIB) e la Slovacchia (SHMÚ) (rispettivamente CC BY 4.0 / CC BY-SA). Questi accedono a <strong>dati pubblici delle stazioni</strong>; a tal fine <strong>non vengono trasmesse le coordinate della posizione dell'utente</strong> ai servizi. Viene trasmesso tecnicamente solo l'indirizzo IP del dispositivo.</li>
+</ul>
+
+<p><strong>Base giuridica:</strong> art. 6, par. 1, lett. b) GDPR.</p>
+
+<p><strong>Nota:</strong> Con Bright Sky, le coordinate possono permettere di risalire alla posizione dei tuoi apiari. La richiesta avviene solo se per una località sono memorizzate coordinate.</p>
+
+<h3>f) Feedback</h3>
+
+<p>Se invii feedback, i dati da te indicati vengono trattati tramite <strong>Supabase</strong> (UE, Irlanda).</p>
+
+<h3>g) Gestione dell'account e saldo AI (crediti)</h3>
+
+<p>Per le funzioni AI (in particolare l'assistente vocale) l'utente può creare un <strong>account</strong> e acquistare <strong>crediti</strong> (saldo AI). In tal ambito vengono trattati i seguenti dati:</p>
+
+<ul>
+<li><strong>Dati dell'account:</strong> indirizzo e-mail e hash della password per l'accesso, nonché l'ID utente Supabase. Il trattamento avviene tramite Supabase Inc. (UE, Irlanda), base giuridica art. 6, par. 1, lett. b) GDPR (esecuzione del contratto).</li>
+<li><strong>Saldo e consumo dei crediti:</strong> Il saldo corrente dei crediti e il consumo per ogni richiesta AI vengono salvati lato server (prova dell'erogazione del servizio, art. 6, par. 1, lett. b) GDPR).</li>
+<li><strong>Hash pseudonimo (prevenzione degli abusi):</strong> Memorizziamo un hash pseudonimo del tuo indirizzo e-mail (HMAC-SHA256 con un segreto esclusivamente lato server), affinché i crediti gratuiti una tantum non possano essere ottenuti di nuovo cancellando e ricreando un account. Non contiene testo in chiaro, viene usato solo per questa finalità e viene cancellato automaticamente 24 mesi dopo l’ultima assegnazione (art. 6, par. 1, lett. f, GDPR).</li>
+<li><strong>Statistiche d'uso aggregate:</strong> per garantire il funzionamento e per la pianificazione della capacità vengono raccolti indicatori aggregati non riconducibili a singole persone (es. numero di interazioni AI e lunghezza media delle conversazioni) sulla base del nostro interesse legittimo (art. 6, par. 1, lett. f) GDPR).</li>
+<li><strong>Documentazione del consenso:</strong> I consensi prestati nell'ambito dell'utilizzo dell'account vengono registrati ai sensi della sezione h).</li>
+</ul>
+
+<p>Il saldo non scade. In caso di cancellazione dell'account, un eventuale saldo residuo viene rimborsato su richiesta; i dati correlati vengono cancellati insieme all'account (cancellazione dell'account, art. 17 GDPR).</p>
+
+<h3>h) Registri del consenso (documentazione del consenso)</h3>
+
+<p>Per documentare i consensi prestati (onere della prova a carico del titolare ai sensi dell'<strong>art. 7, par. 1 del GDPR</strong>), al momento dell'accettazione di EULA, condizioni e della presente informativa viene archiviata una documentazione del consenso. Ciò avviene quando viene creato o utilizzato un <strong>account</strong>. La documentazione viene archiviata in forma cifrata presso Supabase (UE, Irlanda) e contiene:</p>
+
+<ul>
+<li>Identificativo utente (Supabase user ID) e indirizzo e-mail</li>
+<li>Versione della politica accettata e momento del consenso</li>
+<li>SHA-256 (hash) del testo della politica in vigore al momento del consenso</li>
+<li>User-Agent (versione app/dispositivo) e indirizzo IP rilevato dal server</li>
+<li>Tipo di consenso (es. PRIVACY, EULA, TERMS) e ordinamento giuridico applicabile</li>
+</ul>
+
+<p><strong>Conservazione:</strong> senza acquisti premium la documentazione viene cancellata alla cancellazione dell'account. In caso di acquisti premium si applica l'obbligo legale di conservazione fiscale (10 anni); in caso di controversie la cancellazione è differita fino alla conclusione del procedimento più 3 anni (legal hold).</p>
+
+<p><strong>Base giuridica:</strong> art. 6, par. 1, lett. f) GDPR (legittimo interesse alla documentazione, rispettivamente all'adempimento degli obblighi legali di conservazione).</p>
+
+<h3>i) Mollie (fatturazione alternativa)</h3>
+
+<p>Per la "fatturazione alternativa" (Google User Choice Billing) il titolare fornisce un'elaborazione dei pagamenti tramite un fornitore di servizi di pagamento:</p>
+
+<ul>
+<li><strong>Finalità:</strong> elaborazione di pagamenti in-app alternativi (es. crediti AI, livelli premium) al di fuori di Google Play Billing.</li>
+<li><strong>Società:</strong> Mollie B.V. (fornitore di servizi di pagamento).</li>
+<li><strong>Dati:</strong> dati di ordine/pagamento (importo, valuta, descrizione, metodo di pagamento) e un riferimento per l'associazione. Il titolare non riceve dati di pagamento.</li>
+<li><strong>Trattamento:</strong> l'accesso all'API Mollie avviene <strong>lato server</strong> (Supabase Edge Function, UE); la chiave API non è memorizzata nell'app. L'app apre soltanto la pagina di checkout fornita da Mollie.</li>
+<li><strong>Base giuridica:</strong> art. 6, par. 1, lett. b) GDPR (esecuzione del contratto).</li>
+<li><strong>Nota:</strong> questa modalità di fatturazione è attualmente disponibile solo nelle versioni di test; verrà attivata solo dopo l'abilitazione da parte di Google Play.</li>
+</ul>
+
+<h3>j) Assistente vocale AI – Microsoft Azure AI Speech</h3>
+
+<p>Per l'assistente vocale AI opzionale (funzione premium), l'input vocale (riconoscimento vocale, STT) e l'output vocale (text-to-speech, TTS) vengono elaborati tramite il servizio <strong>Azure AI Speech</strong> di Microsoft. Vale quanto segue:</p>
+
+<ul>
+<li><strong>Finalità:</strong> conversione del tuo input vocale in testo (STT) per l'interazione con l'assistente vocale e output della risposta come voce (TTS).</li>
+<li><strong>Società:</strong> Microsoft Corporation (Microsoft Ireland Operations Ltd. come fornitore UE).</li>
+<li><strong>Dati:</strong> dati audio (registrazione vocale) e i dati tecnici necessari per l'elaborazione. La trasmissione avviene <strong>cifrata</strong> (TLS). La chiave di sottoscrizione Azure risiede esclusivamente lato server; l'app invia solo un token di accesso a breve scadenza, protetto da JWT.</li>
+<li><strong>Luogo di conservazione:</strong> data center UE (regione Svezia Centrale, <em>swedencentral</em>). Azure AI Speech elabora i dati solo nella regione della posizione della risorsa.</li>
+<li><strong>Base giuridica:</strong> art. 6, par. 1, lett. b) GDPR (esecuzione del contratto, fornitura della funzione premium acquistata) ovvero consenso, qualora il riconoscimento vocale sul dispositivo non sia sufficiente.</li>
+<li><strong>Trattamento dei dati:</strong> con Microsoft sussiste un contratto di trattamento dei dati (DPA) ai sensi dell'art. 28 GDPR nell'ambito dei Microsoft Online Services Terms e del Microsoft Data Protection Addendum. Microsoft non utilizza i dati per migliorare i propri modelli di IA.</li>
+<li><strong>Note sulla privacy:</strong> <a href="https://www.microsoft.com/privacy" target="_blank" rel="noopener">microsoft.com/privacy</a> e <a href="https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all" target="_blank" rel="noopener">Data Protection Addendum</a>.</li>
+</ul>
+
+<h3>k) Brevo (invio di e-mail per le funzioni dell'account)</h3>
+
+<p>Per l'invio di e-mail nell'ambito delle funzioni dell'account (ad es. conferma dell'indirizzo e-mail, reimpostazione della password) il titolare utilizza il fornitore di servizi e-mail <strong>Brevo</strong>:</p>
+
+<ul>
+<li><strong>Finalità:</strong> invio di e-mail transazionali per l'account.</li>
+<li><strong>Società:</strong> Brevo (già Sendinblue), Parigi, Francia (UE).</li>
+<li><strong>Dati:</strong> indirizzo e-mail del destinatario e i contenuti necessari per il rispettivo tipo di e-mail. Non viene effettuato alcun tracciamento a fini pubblicitari.</li>
+<li><strong>Luogo di conservazione:</strong> data center UE (Francia).</li>
+<li><strong>Base giuridica:</strong> art. 6, par. 1, lett. b) GDPR (esecuzione del contratto, fornitura della funzione dell'account).</li>
+<li><strong>Trattamento dei dati:</strong> con Brevo sussiste un contratto di trattamento dei dati (DPA) ai sensi dell'art. 28 GDPR; Brevo tratta i dati esclusivamente su istruzione.</li>
+<li><strong>Note sulla privacy:</strong> <a href="https://www.brevo.com/legal/termsofuse" target="_blank" rel="noopener">brevo.com/legal/termsofuse</a> (nella sezione „Data Processing Agreement“).</li>
+</ul>
+
+<h3>l) Google OAuth (Google Ireland Limited)</h3>
+
+<p>Per l'accesso con il tuo account Google („Sign in with Google“) viene offerta Google OAuth 2.0 come metodo di accesso. In tale ambito vengono trattati i seguenti dati:</p>
+
+<ul>
+<li><strong>Finalità:</strong> autenticazione e creazione dell'account all'accesso con il tuo account Google.</li>
+<li><strong>Dati:</strong> indirizzo e-mail dell'account Google, nome del profilo Google, foto del profilo Google (facoltativa) e ID utente Google. L'app richiede esclusivamente gli scope <code>openid</code>, <code>email</code> e <code>profile</code> – nessun accesso a Gmail, Google Drive o altri servizi Google.</li>
+<li><strong>Società:</strong> Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlanda (per gli utenti nell'UE).</li>
+<li><strong>Base giuridica:</strong> art. 6, par. 1, lett. b) GDPR (esecuzione del contratto – fornitura del metodo di accesso scelto).</li>
+<li><strong>Trasmissione a Supabase:</strong> i dati di autenticazione vengono trattati tramite Supabase Inc. (UE, Irlanda) come responsabile del trattamento (gestione dei JWT, account), contratto ai sensi dell'art. 28 GDPR, clausole contrattuali standard UE.</li>
+<li><strong>Note sulla privacy:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+<li><strong>Revoca:</strong> puoi revocare in qualsiasi momento l'accesso del tuo account Google all'app nel tuo account Google, alla voce „accesso di terze parti“.</li>
+</ul>
+
+<h3>m) Backup cloud (funzione premium opzionale, Scaleway Object Storage)</h3>
+
+<p>Per gli utenti Premium esiste la possibilità opzionale di creare un <strong>backup cloud cifrato</strong> dei tuoi dati delle arnie (salvataggio in caso di perdita o cambio del dispositivo). Vale quanto segue:</p>
+
+<ul>
+<li><strong>Finalità:</strong> backup cifrato dei tuoi dati locali delle arnie (arnie, famiglie, ispezioni, foto, finanze) nel cloud, così da poterli ripristinare dopo una perdita o un cambio del dispositivo.</li>
+<li><strong>Cifratura (E2E):</strong> il backup viene cifrato <strong>lato client</strong> con una passphrase da te scelta (PBKDF2 → AES-256-GCM) <strong>prima</strong> di essere caricato. I fornitori non possono leggere i contenuti. La passphrase non viene salvata sui server; <strong>se la perdi, un ripristino non è possibile</strong> (nessuna via di recupero).</li>
+<li><strong>Società (conservazione):</strong> Scaleway S.A.S. (Francia) – Scaleway Object Storage (compatibile con S3), data center UE. I contenitori cifrati vengono conservati lì.</li>
+<li><strong>Gestione (Supabase):</strong> la gestione (quale dispositivo può caricare, metadati dei backup) avviene tramite Supabase Inc. (UE, Irlanda) come responsabile del trattamento. Supabase riceve solo metadati (data e ora, dimensione, somma di controllo) – <strong>non</strong> i contenuti.</li>
+<li><strong>Modello dispositivo master:</strong> esattamente un dispositivo („Master“) può caricare backup; gli altri dispositivi possono solo ripristinare backup. Puoi cambiare il dispositivo master in qualsiasi momento.</li>
+<li><strong>Backup automatici:</strong> dopo l'attivazione, l'app crea automaticamente un backup circa ogni due settimane (solo con connessione di rete), purché la passphrase sia memorizzata sul dispositivo.</li>
+<li><strong>Conservazione:</strong> i backup vengono conservati per <strong>massimo 9 mesi</strong>. Alla fine dell'abbonamento vengono eliminati <strong>entro 30 giorni</strong>; durante questo periodo restano disponibili per l'esportazione e il ripristino.</li>
+<li><strong>Consenso:</strong> la conservazione avviene solo dopo il tuo esplicito consenso (art. 6, par. 1, lett. a) GDPR). Puoi revocare il consenso in qualsiasi momento – tutti i backup cloud verranno quindi eliminati (art. 17 GDPR).</li>
+<li><strong>Eliminazione dell'account:</strong> all'eliminazione del tuo account vengono eliminati anche tutti i backup cloud.</li>
+</ul>
+
+<div class="warning">
+<p><strong>Nota :</strong> la nostra app non utilizza cookie per l'analisi, nessuna rete pubblicitaria e nessun tracciamento. Non è prevista alcuna profilazione ai sensi dell'art. 22 del GDPR.</p>
+</div>
+
+<h3>n) Mistral AI (modello linguistico IA, OCR e trattamento vocale)</h3>
+
+<p>Per le funzioni IA il Fornitore utilizza i servizi di <strong>Mistral AI SAS</strong>, 15 rue des Halles, 75001 Paris, Francia (UE):</p>
+
+<ul>
+<li><strong>Finalità:</strong> risposte dell'assistente IA, ricerca nella knowledge base (embedding), riconoscimento del testo di ricevute scansionate (OCR), riconoscimento vocale (STT) e sintesi vocale (TTS).</li>
+<li><strong>Dati:</strong> contenuti testuali e prompt, registrazioni vocali e trascrizioni, metadati tecnici. La trasmissione è cifrata (TLS); la chiave API è conservata esclusivamente lato server.</li>
+<li><strong>Nessun addestramento:</strong> l'uso delle chiamate API per addestrare i modelli Mistral è disattivato. L'App non offre una funzione di feedback (pollice su/giù).</li>
+<li><strong>Conservazione:</strong> input e output sono conservati per la durata del trattamento e fino a 30 giorni per il controllo degli abusi (la conservazione zero non è concordata).</li>
+<li><strong>Sede e trattamento:</strong> UE (Francia); accordo sul trattamento dei dati (DPA) ai sensi dell'art. 28 GDPR; sub-responsabili: <a href="https://trust.mistral.ai/subprocessors" target="_blank" rel="noopener">trust.mistral.ai/subprocessors</a>.</li>
+<li><strong>Base giuridica:</strong> art. 6, par. 1, lett. b GDPR (fornitura della funzione premium acquistata) o consenso.</li>
+<li><strong>Informativa privacy:</strong> <a href="https://legal.mistral.ai/terms/privacy-policy" target="_blank" rel="noopener">legal.mistral.ai/terms/privacy-policy</a>.</li>
+</ul>
+
+<ul>
+<li><strong>Riconoscimento locale delle ricevute (ML Kit):</strong> il riconoscimento opzionale del testo delle ricevute avviene interamente sul dispositivo tramite Google ML Kit. Nessun dato di immagine o testo viene trasmesso a Google.</li>
+</ul>
+
+<h3>o) Cloudflare Turnstile (CAPTCHA all'accesso)</h3>
+
+<p>Per proteggere dagli accessi automatizzati, durante l'accesso all'account può essere utilizzato <strong>Cloudflare Turnstile</strong>:</p>
+
+<ul>
+<li><strong>Finalità:</strong> distinguere gli accessi umani da quelli automatizzati (CAPTCHA) durante accesso e registrazione.</li>
+<li><strong>Dati:</strong> indirizzo IP, informazioni su browser e dispositivo, dati di interazione; il widget viene caricato da <em>challenges.cloudflare.com</em> in un WebView. Secondo il fornitore, Turnstile non imposta cookie pubblicitari.</li>
+<li><strong>Società:</strong> Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA (Cloudflare Germany GmbH come rappresentante UE).</li>
+<li><strong>Trattamento:</strong> accordo sul trattamento dei dati (DPA) ai sensi dell'art. 28 GDPR; trasferimento negli USA sulla base delle clausole contrattuali standard UE (art. 46 GDPR).</li>
+<li><strong>Base giuridica:</strong> art. 6, par. 1, lett. f GDPR (sicurezza dell'accesso, prevenzione degli abusi) o lett. b se necessario per l'accesso.</li>
+<li><strong>Informativa privacy:</strong> <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a>.</li>
+</ul>
+
+<h3>p) Google Play services (posizione)</h3>
+
+<ul>
+<li><strong>Finalità:</strong> determinazione della posizione attuale per la visualizzazione delle arnie sulla mappa e per le richieste meteo.</li>
+<li><strong>Fornitore:</strong> Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlanda.</li>
+<li><strong>Dati:</strong> dati di posizione (GPS/rete), indirizzo IP e informazioni su dispositivo e app.</li>
+<li><strong>Base giuridica:</strong> art. 6, par. 1, lett. a) GDPR (consenso tramite l'autorizzazione alla posizione di Android). Senza questa autorizzazione non viene determinata alcuna posizione.</li>
+<li><strong>Nota:</strong> l'app utilizza il Fused Location Provider di Google Play services. I dati di posizione non vengono trasmessi al fornitore dell'app, ma utilizzati solo localmente per la visualizzazione e le richieste meteo.</li>
+</ul>
+
+<h3>q) Netcup (hosting di LiteLLM e del relay vocale)</h3>
+
+<ul>
+<li><strong>Finalità:</strong> gestione del gateway AI (LiteLLM), del relay vocale in tempo reale e dello specchio di stato.</li>
+<li><strong>Società:</strong> Netcup GmbH, Emmy-Noether-Straße 10, 76131 Karlsruhe, Germania.</li>
+<li><strong>Dati:</strong> dati tecnici di connessione (indirizzo IP, timestamp), token di autenticazione nonché dati vocali e testuali, nella misura necessaria per l'inoltro ad Azure Speech o Mistral AI. I dati audio non vengono memorizzati in modo permanente.</li>
+<li><strong>Luogo di conservazione:</strong> UE (Germania).</li>
+<li><strong>Base giuridica:</strong> art. 6, par. 1, lett. b) GDPR (fornitura della funzione).</li>
+<li><strong>Trattamento dei dati:</strong> con Netcup esiste un contratto di trattamento dei dati (DPA) ai sensi dell'art. 28 GDPR.</li>
+</ul>
+
+<h2>3. Minori</h2>
+
+<p>In Italia l'età al di sotto della quale il consenso per i servizi della società dell'informazione deve essere prestato o autorizzato dai genitori è fissata a <strong>14 anni</strong> ai sensi dell'art. 8 del GDPR e del D.Lgs. 101/2018. Per i minori di 14 anni è richiesto il consenso dei genitori.</p>
+
+<h2>4. I tuoi diritti</h2>
+
+<p>Ai sensi del GDPR hai i seguenti diritti : Diritto di accesso (art. 15) Diritto di rettifica (art. 16) Diritto alla cancellazione (art. 17) Diritto alla limitazione del trattamento (art. 18) Diritto alla portabilità dei dati (art. 20) Diritto di opposizione (art. 21)</p>
+
+<p>Puoi esercitare i tuoi diritti contattandoci tramite l'indirizzo e-mail sopra indicato.</p>
+
+<h2>5. Autorità di controllo</h2>
+
+<h3>Garante per la protezione dei dati personali</h3>
+
+<ul>
+<li><strong>Indirizzo :</strong> Piazza Venezia 11, 00187 Roma, Italia</li>
+<li><strong>Sito web :</strong> <a href="https://www.garanteprivacy.it/" target="_blank" rel="noopener">www.garanteprivacy.it</a></li>
+</ul>
+
+<p>Ai sensi dell'art. 77 del GDPR hai il diritto di proporre reclamo a un'autorità di controllo. Per gli utenti in Italia si tratta del <strong>Garante per la protezione dei dati personali</strong>.</p>
+
+<div class="highlight">
+<p><strong>Nota :</strong> poiché la maggior parte dei dati viene archiviata in locale, trattiamo i dati personali solo in misura molto limitata. Puoi utilizzare l'app completamente offline.</p>
+</div>
+
+<h2>6. Lingua</h2>
+
+<p>La presente informativa è redatta in italiano. Le altre versioni linguistiche sono traduzioni non vincolanti. <strong>In caso di divergenza fa fede esclusivamente la versione italiana.</strong></p>
+</main>
+
+        <footer>
+            <p>Beemaster – apicoltura</p>
+            <p>© 2026 Jens Kübler | <a href="agb_it.html">Condizioni di vendita e di utilizzo</a> | <a href="eula_it.html">EULA</a> | <a href="impressum_it.html">Impressum</a></p>
+            <p>Informativa privacy Version 1.2 (2026-11-30).</p>
+        </footer>
+    </div>
+</body>
+</html>

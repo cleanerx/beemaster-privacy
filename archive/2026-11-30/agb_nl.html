@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algemene voorwaarden | Beemaster</title>
+    <style>
+:root {
+  --honey-gold: #E9CF00;
+  --honey-accent: #FFB300;
+  --honey-cream: #FFF8E1;
+  --honey-light: #FFEBB4;
+  --honey-brown: #4D3B13;
+  --honey-brown-very-light: #F5F0E6;
+  --hive-brown: #8D6E63;
+  --status-active: #4CAF50;
+  --status-critical: #FF5722;
+  --surface: #FFFFFF;
+  --line: #E8E0D2;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--honey-brown);
+  background-color: var(--honey-cream);
+  background-image: radial-gradient(circle at 50% 0, #FFFDF5 0%, var(--honey-cream) 55%);
+  min-height: 100vh;
+}
+.container { max-width: 900px; margin: 0 auto; padding: 1.5rem 1.25rem 0; }
+header {
+  background: var(--honey-gold);
+  color: var(--honey-brown);
+  border-radius: var(--radius-lg);
+  border-bottom: 4px solid var(--honey-accent);
+  box-shadow: 0 4px 16px rgba(77, 59, 19, .16);
+  padding: 2rem 1.5rem 1.75rem;
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+.brand-mark { width: 72px; height: 72px; margin: 0 auto .9rem; }
+.brand-mark svg { display: block; width: 100%; height: 100%; border-radius: 18px; box-shadow: 0 2px 8px rgba(77, 59, 19, .28); }
+.app-name { margin: 0 0 .35rem; font-size: 2.1rem; font-weight: 800; letter-spacing: -.02em; color: var(--honey-brown); }
+.app-name span { color: var(--honey-brown); }
+.subtitle { margin: 0; font-size: 1.05rem; font-weight: 500; color: var(--honey-brown); }
+.last-updated { margin: .6rem 0 0; font-size: .9rem; font-weight: 500; color: var(--honey-brown); }
+.bee-icon { font-size: 3rem; margin-bottom: 1rem; }
+.lang-switch { margin: 0 0 1rem; text-align: right; font-size: .9rem; color: var(--honey-brown); }
+.lang-switch a { color: var(--honey-brown); font-weight: 600; text-decoration: underline; text-decoration-color: var(--honey-accent); text-underline-offset: 2px; }
+.lang-switch a.active { background: var(--honey-light); border-radius: var(--radius-pill); padding: .05rem .55rem; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 0 0 1.75rem; }
+nav a { display: inline-block; padding: .6rem 1.15rem; border-radius: var(--radius-pill); border: 2px solid var(--honey-gold); background: var(--surface); color: var(--honey-brown); font-weight: 600; text-decoration: none; }
+nav a:hover { background: var(--honey-light); }
+nav a.active { background: var(--honey-gold); border-color: var(--honey-gold); }
+main { background: var(--surface); border: 1px solid var(--honey-brown-very-light); border-radius: var(--radius-lg); box-shadow: 0 6px 24px rgba(77, 59, 19, .10); padding: 2.25rem; overflow-wrap: anywhere; }
+main > :first-child { margin-top: 0; }
+h1 { margin: 0 0 1.25rem; padding-bottom: .6rem; border-bottom: 3px solid var(--honey-gold); color: var(--honey-brown); font-size: 1.75rem; line-height: 1.3; }
+h2 { margin: 2rem 0 .75rem; color: var(--honey-brown); font-size: 1.3rem; line-height: 1.35; }
+h3 { margin: 1.5rem 0 .5rem; padding-left: .6rem; border-left: 4px solid var(--honey-accent); color: var(--honey-brown); font-size: 1.08rem; }
+p { margin: 0 0 .9rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.5rem; }
+li { margin-bottom: .4rem; }
+a { color: var(--honey-brown); text-decoration: underline; text-decoration-color: var(--honey-accent); text-underline-offset: 2px; }
+a:hover { background: var(--honey-light); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--honey-accent); outline-offset: 2px; }
+code { background: var(--honey-brown-very-light); border-radius: 6px; padding: .1em .35em; font-size: .92em; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 1.75rem 0; }
+.highlight, .warning, .success { margin: 1.25rem 0; padding: 1rem 1.25rem; border-radius: var(--radius-md); border-left: 4px solid var(--honey-gold); background: var(--honey-cream); }
+.highlight { background: #FFFBEB; }
+.warning { border-left-color: var(--status-critical); background: #FFF4F1; }
+.success { border-left-color: var(--status-active); background: #F3F9F0; }
+.highlight > :last-child, .warning > :last-child, .success > :last-child { margin-bottom: 0; }
+.data-table { width: 100%; margin: 1.25rem 0; border-collapse: collapse; font-size: .95rem; }
+.data-table th, .data-table td { padding: .7rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.data-table th { background: var(--honey-gold); color: var(--honey-brown); font-weight: 700; }
+.data-table tr:nth-child(even) td { background: #FDFBF4; }
+.contact-box { margin-top: 2rem; padding: 1.5rem; border-radius: var(--radius-md); background: var(--honey-brown); color: var(--honey-cream); }
+.contact-box h2, .contact-box h3 { margin-top: 0; padding-left: 0; border-left: 0; color: var(--honey-gold); }
+.contact-box a { color: var(--honey-cream); text-decoration-color: var(--honey-gold); }
+.contact-box a:hover { background: rgba(233, 207, 0, .18); }
+.section { margin-bottom: 2rem; }
+.card { margin: 1.25rem 0; padding: 1.25rem; border-radius: var(--radius-md); background: var(--honey-brown-very-light); }
+.btn { display: inline-block; padding: .6rem 1.2rem; border-radius: var(--radius-pill); background: var(--honey-gold); color: var(--honey-brown); font-weight: 700; text-decoration: none; }
+.muted, .secondary { color: var(--hive-brown); }
+.legal-small { font-size: .9em; opacity: .85; }
+footer { padding: 2rem 1rem 2.5rem; text-align: center; color: var(--honey-brown); font-size: .85rem; opacity: .8; }
+footer p { margin: .25rem 0; }
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .container { padding: 1rem .85rem 0; }
+  header { padding: 1.6rem 1rem 1.4rem; }
+  .brand-mark { width: 60px; height: 60px; }
+  .app-name { font-size: 1.75rem; }
+  main { padding: 1.35rem 1.1rem; border-radius: var(--radius-md); }
+  h1 { font-size: 1.45rem; }
+  .data-table { font-size: .85rem; }
+  .data-table th, .data-table td { padding: .5rem .45rem; }
+  nav a { padding: .5rem .9rem; font-size: .95rem; }
+}
+/* Bewusst KEIN Dark-Theme-Block: Die App ist light-only
+   (BeemasterTheme(darkTheme = false)), der WebView wuerde aber dem System-Darkmode
+   folgen. Ohne Block bleibt das Dokument im Beemaster-Hell-Schema. */
+</style>
+    <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><g transform="translate(0,-28.362183)"><rect style="opacity:1;fill:#ffebb4;fill-opacity:1;stroke:#eed089;stroke-width:1.1200;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0" width="1027.7296" height="1025.6576" x="-2.0720356" y="0.41440767" transform="translate(0,28.362183)" /><path style="fill:none;stroke:#4d3b13;stroke-width:103.0734;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 279.67949,144.96004 461.96951,0 230.02567,398.43271 -230.21659,398.72895 -460.35409,0 L 50.847968,543.32695 z" /><path transform="matrix(0,45.525231,-45.525231,0,1207.3846,88.81291)" style="fill:#e9cf00;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 15.15259,15.246049 a 4.2801147,2.115459 0 1 1 -8.560229,0 4.2801147,2.115459 0 1 1 8.560229,0 z" /><path style="fill:#4d3b13;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 6.6907539,15.39364 a 1.0331311,0.88554096 0 1 1 -2.0662622,0 1.0331311,0.88554096 0 1 1 2.0662622,0 z" transform="matrix(0,45.525231,-45.525231,0,1215.2236,85.453375)" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 442.17407,670.32348 c 0,0 -75.06701,-13.55586 -82.34308,99.26431 -7.27612,112.82017 -7.27612,112.82017 -7.27612,112.82017" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 586.27854,670.32348 c 0,0 75.06701,-13.55586 82.34308,99.26431 7.27611,112.82017 7.27611,112.82017 7.27611,112.82017" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 588.24764,546.39215 c 0,0 72.63555,-23.30004 94.66999,87.58645 22.03444,110.88649 22.03444,110.88649 22.03444,110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 440.63495,546.39215 c 0,0 -72.63551,-23.30004 -94.66999,87.58645 -22.03444,110.88649 -22.03444,110.88649 -22.03444,110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 591.57372,501.70609 c 0,0 72.63555,23.30008 94.66999,-87.58645 22.03444,-110.88649 22.03444,-110.88649 22.03444,-110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7630;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 437.27542,501.70609 c 0,0 -72.6356,23.30008 -94.67004,-87.58645 C 320.57094,303.23315 320.57094,303.23315 320.57094,303.23315" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 602.89243,588.26426 c 0,0 -85.12053,-26.10212 -182.53492,0" /><path style="fill:#4d3b13;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 6.6907539,15.39364 a 1.0331311,0.88554096 0 1 1 -2.0662622,0 1.0331311,0.88554096 0 1 1 2.0662622,0 z" transform="matrix(0,45.525231,-45.525231,0,1223.0625,177.28077)" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 602.33247,472.7189 c 0,0 -85.12053,26.10212 -182.53492,0" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 603.45234,674.69363 c 0,0 -85.12053,-26.10212 -182.53491,0" /><path style="fill:none;stroke:#4d3b13;stroke-width:9.1050;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 546.63084,295.97493 c 0,0 -24.29044,-37.33921 0.81354,-72.35485 18.59815,-25.94132 28.26211,-14.86294 28.26211,-14.86294" /><path style="fill:none;stroke:#4d3b13;stroke-width:9.1050;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 488.96786,295.97493 c 0,0 24.29044,-37.33921 -0.81354,-72.35485 -18.59815,-25.94132 -28.26211,-14.86294 -28.26211,-14.86294" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.5300;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 459.4229,499.89963 c 5.52253,-177.88816 -37.63614,-39.9807 -184.68831,102.6488 -51.7562,42.1308 -54.56323,53.5187 -43.93758,91.2697 16.96589,45.1676 70.62016,-0.2341 125.99856,-19.5984 34.904,-12.2049 100.22838,-88.6947 102.62733,-174.3201 z" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.5300;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 568.043,499.89963 c -5.52253,-177.88816 37.63614,-39.9807 184.68831,102.6488 51.7562,42.1308 54.56323,53.5187 43.93758,91.2697 -16.96589,45.1676 -70.62016,-0.2341 -125.99856,-19.5984 -34.904,-12.2049 -100.22838,-88.6947 -102.62733,-174.3201 z" /></g></svg></div>
+            <h1 class="app-name">Bee<span>master</span></h1>
+            <p class="subtitle">De bijenkorfbeheer-app voor imkers</p>
+            <p class="last-updated">Privacybeleid – Versie 2026-11-30</p>
+        </header>
+
+        <div class="lang-switch"><a href="agb.html">🇩🇪 Deutsch</a> | <a href="agb_at.html">🇦🇹 Deutsch (AT)</a> | <a href="agb_hu.html">🇭🇺 Magyar</a></div>
+
+        <nav>
+            <a href="privacy_nl.html">Privacybeleid</a>
+            <a href="agb_nl.html" class="active">Algemene voorwaarden</a>
+            <a href="eula_nl.html">EULA</a>
+            <a href="impressum_nl.html">Colofon</a>
+            <a href="konto-loeschen_nl.html">Account verwijderen</a>
+            <a href="daten-anfordern_nl.html">Uw gegevens opvragen</a>
+        </nav>
+
+        <main>
+<h1>Algemene voorwaarden (AV)</h1>
+
+<div class="highlight">
+<p><strong>Belangrijke taalopmerking :</strong> Deze algemene voorwaarden zijn de geldende en bindende versie voor Nederland. Ze zijn opgesteld in de Nederlandse taal. De andere taalversies zijn niet-bindende vertalingen. <strong>Bij afwijking is enkel de Nederlandse versie bindend.</strong></p>
+</div>
+
+<p><strong>Dienstverlener :</strong></p>
+
+<p>Jens Kübler</p>
+
+<p>Max-Beckmann-Straße 39</p>
+
+<p>76227 Karlsruhe</p>
+
+<p>Duitsland</p>
+
+<p>E-mail : <a href="mailto:support@dolphincrusher.com">support@dolphincrusher.com</a></p>
+
+<p>(hierna de « Dienstverlener »)</p>
+
+<div class="highlight">
+<p><strong>Samenvatting :</strong> De app is louter een hulpmiddel voor de imkerij. Het gebruik gebeurt op eigen risico. Geen aansprakelijkheid voor gegevensverlies of imkerbeslissingen. Voor zover wettelijk toegestaan geldt een beperking van de aansprakelijkheid.</p>
+</div>
+
+<h2>§1 Toepassingsgebied</h2>
+
+<ol>
+<li>Deze algemene voorwaarden zijn van toepassing op het gebruik van de mobiele app « Beemaster » (hierna « de app ») die via de Google Play Store wordt gedistribueerd.</li>
+<li>Door de app te downloaden en te gebruiken aanvaardt de gebruiker deze algemene voorwaarden.</li>
+<li>Afwijkende voorwaarden van de gebruiker worden niet erkend, tenzij de Dienstverlener uitdrukkelijk schriftelijk instemt met hun toepasselijkheid.</li>
+</ol>
+
+<h2>§2 Totstandkoming van de overeenkomst</h2>
+
+<ol>
+<li>De overeenkomst tussen de Dienstverlener en de gebruiker wordt gesloten bij het downloaden van de app.</li>
+<li>De app wordt gratis ter beschikking gesteld. Voor de premium-functies gelden afzonderlijke voorwaarden (zie §9).</li>
+</ol>
+
+<h2>§3 Gebruiksvoorwaarden</h2>
+
+<ol>
+<li>Het gebruik van de app vereist een compatibel Android-toestel (Android 8.0 of hoger).</li>
+<li>De gebruiker is verantwoordelijk voor de nodige technische infrastructuur (toestel, internetverbinding, batterij).</li>
+<li><strong>Minimumleeftijd :</strong> De app richt zich niet tot kinderen. Minderjarigen hebben voor betalende functies de toestemming van een wettelijke vertegenwoordiger nodig.</li>
+<li><strong>Toestemmingsbevoegdheid inzake gegevensbescherming :</strong> Wanneer de verwerking berust op toestemming, kan deze toestemming vanaf de leeftijd van 16 jaar in Nederland zelfstandig worden gegeven (art. 8 AVG). Beneden deze leeftijd is de toestemming van de houder van het ouderlijk gezag vereist.</li>
+</ol>
+
+<h2>§4 Verlening van gebruiksrechten</h2>
+
+<ol>
+<li>De Dienstverlener verleent de gebruiker een eenvoudig, niet-overdraagbaar gebruiksrecht. Voor de gratis basisfuncties geldt dit recht onbeperkt in tijd en ruimte; voor betaalde functies (abonnement) geldt het voor de duur van de respectieve looptijd en eindigt het bij het einde daarvan.</li>
+<li>De app is bedoeld voor <strong>uitsluitend particulier gebruik</strong> – in het bijzonder door hobby- en deeltijdbijenhouders om hun eigen bijenstand te documenteren.</li>
+<li>Niet toegestaan zijn: het kopiëren, wijzigen, decompileren, opnieuw distribueren of sublicentiëren van de app zelf, evenals het aanbieden van de app of haar functies als eigen dienst aan derden (bv. wederverkoop, white-labelling, exploitatie als dienstenportaal). De dwingende wettelijke rechten, in het bijzonder de bepalingen van het Nederlands auteursrecht (Auteurswet), blijven onverkort van toepassing.</li>
+<li>De eigen gegevens die de gebruiker tijdens het gebruik opslaat (bijenkorf-, inspectie- en opbrengstgegevens) kunnen door de gebruiker onbeperkt worden gebruikt, geëxporteerd en gedeeld voor eigen bedrijfsdoeleinden.</li>
+</ol>
+
+<h2>§5 Beperkingen eigen aan de app</h2>
+
+<ol>
+<li><strong>De app is louter een hulpmiddel</strong> voor de imkerij en vervangt geen vakkundig advies, diergeneeskundige behandeling of imkerexpertise.</li>
+<li>De in de app opgenomen aanbevelingen, waarschuwingen en gegevens (bv. varroabehandeling, voedingsinstructies, koninginnenmerking) berusten op algemene normen en kunnen lokaal, seizoensgebonden of individueel afwijken.</li>
+<li><strong>De app stelt geen ziektes of gezondheidstoestand van bijen, koninginnen of volken vast.</strong> Dergelijke beoordelingen zijn uitsluitend voorbehouden aan bevoegde professionals.</li>
+<li>De app aanvaardt geen verantwoordelijkheid voor bedrijfseconomische beslissingen (bv. honingoogst, aankoop van volken, aantal bijenkasten).</li>
+<li>De <strong>drachtvoorspelling</strong> (voorspelling van bloeitijden en nectarproductie) is een statistische schatting op basis van openbare weers- en fenologische gegevens (Duitse weerdienst). Deze kan regionaal en in individuele gevallen enkele dagen afwijken en vervangt geen waarneming ter plaatse. Er is geen garantie dat de voorspelde bloeitijden of drachtomstandigheden daadwerkelijk optreden.</li>
+</ol>
+
+<h2>§6 Uitsluiting en beperking van de aansprakelijkheid</h2>
+
+<h3>6.1 Algemene uitsluiting</h3>
+
+<ol>
+<li>Het gebruik van de app gebeurt <strong>op eigen risico</strong>.</li>
+<li>De Dienstverlener is niet aansprakelijk voor schade veroorzaakt door :
+<ul>
+<li>ontbrekende of onvolledige gegevens in de app,</li>
+</ul>
+<ul>
+<li>onderbreking van het gebruik van de app (serverstoring, update, onderhoud),</li>
+</ul>
+<ul>
+<li>onjuiste invoer door de gebruiker,</li>
+</ul>
+<ul>
+<li>derden (bv. hacker-aanvallen, malware),</li>
+</ul>
+<ul>
+<li>incompatibiliteit met toestellen of besturingssystemen,</li>
+</ul>
+<ul>
+<li>verloren gegane gegevens (bv. door toesteldefecten of herinstallatie van de app).</li>
+</ul></li>
+</ol>
+
+<h3>6.2 Beperking van de aansprakelijkheid</h3>
+
+<ol>
+<li>Bij opzet of grove schuld (bedrog) is de Dienstverlener aansprakelijk overeenkomstig de wettelijke bepalingen.</li>
+<li>Bij lichte nalatigheid is de Dienstverlener <strong>alleen</strong> aansprakelijk : De aansprakelijkheid is qua omvang beperkt tot de voor de overeenkomst voorzienbare en typische schade.
+<ul>
+<li>voor schade voortvloeiend uit letsel aan leven, lichaam of gezondheid,</li>
+</ul>
+<ul>
+<li>voor de schending van een wezenlijke contractuele verplichting (zogenaamde kernverplichting).</li>
+</ul></li>
+</ol>
+
+<h3>6.3 Gegevensverlies</h3>
+
+<ol>
+<li>Voor zover wettelijk toegestaan en behoudens de aansprakelijkheid op grond van artikel 6.2 is de Dienstverlener bij lichte nalatigheid niet aansprakelijk voor gegevensverlies, in het bijzonder voor :
+<ul>
+<li>verloren gegane bijenkorfgegevens,</li>
+</ul>
+<ul>
+<li>verloren gegane inspectieprotocollen,</li>
+</ul>
+<ul>
+<li>verloren gegane locatie-informatie.</li>
+</ul></li>
+<li>Er wordt uitdrukkelijk gevraagd om regelmatig gegevensback-ups te maken (export-functie).</li>
+</ol>
+
+<h3>6.4 Geen aansprakelijkheid voor imkerbeslissingen</h3>
+
+<div class="warning">
+<p><strong>Belangrijke opmerking :</strong> Voor zover wettelijk toegestaan en behoudens de aansprakelijkheid op grond van artikel 6.2 is de Dienstverlener bij lichte nalatigheid <strong>uitdrukkelijk niet aansprakelijk</strong> voor :</p>
+
+<ul>
+<li>het verlies van bijenvolken,</li>
+<li>het verlies van koninginnen,</li>
+<li>mislukte varroabehandelingen,</li>
+<li>bedrijfseconomische verliezen (honingopbrengst, aantal volken),</li>
+<li>verkeerde beslissingen op basis van de app-gegevens.</li>
+</ul>
+</div>
+
+<h3>6.5 Onjuiste gegevens</h3>
+
+<ol>
+<li>De app kan onjuiste, onvolledige of verouderde informatie weergeven.</li>
+<li>De gebruiker moet alle kritieke beslissingen onafhankelijk verifiëren.</li>
+</ol>
+
+<h2>§7 Verplichtingen van de gebruiker</h2>
+
+<ol>
+<li>De gebruiker verbindt zich er toe :
+<ul>
+<li>geen schadelijke gegevens in de app in te voeren,</li>
+</ul>
+<ul>
+<li>de app niet te manipuleren of te hacken,</li>
+</ul>
+<ul>
+<li>geen geautomatiseerde toegang tot de app te verrichten,</li>
+</ul>
+<ul>
+<li>zijn persoonlijke toegangsgegevens geheim te houden (bij premium-functies).</li>
+</ul></li>
+<li>Overtredingen geven de Dienstverlener het recht de toegang onmiddellijk op te schorten.</li>
+</ol>
+
+<h2>§8 Privacybeleid</h2>
+
+<ol>
+<li>Het privacybeleid is afzonderlijk beschikbaar op de pagina <a href="privacy_nl.html">Privacybeleid</a> en binnen de app.</li>
+<li>Persoonsgegevens worden verwerkt op de in het privacybeleid uiteengezette rechtsgronden (art. 6, lid 1, AVG). <strong>Toestemming wordt enkel gevraagd wanneer dit vereist is</strong> – in het bijzonder voor de optionele fout- en gebruikstatistieken. Deze toestemming is vrijwillig, wordt afzonderlijk in de app-instellingen gevraagd en kan daar op elk moment voor de toekomst worden ingetrokken. De app kan zonder deze toestemming onbeperkt worden gebruikt.</li>
+</ol>
+
+<h2>§9 Premium-functies, contractpartij en betaling</h2>
+
+<div class="warning">
+<p><strong>Wie is uw contractpartij voor aankopen ?</strong></p>
+
+<p>De premium-functies en abonnementen worden <strong>niet bij de Dienstverlener gekocht</strong>,<br>maar via de Google Play Store. De verkoper en contractpartij van de koopovereenkomst is<br><strong>Google Commerce Limited</strong>, Gordon House, Barrow Street, Dublin 4, Ierland.</p>
+
+<p>Dientengevolge worden het bestelproces, de betalingsverwerking, facturering, terugbetalingen en<br>het wettelijke herroepingsrecht beheerst door de <strong>Google Play-gebruiksvoorwaarden</strong> en<br>het terugbetalingsbeleid van Google. De Dienstverlener kan noch betalingen aanvaarden noch<br>terugbetalingen toestaan.</p>
+</div>
+
+<ol>
+<li>De premium-functies (bv. uitgebreide bijenkastlimieten) zijn betalend. De Dienstverlener levert de functies technisch ; de koopovereenkomst wordt met Google Commerce Limited gesloten (zie het kader hierboven).</li>
+<li>De prijzen worden in de Google Play Store vóór de aankoop weergegeven, inclusief de toepasselijke btw.</li>
+<li><strong>De abonnementen worden automatisch vernieuwd</strong> voor de gekozen looptijd, tenzij opgezegd vóór het einde van de lopende periode. De opzegging gebeurt in het gedeelte voor abonnementenbeheer van de Google Play Store. Google informeert u vóór elke vernieuwing overeenkomstig zijn voorwaarden. De opzegging wordt van kracht op het einde van de reeds betaalde periode ; de reeds betaalde kosten voor de lopende periode worden niet pro rata terugbetaald.</li>
+<li><strong>Basiscredits:</strong> Abonnementen bevatten per factureringsperiode een basiscreditbudget (HOBBY 400, STANDARD 1.200, PREMIUM 4.000 basiscredits per maand; de gratis basisversie heeft geen maandbudget en ontvangt eenmalig 40 welkomstcredits). Ongebruikte basiscredits blijven als saldo behouden.</li>
+<li><strong>Eenmalige aankopen</strong> (die als zodanig in de Play Store zijn aangeduid) worden niet vernieuwd en vervallen niet.</li>
+<li>De betalingsverwerking en terugbetalingen via Google Play zijn daarnaast onderworpen aan de voorwaarden van Google Play. Uw wettelijke rechten blijven onaangetast.</li>
+<li>Betalingen worden via Google Play verwerkt. De Dienstverlener ontvangt noch slaat <strong>geen betalingsgegevens</strong> op (geen kaart, geen rekeningnummer, geen facturatiegegevens).</li>
+<li><strong>Credits (AI-saldo):</strong> Voor AI-functies (met name de spraakassistent) kan de gebruiker creditpakketten aankopen via de Google Play Store. Verkoper en contractpartij van de koopovereenkomst is Google (merchant of record); de in het Google-aankoopproces weergegeven prijs, inclusief de toepasselijke btw, is de gefactureerde prijs. <strong>Verbruikstarieven:</strong> Eén credit komt overeen met de tegenwaarde van tot 1.000 verwerkte tokens (prijsanker ca. 5 cent). De cloudspraakfunctie wordt gefactureerd met 24 credits per minuut; de facturatie gebeurt per seconde pro rata (naar boven afgerond op hele credits, minimaal 1 credit per sessie met audio, 0 credits zonder audio). Dit geldt voor realtime- en batchherkenning. Een kennisvraag kost 1 credit per vraag. Een bon-scan kost 1 credit per begonnen pagina, minimaal 1 credit per scan en maximaal 50 pagina's per scan en in totaal maximaal 400 pagina's per maand. De geldende tarieven worden vóór gebruik in de app weergegeven; wijzigingen gelden pas na voorafgaande aankondiging. <strong>Bij een wijziging van het verbruikstarief wordt je bestaande saldo zo aangepast dat je daaruit geen nadeel ondervindt (naar boven afgerond in je voordeel); nieuwe aankopen vallen onder het nieuwe tarief. Aanpassing van bestaande credits zonder deze compensatie is alleen toegestaan met uitdrukkelijke toestemming van de gebruiker.</strong></li>
+<li><strong>Geen verval:</strong> Aangekochte credits vervallen niet, ook niet na langdurige inactiviteit.</li>
+<li><strong>Verbruik:</strong> Het verbruik gebeurt token-nauwkeurig per AI-aanvraag en wordt serverzijdig geregistreerd. Niet verbruikte credits blijven als saldo behouden.</li>
+<li><strong>Terugbetaling bij verwijdering van het account:</strong> Bij verwijdering van het account betaalt de Dienstverlener op verzoek van de gebruiker uitsluitend een eventueel resterend saldo van <strong>daadwerkelijk gekochte add-oncredits die nog niet zijn terugbetaald of teruggeboekt</strong> (creditpakketten) terug. Het maandelijkse abonnementsbudget en gratis credits zijn gebruiksbudget en worden niet in geld terugbetaald. Voor de aankoop van de credits geldt overigens het wettelijke herroepingsrecht (zie de sectie « Herroepingsrecht »).</li>
+</ol>
+
+<h2>§10 Beschikbaarheid en wijzigingen</h2>
+
+<ol>
+<li>De Dienstverlener behoudt zich het recht voor :
+<ul>
+<li>de app op elk moment te wijzigen of te onderbreken,</li>
+</ul>
+<ul>
+<li>premium-functies te wijzigen of te verwijderen,</li>
+</ul>
+<ul>
+<li>de prijzen van premium-functies aan te passen (alleen voor nieuwe aankopen).</li>
+</ul></li>
+<li>Er bestaat geen recht op een ononderbroken beschikbaarheid.</li>
+<li><strong>Prijs wijzigingen voor abonnementen:</strong> De Dienstverlener kan voor de toekomst nieuwe prijzen aanbieden. Voor lopende abonnementen wordt een prijsverhoging pas van kracht aan het einde van de respectieve looptijd en alleen als de gebruiker daarmee vooraf uitdrukkelijk instemt. De Dienstverlener, of Google voor abonnementen die via Google Play zijn gekocht, informeert de gebruiker vooraf duidelijk en begrijpelijk over de nieuwe prijs, de ingangsdatum en de mogelijkheid om niet in te stemmen. Stemt de gebruiker niet in, dan wordt de nieuwe prijs niet in rekening gebracht; het abonnement eindigt aan het einde van de lopende looptijd. Prijsverlagingen worden gecommuniceerd; zij gelden onmiddellijk voor nieuwe aankopen en voor lopende abonnementen bij de volgende verlenging. De wettelijke rechten van de gebruiker, met name het recht om om gewichtige redenen op te zeggen en de rechten op grond van de toepasselijke wettelijke bepalingen, blijven onaangetast.</li>
+</ol>
+
+<h2>§11 Beëindiging</h2>
+
+<ol>
+<li>De gebruiker kan het gebruik van de app op elk moment beëindigen door ze van het toestel te verwijderen.</li>
+<li>De Dienstverlener kan de overeenkomst opzeggen met een opzegtermijn van 14 dagen (alleen voor premium-functies, met pro rata terugbetaling). Als de gebruiker niet instemt met een prijsverhoging, kan hij het abonnement aan het einde van de lopende looptijd beëindigen. Bij Play-abonnementen beëindigt Google het abonnement automatisch als de gebruiker de prijsverhoging niet accepteert.</li>
+<li><strong>Na het einde van het abonnement</strong> valt het gebruik terug op de gratis basisversie. Gegevens die lokaal op het apparaat van de gebruiker zijn opgeslagen, blijven leesbaar en exporteerbaar. Gegevens die door de Dienstverlener zijn opgeslagen (met name cloudback-ups) worden uiterlijk 30 dagen na beëindiging verwijderd (details: privacybeleid). Wettelijke bewaarplichten blijven onverlet.</li>
+</ol>
+
+<h2>§12 Toepasselijk recht en bevoegdheid</h2>
+
+<ol>
+<li>Op deze overeenkomst is het <strong>Nederlands recht</strong> van toepassing, met uitsluiting van het Weens Koopverdrag (CISG). Het Nederlandse Burgerlijk Wetboek (<a href="https://wetten.overheid.nl/BWBR0005289/" target="_blank" rel="noopener">Burgerlijk Wetboek – wetten.overheid.nl</a>), in het bijzonder Boek 6 (verbintenissenrecht, afdeling algemene voorwaarden en consumentenkoop), is van toepassing, in overeenstemming met richtlijn 2011/83/EU (<a href="https://eur-lex.europa.eu/eli/dir/2011/83/oj" target="_blank" rel="noopener">EUR-Lex</a>).</li>
+<li>Voor consumenten die gewoonlijk in een andere EU-lidstaat verblijven, blijven de dwingende consumentenbeschermingsbepalingen van die lidstaat van toepassing (art. 6 verordening Rome I).</li>
+<li>De bevoegdheid voor consumenten wordt bepaald door de wettelijke bepalingen.</li>
+<li>Indien de gebruiker een onderneming, een publiekrechtelijke rechtspersoon of een publiekrechtelijk bijzonder fonds is, is de exclusieve rechtsplaats Karlsruhe, Duitsland.</li>
+</ol>
+
+<h2>§13 Herroepingsrecht van de consument (premium-aankopen)</h2>
+
+<div class="warning">
+<p><strong>Google is de verkoper van het creditpakket; Beemaster levert de digitale dienst.</strong></p>
+
+<p>Bij aankopen via Google Play is <strong>Google Commerce Limited</strong> de verkoper; Google verwerkt de betaling en terugbetalingen. De Dienstverlener levert de digitale dienst en blijft uw contractpartij voor de levering daarvan. Uw wettelijke rechten blijven onaangetast. De herroepingsfunctie is tijdens de herroepingstermijn bereikbaar via de instellingen van de app.</p>
+</div>
+
+<ol>
+<li>Als consument heeft u bij aankopen op afstand in beginsel een <strong>herroepingsrecht van 14 dagen</strong> op grond van Boek 6 BW en richtlijn 2011/83/EU. Uw rechten als consument vloeien voort uit de Google Play-gebruiksvoorwaarden en de dwingende wettelijke bepalingen van uw verblijfsland.</li>
+<li>Herroepings- of terugbetalingsverzoeken worden via uw Google-account aan Google gericht (Google Play → Account → Bestelgeschiedenis → Probleem melden).</li>
+<li><strong>Digitale diensten en digitale inhoud:</strong> Voor een betaalde overeenkomst voor digitale diensten vervalt het herroepingsrecht bij volledige uitvoering van de dienst indien u vóór de aanvang van de uitvoering uitdrukkelijk hebt verzocht om de uitvoering vóór het einde van de herroepingstermijn te laten beginnen en hebt bevestigd dat u ervan op de hoogte bent dat uw herroepingsrecht bij volledige uitvoering van de overeenkomst vervalt (waar Duits recht van toepassing is, artikel 356 lid 5 BGB). Als u vóór volledige uitvoering herroept, bent u een vergoeding verschuldigd voor de tot de herroeping verleende dienst (waar Duits recht van toepassing is, artikel 357a lid 2 BGB). Voor zover de overeenkomst de levering van digitale inhoud die niet op een materiële drager is geleverd omvat, vervalt het herroepingsrecht, waar Duits recht van toepassing is, op grond van artikel 356 lid 6 BGB wanneer de Dienstverlener met de uitvoering is begonnen, u uitdrukkelijk hebt ingestemd, u hebt bevestigd dat u ervan op de hoogte bent dat uw herroepingsrecht bij aanvang van de uitvoering vervalt en de respectieve contractpartij (bij aankopen via Google Play: Google) u een bevestiging overeenkomstig artikel 312f BGB heeft verstrekt; voor digitale inhoud is geen vergoeding verschuldigd op grond van artikel 357a lid 3 BGB. Hoe deze toestemming in het aankoopproces van Google Play wordt verkregen, bepaalt Google Play.</li>
+<li>Onverminderd het voorgaande verstrekt de Dienstverlener de gratis basisversie van de app zonder enige betalingsverplichting ; daarop is geen herroepingsgeval van toepassing.</li>
+</ol>
+
+<p>Voor geschillen over de door de Dienstverlener zelf geleverde diensten (gebruik van de app,<br>support) is §14 van toepassing.</p>
+
+<h2>§14 Beslechting van consumentengeschillen</h2>
+
+<ol>
+<li>Overeenkomstig de toepasselijke bepalingen stellen wij de contactgegevens van een bevoegde bemiddelingsinstantie ter beschikking : de <strong>Stichting De Geschillencommissie</strong> (voorheen ACB-NL). Voor elk consumentengeschil dat niet minnelijk is opgelost, kan deze instantie optreden.</li>
+<li>De Dienstverlener <strong>is niet bereid en niet verplicht</strong> om aan andere procedures voor geschillenbeslechting voor een bemiddelingsorgaan voor consumenten deel te nemen.</li>
+<li>Consumenten uit de andere EU-lidstaten kunnen het bevoegde orgaan vinden op de lijst van de Europese Commissie : <a href="https://consumer-redress.ec.europa.eu/dispute-resolution-bodies" target="_blank" rel="noopener">consumer-redress.ec.europa.eu/dispute-resolution-bodies</a>.</li>
+<li>Wanneer het geschil de koopovereenkomst betreft (betaling, terugbetaling), is Google Commerce Limited de bevoegde gesprekspartner ; zie §9 en §13.</li>
+</ol>
+
+<p class="legal-small">Opmerking : Het vroegere Europees platform voor
+ onlinegeschillenbeslechting (ODR) werd door verordening (EU) 2024/3228 opgeheven en is sinds 20 juli
+ 2025 niet meer beschikbaar. EU-consumenten kunnen gebruikmaken van het hierboven vermelde Europese
+ platform voor onlinegeschillenbeslechting.
+</p>
+
+<h2>§15 Salvatorische clausule</h2>
+
+<div class="success">
+<ol>
+<li>Indien bepaalde bepalingen van deze algemene voorwaarden geheel of gedeeltelijk ongeldig zijn of worden, wordt de geldigheid van de overige bepalingen hierdoor niet aangetast.</li>
+<li>De ongeldige bepaling wordt vervangen door een geldige bepaling die het dichtst het economische doel van de oorspronkelijke bepaling benadert.</li>
+<li>Hetzelfde geldt in geval van een leemte in deze voorwaarden.</li>
+<li>Er bestaan geen mondelinge nevenafspraken. Elke wijziging dient schriftelijk te gebeuren.</li>
+</ol>
+</div>
+
+<h2>§16 Taal</h2>
+
+<p>Deze algemene voorwaarden zijn opgesteld in de Nederlandse taal. De andere taalversies zijn<br>niet-bindende vertalingen. <strong>Bij afwijking is enkel de Nederlandse versie bindend.</strong></p>
+
+<h2>§17 Contact</h2>
+
+<h3>Dienstverlener</h3>
+
+<ul>
+<li><strong>Ontwikkelaar :</strong> Jens Kübler</li>
+<li><strong>Adres :</strong> Max-Beckmann-Straße 39, 76227 Karlsruhe, Duitsland</li>
+<li><strong>E-mail :</strong> <a href="mailto:support@dolphincrusher.com">support@dolphincrusher.com</a></li>
+</ul>
+
+<p><strong>Beveiligingsupdates en ondersteuningsperiode (Cyber Resilience Act):</strong> De aanbieder verstrekt beveiligingsupdates voor de app om beveiligingslekken te verhelpen en voldoet aan Verordening (EU) 2024/2847 (Cyber Resilience Act, <a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj" target="_blank" rel="noopener">EUR-Lex</a>). De ondersteuningsperiode bedraagt ten minste vijf jaar vanaf het in de handel brengen van de betreffende versie; gepubliceerde beveiligingsupdates blijven ten minste tien jaar of tot het einde van de ondersteuningsperiode beschikbaar. Beveiligingsupdates worden kosteloos verstrekt. Gebruikers worden geïnformeerd over het einde van de ondersteuningsperiode; de verwachte einddatum (ten minste maand en jaar) wordt bij aankoop vermeld. Kwetsbaarheden kunnen worden gemeld via <a href="mailto:support@dolphincrusher.com">support@dolphincrusher.com</a>. In geval van staking van activiteiten worden gebruikers en de bevoegde markttoezichtautoriteiten vooraf geïnformeerd. Gedetailleerde beveiligingsinformatie (gecoördineerde openbaarmaking van kwetsbaarheden, instructies voor veilig gebruik, EU-conformiteitsverklaring) is beschikbaar in de app onder “Beveiliging” en op de website vermeld in de juridische informatie. Beveiligingsupdates worden ook na het einde van het abonnement voor de actuele versie ten minste vijf jaar na het in de handel brengen kosteloos verstrekt.</p>
+
+<div class="highlight">
+<p><strong>Disclaimer :</strong> Deze voorwaarden zijn naar beste weten opgesteld overeenkomstig het<br>recht dat van kracht is op de datum van opstelling.</p>
+</div>
+</main>
+
+        <footer>
+            <p>© 2026 Beemaster | <a href="index.html">Privacybeleid</a> | <a href="eula_nl.html">EULA</a> | <a href="impressum_nl.html">Colofon</a></p>
+            <p>Deze voorwaarden zijn van toepassing op de Android-app Beemaster. Versie 2026-11-09.</p>
+        </footer>
+    </div>
+</body>
+</html>
