@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zásady ochrany osobních údajů | Beemaster</title>
+    <style>
+:root {
+  --honey-gold: #E9CF00;
+  --honey-accent: #FFB300;
+  --honey-cream: #FFF8E1;
+  --honey-light: #FFEBB4;
+  --honey-brown: #4D3B13;
+  --honey-brown-very-light: #F5F0E6;
+  --hive-brown: #8D6E63;
+  --status-active: #4CAF50;
+  --status-critical: #FF5722;
+  --surface: #FFFFFF;
+  --line: #E8E0D2;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--honey-brown);
+  background-color: var(--honey-cream);
+  background-image: radial-gradient(circle at 50% 0, #FFFDF5 0%, var(--honey-cream) 55%);
+  min-height: 100vh;
+}
+.container { max-width: 900px; margin: 0 auto; padding: 1.5rem 1.25rem 0; }
+header {
+  background: var(--honey-gold);
+  color: var(--honey-brown);
+  border-radius: var(--radius-lg);
+  border-bottom: 4px solid var(--honey-accent);
+  box-shadow: 0 4px 16px rgba(77, 59, 19, .16);
+  padding: 2rem 1.5rem 1.75rem;
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+.brand-mark { width: 72px; height: 72px; margin: 0 auto .9rem; }
+.brand-mark svg { display: block; width: 100%; height: 100%; border-radius: 18px; box-shadow: 0 2px 8px rgba(77, 59, 19, .28); }
+.app-name { margin: 0 0 .35rem; font-size: 2.1rem; font-weight: 800; letter-spacing: -.02em; color: var(--honey-brown); }
+.app-name span { color: var(--honey-brown); }
+.subtitle { margin: 0; font-size: 1.05rem; font-weight: 500; color: var(--honey-brown); }
+.last-updated { margin: .6rem 0 0; font-size: .9rem; font-weight: 500; color: var(--honey-brown); }
+.bee-icon { font-size: 3rem; margin-bottom: 1rem; }
+.lang-switch { margin: 0 0 1rem; text-align: right; font-size: .9rem; color: var(--honey-brown); }
+.lang-switch a { color: var(--honey-brown); font-weight: 600; text-decoration: underline; text-decoration-color: var(--honey-accent); text-underline-offset: 2px; }
+.lang-switch a.active { background: var(--honey-light); border-radius: var(--radius-pill); padding: .05rem .55rem; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 0 0 1.75rem; }
+nav a { display: inline-block; padding: .6rem 1.15rem; border-radius: var(--radius-pill); border: 2px solid var(--honey-gold); background: var(--surface); color: var(--honey-brown); font-weight: 600; text-decoration: none; }
+nav a:hover { background: var(--honey-light); }
+nav a.active { background: var(--honey-gold); border-color: var(--honey-gold); }
+main { background: var(--surface); border: 1px solid var(--honey-brown-very-light); border-radius: var(--radius-lg); box-shadow: 0 6px 24px rgba(77, 59, 19, .10); padding: 2.25rem; overflow-wrap: anywhere; }
+main > :first-child { margin-top: 0; }
+h1 { margin: 0 0 1.25rem; padding-bottom: .6rem; border-bottom: 3px solid var(--honey-gold); color: var(--honey-brown); font-size: 1.75rem; line-height: 1.3; }
+h2 { margin: 2rem 0 .75rem; color: var(--honey-brown); font-size: 1.3rem; line-height: 1.35; }
+h3 { margin: 1.5rem 0 .5rem; padding-left: .6rem; border-left: 4px solid var(--honey-accent); color: var(--honey-brown); font-size: 1.08rem; }
+p { margin: 0 0 .9rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.5rem; }
+li { margin-bottom: .4rem; }
+a { color: var(--honey-brown); text-decoration: underline; text-decoration-color: var(--honey-accent); text-underline-offset: 2px; }
+a:hover { background: var(--honey-light); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--honey-accent); outline-offset: 2px; }
+code { background: var(--honey-brown-very-light); border-radius: 6px; padding: .1em .35em; font-size: .92em; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 1.75rem 0; }
+.highlight, .warning, .success { margin: 1.25rem 0; padding: 1rem 1.25rem; border-radius: var(--radius-md); border-left: 4px solid var(--honey-gold); background: var(--honey-cream); }
+.highlight { background: #FFFBEB; }
+.warning { border-left-color: var(--status-critical); background: #FFF4F1; }
+.success { border-left-color: var(--status-active); background: #F3F9F0; }
+.highlight > :last-child, .warning > :last-child, .success > :last-child { margin-bottom: 0; }
+.data-table { width: 100%; margin: 1.25rem 0; border-collapse: collapse; font-size: .95rem; }
+.data-table th, .data-table td { padding: .7rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.data-table th { background: var(--honey-gold); color: var(--honey-brown); font-weight: 700; }
+.data-table tr:nth-child(even) td { background: #FDFBF4; }
+.contact-box { margin-top: 2rem; padding: 1.5rem; border-radius: var(--radius-md); background: var(--honey-brown); color: var(--honey-cream); }
+.contact-box h2, .contact-box h3 { margin-top: 0; padding-left: 0; border-left: 0; color: var(--honey-gold); }
+.contact-box a { color: var(--honey-cream); text-decoration-color: var(--honey-gold); }
+.contact-box a:hover { background: rgba(233, 207, 0, .18); }
+.section { margin-bottom: 2rem; }
+.card { margin: 1.25rem 0; padding: 1.25rem; border-radius: var(--radius-md); background: var(--honey-brown-very-light); }
+.btn { display: inline-block; padding: .6rem 1.2rem; border-radius: var(--radius-pill); background: var(--honey-gold); color: var(--honey-brown); font-weight: 700; text-decoration: none; }
+.muted, .secondary { color: var(--hive-brown); }
+.legal-small { font-size: .9em; opacity: .85; }
+footer { padding: 2rem 1rem 2.5rem; text-align: center; color: var(--honey-brown); font-size: .85rem; opacity: .8; }
+footer p { margin: .25rem 0; }
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .container { padding: 1rem .85rem 0; }
+  header { padding: 1.6rem 1rem 1.4rem; }
+  .brand-mark { width: 60px; height: 60px; }
+  .app-name { font-size: 1.75rem; }
+  main { padding: 1.35rem 1.1rem; border-radius: var(--radius-md); }
+  h1 { font-size: 1.45rem; }
+  .data-table { font-size: .85rem; }
+  .data-table th, .data-table td { padding: .5rem .45rem; }
+  nav a { padding: .5rem .9rem; font-size: .95rem; }
+}
+/* Bewusst KEIN Dark-Theme-Block: Die App ist light-only
+   (BeemasterTheme(darkTheme = false)), der WebView wuerde aber dem System-Darkmode
+   folgen. Ohne Block bleibt das Dokument im Beemaster-Hell-Schema. */
+</style>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="beemaster-legal-version" content="1.1">
+    <meta name="beemaster-legal-date" content="2026-11-29">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><g transform="translate(0,-28.362183)"><rect style="opacity:1;fill:#ffebb4;fill-opacity:1;stroke:#eed089;stroke-width:1.1200;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0" width="1027.7296" height="1025.6576" x="-2.0720356" y="0.41440767" transform="translate(0,28.362183)" /><path style="fill:none;stroke:#4d3b13;stroke-width:103.0734;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 279.67949,144.96004 461.96951,0 230.02567,398.43271 -230.21659,398.72895 -460.35409,0 L 50.847968,543.32695 z" /><path transform="matrix(0,45.525231,-45.525231,0,1207.3846,88.81291)" style="fill:#e9cf00;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 15.15259,15.246049 a 4.2801147,2.115459 0 1 1 -8.560229,0 4.2801147,2.115459 0 1 1 8.560229,0 z" /><path style="fill:#4d3b13;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 6.6907539,15.39364 a 1.0331311,0.88554096 0 1 1 -2.0662622,0 1.0331311,0.88554096 0 1 1 2.0662622,0 z" transform="matrix(0,45.525231,-45.525231,0,1215.2236,85.453375)" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 442.17407,670.32348 c 0,0 -75.06701,-13.55586 -82.34308,99.26431 -7.27612,112.82017 -7.27612,112.82017 -7.27612,112.82017" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 586.27854,670.32348 c 0,0 75.06701,-13.55586 82.34308,99.26431 7.27611,112.82017 7.27611,112.82017 7.27611,112.82017" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 588.24764,546.39215 c 0,0 72.63555,-23.30004 94.66999,87.58645 22.03444,110.88649 22.03444,110.88649 22.03444,110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 440.63495,546.39215 c 0,0 -72.63551,-23.30004 -94.66999,87.58645 -22.03444,110.88649 -22.03444,110.88649 -22.03444,110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 591.57372,501.70609 c 0,0 72.63555,23.30008 94.66999,-87.58645 22.03444,-110.88649 22.03444,-110.88649 22.03444,-110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7630;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 437.27542,501.70609 c 0,0 -72.6356,23.30008 -94.67004,-87.58645 C 320.57094,303.23315 320.57094,303.23315 320.57094,303.23315" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 602.89243,588.26426 c 0,0 -85.12053,-26.10212 -182.53492,0" /><path style="fill:#4d3b13;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 6.6907539,15.39364 a 1.0331311,0.88554096 0 1 1 -2.0662622,0 1.0331311,0.88554096 0 1 1 2.0662622,0 z" transform="matrix(0,45.525231,-45.525231,0,1223.0625,177.28077)" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 602.33247,472.7189 c 0,0 -85.12053,26.10212 -182.53492,0" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 603.45234,674.69363 c 0,0 -85.12053,-26.10212 -182.53491,0" /><path style="fill:none;stroke:#4d3b13;stroke-width:9.1050;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 546.63084,295.97493 c 0,0 -24.29044,-37.33921 0.81354,-72.35485 18.59815,-25.94132 28.26211,-14.86294 28.26211,-14.86294" /><path style="fill:none;stroke:#4d3b13;stroke-width:9.1050;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 488.96786,295.97493 c 0,0 24.29044,-37.33921 -0.81354,-72.35485 -18.59815,-25.94132 -28.26211,-14.86294 -28.26211,-14.86294" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.5300;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 459.4229,499.89963 c 5.52253,-177.88816 -37.63614,-39.9807 -184.68831,102.6488 -51.7562,42.1308 -54.56323,53.5187 -43.93758,91.2697 16.96589,45.1676 70.62016,-0.2341 125.99856,-19.5984 34.904,-12.2049 100.22838,-88.6947 102.62733,-174.3201 z" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.5300;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 568.043,499.89963 c -5.52253,-177.88816 37.63614,-39.9807 184.68831,102.6488 51.7562,42.1308 54.56323,53.5187 43.93758,91.2697 -16.96589,45.1676 -70.62016,-0.2341 -125.99856,-19.5984 -34.904,-12.2049 -100.22838,-88.6947 -102.62733,-174.3201 z" /></g></svg></div>
+            <h1 class="app-name">Bee<span>master</span></h1>
+            <p class="subtitle">Aplikace pro včelaře</p>
+            <p class="last-updated">Zásady ochrany osobních údajů – verze 2026-11-29</p>
+        </header>
+
+        <div class="lang-switch"><a href="index.html">🇩🇪 Deutsch</a> | <a href="privacy_at.html">🇦🇹 Deutsch (AT)</a> | <a href="privacy_hu.html">🇭🇺 Magyar</a></div>
+
+        <nav>
+            <a href="privacy_cs.html" class="active">Ochrana údajů</a>
+            <a href="agb.html">VOP</a>
+            <a href="eula.html">EULA</a>
+            <a href="impressum.html">Poskytovatel</a>
+            <a href="konto-loeschen_cs.html">Smazání účtu</a>
+            <a href="daten-anfordern_cs.html">Vyžádání dat</a>
+        </nav>
+
+        <main>
+<h1>Zásady ochrany osobních údajů</h1>
+
+<div class="highlight">
+<p><strong>Stručně:</strong> Vaše včelařská data zůstávají v zařízení. Statistiky chyb a užívání jsou <strong>ve výchozím nastavení vypnuté</strong>. Souhlas vyžadujeme jen tam, kde je skutečně nutný, a lze jej kdykoli odvolat.</p>
+</div>
+
+<h2>1. Správce údajů</h2>
+
+<p>Správcem ve smyslu čl. 4 bodu 7 GDPR je:</p>
+
+<p>Jens Kübler Max-Beckmann-Straße 39, 76227 Karlsruhe, Spolková republika Německo E-mail: <a href="mailto:support@dolphincrusher.com">support@dolphincrusher.com</a></p>
+
+<p>Pověřenec pro ochranu osobních údajů nebyl jmenován, neboť nejsou splněny podmínky čl. 37 GDPR.</p>
+
+<h2>2. Právní základy zpracování</h2>
+
+<ul>
+<li><strong>Čl. 6 odst. 1 písm. a) GDPR – souhlas.</strong> Týká se výhradně statistik chyb a užívání (bod 6.1) a odeslání zpětné vazby (bod 6.5). Obojí je ve výchozím stavu vypnuté nebo zcela dobrovolné a kdykoli odvolatelné.</li>
+<li><strong>Čl. 6 odst. 1 písm. b) GDPR – plnění smlouvy:</strong> poskytování funkcí aplikace, zobrazení mapy, načtení počasí, zpřístupnění zakoupených funkcí.</li>
+<li><strong>Čl. 6 odst. 1 písm. c) GDPR – právní povinnost</strong> (např. povinnost uchovávat doklady).</li>
+<li><strong>Čl. 6 odst. 1 písm. f) GDPR – oprávněný zájem:</strong> zamezení zneužití a zajištění technického provozu.</li>
+</ul>
+
+<div class="success">
+<p><strong>Žádné vázání souhlasu:</strong> Odsouhlasení EULA, VOP a těchto zásad při prvním spuštění je <em>seznámení se smluvními podmínkami</em>, nikoli souhlas se zpracováním osobních údajů. Zpracování vyžadující souhlas se vyžaduje odděleně, dobrovolně a odvolatelně (čl. 7 odst. 4 GDPR).</p>
+</div>
+
+<p>Právní zdroje: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">GDPR (EUR-Lex)</a> a <a href="https://www.e-sbirka.cz/sb/2019/110" target="_blank" rel="noopener">zákon č. 110/2019 Sb. (e-Sbírka)</a>.</p>
+
+<h2>3. Jaké údaje se zpracovávají</h2>
+
+<p><strong>Údaje ukládané pouze v zařízení</strong> (nepřenášejí se poskytovateli):</p>
+
+<ul>
+<li>Údaje o úlech a včelstvech, kontrolní záznamy, ošetření, výnosy medu</li>
+<li>Souřadnice stanovišť, fotografie a videa</li>
+<li>Volitelný profil včelaře (jméno, adresa, kontakt, registrační číslo, daňové údaje)</li>
+<li>Připomenutí a nastavení aplikace</li>
+</ul>
+
+<p>Tato data se ukládají v lokální databázi aplikace. Poskytovatel k nim nemá přístup. Přenesou se pouze tehdy, pokud je uživatel sám exportuje a sdílí.</p>
+
+<h2>4. Statistiky chyb a užívání (pouze se souhlasem)</h2>
+
+<div class="success">
+<p><strong>Ve výchozím nastavení vypnuto.</strong> Bez vašeho výslovného souhlasu se <strong>neshromažďují</strong> žádná hlášení o pádech ani statistiky užívání. Zapnout je můžete v nastavení aplikace v části „Statistiky chyb a užívání“ a kdykoli je tam opět vypnout. Odvolání je účinné okamžitě.</p>
+</div>
+
+<table class="data-table">
+<tr>
+<th>Typ údaje</th>
+<th>Účel</th>
+<th>Příjemce</th>
+</tr>
+<tr>
+<td>Hlášení o pádu (stack trace, verze aplikace/OS, model zařízení)</td>
+<td>Nalezení a odstranění chyb</td>
+<td>Firebase Crashlytics</td>
+</tr>
+<tr>
+<td>Agregované události užívání (např. otevřené obrazovky)</td>
+<td>Zlepšování aplikace</td>
+<td>Firebase Analytics</td>
+</tr>
+<tr>
+<td>Náhodně generované ID instalace</td>
+<td>Přiřazení více hlášení témuž zařízení</td>
+<td>Firebase</td>
+</tr>
+</table>
+
+<p>Aplikaci lze bez tohoto souhlasu užívat bez omezení.</p>
+
+<h2>5. Oprávnění aplikace</h2>
+
+<table class="data-table">
+<tr>
+<th>Oprávnění</th>
+<th>Účel</th>
+</tr>
+<tr>
+<td>Fotoaparát</td>
+<td>Pořizování fotografií úlů a plástů</td>
+</tr>
+<tr>
+<td>Poloha</td>
+<td>Určení souřadnic stanoviště (pouze na vyžádání)</td>
+</tr>
+<tr>
+<td>Mikrofon</td>
+<td>Hlasové zadávání (funkce není ve zveřejněné verzi aktivní)</td>
+</tr>
+<tr>
+<td>Oznámení</td>
+<td>Připomenutí včelařských úkonů</td>
+</tr>
+<tr>
+<td>Úložiště</td>
+<td>Ukládání mapových dlaždic a souborů exportu/importu</td>
+</tr>
+</table>
+
+<p>Všechna oprávnění jsou vyžadována až v okamžiku potřeby a lze je kdykoli odebrat v nastavení systému Android.</p>
+
+<h2>6. Příjemci a poskytovatelé třetích stran</h2>
+
+<p>Níže jsou uvedeny všechny subjekty, kterým mohou být při užívání aplikace předány osobní údaje. K předání dochází pouze v uvedeném případě.</p>
+
+<h3>6.1 Firebase Crashlytics a Firebase Analytics (Google Ireland Limited)</h3>
+
+<ul>
+<li><strong>Účel:</strong> hlášení o pádech a agregované statistiky užívání.</li>
+<li><strong>Údaje:</strong> model zařízení, verze OS a aplikace, stack trace, náhodné ID instalace, časové razítko, přibližný region.</li>
+<li><strong>Právní základ:</strong> <strong>souhlas</strong>, čl. 6 odst. 1 písm. a) GDPR.</li>
+<li><strong>Ve výchozím nastavení vypnuto</strong> – viz bod 4.</li>
+<li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
+</ul>
+
+<ul>
+<li><strong>Reklamní ID / Play Install Referrer:</strong> Reklamní ID se neshromažďuje (je vypnuto). Pro měření instalačních kampaní může být zpracován Play Install Referrer (údaje o kampani/referreru).</li>
+</ul>
+
+<h3>6.2 Google Play Billing a Google Play Core</h3>
+
+<ul>
+<li><strong>Účel:</strong> zpracování nákupů a předplatného, ověření stavu nákupu, poskytování aktualizací aplikace.</li>
+<li><strong>Údaje:</strong> identifikátor účtu Google, token nákupu, ID produktu, údaje o aplikaci a zařízení. Poskytovatel <strong>neobdrží žádné platební údaje</strong>.</li>
+<li><strong>Právní základ:</strong> čl. 6 odst. 1 písm. b) GDPR.</li>
+<li><strong>Poznámka:</strong> prodávajícím placených funkcí je Google Commerce Limited, nikoli poskytovatel. Viz <a href="agb_cs.html">VOP čl. 9</a>.</li>
+</ul>
+
+<ul>
+<li><strong>Hodnocení v aplikaci:</strong> aplikace může zobrazit dialog hodnocení Google Play. Informace o stavu aplikace a zařízení se předávají službě Google Play; žádný obsah údajů o úlech se nesdílí.</li>
+</ul>
+
+<h3>6.3 Zobrazení mapy: MapLibre a CARTO Basemaps</h3>
+
+<ul>
+<li><strong>Účel:</strong> zobrazení stanovišť úlů na mapě.</li>
+<li><strong>Údaje:</strong> při načítání mapových dlaždic se službě <em>CARTO</em> (basemaps.cartocdn.com) předává vaše <strong>IP adresa</strong> a požadovaný výřez mapy. Mapová data pocházejí od přispěvatelů OpenStreetMap.</li>
+<li><strong>Právní základ:</strong> čl. 6 odst. 1 písm. b) GDPR.</li>
+<li>K přenosu dochází pouze při otevření mapového zobrazení. Samotná knihovna MapLibre Native nepřenáší žádné údaje o užívání ani telemetrii.</li>
+</ul>
+
+<h3>6.4 Data o počasí</h3>
+
+<p>K zobrazení údajů o počasí a odvození doporučení k ošetření (např. vhodnost pro léčení varroázy) se v závislosti na poloze používají následující poskytovatelé:</p>
+
+<ul>
+<li><strong>Bright Sky (soukromý open-source projekt; zdroj dat: Německá meteorologická služba)</strong> pro Německo a Bulharsko (CC BY 4.0). Přitom se službě <em>api.brightsky.dev</em> předávají <strong>zeměpisné souřadnice</strong> dotazovaného stanoviště a IP adresa. Nepředávají se žádné údaje o účtu ani identifikátory.</li>
+<li><strong>Národní meteorologické služby</strong> pro Česko (CHMI/ČHMÚ), Maďarsko (HungaroMet), Polsko (IMGW-PIB) a Slovensko (SHMÚ) (v každém případě CC BY 4.0 / CC BY-SA). Tyto služby přistupují k <strong>veřejným údajům ze stanic</strong>; <strong>žádné souřadnice polohy uživatele</strong> se službám nepředávají. Technicky se předává pouze IP adresa zařízení.</li>
+</ul>
+
+<p><strong>Právní základ:</strong> čl. 6 odst. 1 písm. b) GDPR.</p>
+
+<p><strong>Upozornění:</strong> U Bright Sky mohou souřadnice umožnit zjištění polohy vašich včelnic. Dotaz se provádí pouze u stanovišť, u nichž jsou souřadnice uloženy.</p>
+
+<h3>6.5 Funkce zpětné vazby (Supabase, region EU – Irsko)</h3>
+
+<ul>
+<li><strong>Účel:</strong> odeslání dobrovolné zpětné vazby.</li>
+<li><strong>Údaje:</strong> kategorie, hodnocení, volný text, verze aplikace a <strong>pseudonymní identifikátor zařízení</strong> (SHA-256 otisk z ID zařízení Android), který slouží výhradně k omezení počtu zpráv na jedno zařízení a období. Zjištění vaší totožnosti tím není možné.</li>
+<li><strong>Právní základ:</strong> čl. 6 odst. 1 písm. a) GDPR (dobrovolné odeslání formuláře).</li>
+<li><strong>Zpracovatel:</strong> Supabase Inc., hosting v EU (Irsko), smlouva podle čl. 28 GDPR, standardní smluvní doložky.</li>
+</ul>
+
+<h3>6.6 Správa účtu a kredity (KI kredit)</h3>
+
+<p>Pro KI funkce (zejména hlasového asistenta) může uživatel vytvořit <strong>účet</strong> a zakoupit <strong>kredity</strong> (KI kredit). Přitom se zpracovávají následující údaje:</p>
+
+<ul>
+<li><strong>Údaje o účtu:</strong> e-mailová adresa a hash hesla pro přihlášení a Supabase-User-ID. Zpracování probíhá prostřednictvím Supabase Inc. (EU, Irsko), právní základ čl. 6 odst. 1 písm. b) GDPR (plnění smlouvy).</li>
+<li><strong>Kredit a čerpání:</strong> aktuální stav kreditu a čerpání u každého požadavku KI se ukládají na straně serveru (doklad o poskytnutí plnění, čl. 6 odst. 1 písm. b) GDPR).</li>
+<li><strong>Pseudonymní hash (prevence zneužití):</strong> Ukládáme pseudonymní hash e-mailové adresy (HMAC-SHA256 s tajemstvím výhradně na straně serveru), aby jednorázové bezplatné kredity nešly získat opakovaně smazáním a novým vytvořením účtu. Neobsahuje čitelný text, slouží pouze tomuto účelu a maže se automaticky 24 měsíců po posledním přiznání (čl. 6 odst. 1 písm. f) GDPR).</li>
+<li><strong>Agregované statistiky používání:</strong> Pro zajištění provozu a plánování kapacity se na základě našeho oprávněného zájmu (čl. 6 odst. 1 písm. f) GDPR) shromažďují agregované ukazatele, které nelze přiřadit k jednotlivým osobám (např. počet interakcí s AI a průměrná délka konverzace).</li>
+<li><strong>Záznamy o souhlasu:</strong> Souhlasy udělené při používání účtu se ukládají podle části 6.8.</li>
+</ul>
+
+<p>Kredit nepropadá. Při zrušení účtu se zbývající zůstatek na žádost vrátí; související údaje se s účtem smažou (zrušení účtu, čl. 17 GDPR).</p>
+
+<h3>6.7 Služby operačního systému zařízení</h3>
+
+<ul>
+<li><strong>Rozpoznávání a syntéza řeči:</strong> použijete-li diktování nebo předčítání, zpracovává hlasový vstup služba nastavená ve vašem zařízení (podle výrobce např. Google nebo Samsung). Tato služba podléhá zásadám příslušného poskytovatele; poskytovatel aplikace zvukové údaje neobdrží.</li>
+<li><strong>Služby určování polohy:</strong> poloha se zjišťuje prostřednictvím služeb vašeho zařízení a pouze po výslovném udělení oprávnění.</li>
+</ul>
+
+<h3>6.8 Záznamy o souhlasu (čl. 7 odst. 1 GDPR)</h3>
+
+<p>K prokázání udělených souhlasů (důkazní povinnost správce podle čl. 7 odst. 1 GDPR) se při přijetí EULA, VOP a těchto zásad ochrany osobních údajů ukládá záznam o souhlasu. Dochází k tomu v okamžiku vytvoření či používání <strong>účtu</strong>. Záznam se ukládá šifrovaně u služby Supabase (EU, Irsko) a obsahuje:</p>
+
+<ul>
+<li>identifikátor uživatele (Supabase-User-ID) a e-mailovou adresu</li>
+<li>verzi přijatých zásad a okamžik souhlasu</li>
+<li>kontrolní součet SHA-256 (hash) textu zásad platného v okamžiku souhlasu</li>
+<li>User-Agent (verze aplikace/zařízení) a IP adresu zjištěnou serverem</li>
+<li>druh souhlasu (např. PRIVACY, EULA, TERMS) a právní oblast</li>
+</ul>
+
+<p><strong>Uložení:</strong> Bez prémiových nákupů se záznam při zrušení účtu smaže. Při prémiových nákupech se uplatní zákonná daňová povinnost uchovávání (10 let); v případě soudních sporů se výmaz odloží až do konce řízení a ještě o 3 roky déle (legal hold).</p>
+
+<p><strong>Právní základ:</strong> čl. 6 odst. 1 písm. f) GDPR (oprávněný zájem na prokazování souhlasu resp. plnění zákonných povinností uchovávání).</p>
+
+<h3>6.9 Mollie (alternativní fakturace)</h3>
+
+<p>Pro „alternativní fakturaci" (Google User Choice Billing) poskytuje poskytovatel zpracování plateb prostřednictvím platební instituce:</p>
+
+<ul>
+<li><strong>Účel:</strong> zpracování alternativních plateb v aplikaci (např. AI kredity, prémiové úrovně) mimo Google Play Billing.</li>
+<li><strong>Společnost:</strong> Mollie B.V. (platební instituce).</li>
+<li><strong>Údaje:</strong> údaje o objednávce/platbě (částka, měna, popis, platební metoda) a reference pro přiřazení. Poskytovatel nezískává platební údaje.</li>
+<li><strong>Zpracování:</strong> přístup k Mollie API probíhá <strong>serverově</strong> (Supabase Edge Function, EU); API klíč není uložen v aplikaci. Aplikace pouze otevírá checkout stránku poskytnutou společností Mollie.</li>
+<li><strong>Právní základ:</strong> čl. 6 odst. 1 písm. b) GDPR (plnění smlouvy).</li>
+<li><strong>Poznámka:</strong> tento způsob fakturace je v současné době k dispozici pouze v testovacích sestaveních; bude aktivován až po schválení službou Google Play.</li>
+</ul>
+
+<h3>6.10 Hlasový asistent s umělou inteligencí – Microsoft Azure AI Speech</h3>
+
+<p>Pro volitelného hlasového asistenta s umělou inteligencí (prémiová funkce) jsou hlasový vstup (rozpoznávání řeči, STT) a hlasový výstup (text-to-speech, TTS) zpracovávány prostřednictvím služby <strong>Azure AI Speech</strong> od společnosti Microsoft. Přitom platí:</p>
+
+<ul>
+<li><strong>Účel:</strong> převod vašeho hlasového vstupu na text (STT) pro interakci s hlasovým asistentem a výstup odpovědi jako řeč (TTS).</li>
+<li><strong>Společnost:</strong> Microsoft Corporation (Microsoft Ireland Operations Ltd. jako poskytovatel pro EU).</li>
+<li><strong>Údaje:</strong> zvukové údaje (hlasový záznam) a technické údaje potřebné pro zpracování. Přenos probíhá <strong>šifrovaně</strong> (TLS). Předplatitelský klíč Azure je uložen výhradně na serveru; aplikace odesílá pouze krátkodobý přístupový token chráněný protokolem JWT.</li>
+<li><strong>Místo uložení:</strong> datové centrum v EU (region Švédsko – střed, <em>swedencentral</em>). Azure AI Speech zpracovává data pouze v regionu umístění prostředku.</li>
+<li><strong>Právní základ:</strong> čl. 6 odst. 1 písm. b) GDPR (plnění smlouvy, poskytnutí zakoupené prémiové funkce) resp. souhlas, pokud rozpoznávání řeči na zařízení nestačí.</li>
+<li><strong>Zpracovatel:</strong> se společností Microsoft existuje smlouva o zpracování osobních údajů (AVV/DPA) podle čl. 28 GDPR v rámci podmínek Microsoft Online Services Terms a dodatku Microsoft Data Protection Addendum. Microsoft nezpracovává data za účelem zlepšování vlastních modelů umělé inteligence.</li>
+<li><strong>Ochrana údajů:</strong> <a href="https://www.microsoft.com/privacy" target="_blank" rel="noopener">microsoft.com/privacy</a> a <a href="https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all" target="_blank" rel="noopener">Data Protection Addendum</a>.</li>
+</ul>
+
+<h3>6.11 Brevo (odesílání e-mailů pro funkce účtu)</h3>
+
+<p>Pro zasílání e-mailů v rámci funkcí účtu (např. potvrzení e-mailové adresy, obnova hesla) používá poskytovatel e-mailového poskytovatele <strong>Brevo</strong>:</p>
+
+<ul>
+<li><strong>Účel:</strong> zasílání transakčních e-mailů souvisejících s účtem.</li>
+<li><strong>Společnost:</strong> Brevo (dříve Sendinblue), Paříž, Francie (EU).</li>
+<li><strong>Údaje:</strong> e-mailová adresa příjemce a obsah potřebný pro daný typ e-mailu. Nedochází k žádnému sledování za účelem reklamy.</li>
+<li><strong>Místo uložení:</strong> datová centra v EU (Francie).</li>
+<li><strong>Právní základ:</strong> čl. 6 odst. 1 písm. b) GDPR (plnění smlouvy, poskytnutí funkce účtu).</li>
+<li><strong>Zpracovatel:</strong> se společností Brevo existuje smlouva o zpracování osobních údajů (AVV/DPA) podle čl. 28 GDPR; Brevo zpracovává údaje výhradně podle pokynů.</li>
+<li><strong>Ochrana údajů:</strong> <a href="https://www.brevo.com/legal/termsofuse" target="_blank" rel="noopener">brevo.com/legal/termsofuse</a> (v části „Data Processing Agreement“).</li>
+</ul>
+
+<h3>6.12 Google OAuth (Google Ireland Limited)</h3>
+
+<p>Pro přihlášení pomocí vašeho účtu Google („Sign in with Google“) je nabízena možnost přihlášení přes Google OAuth 2.0. Přitom se zpracovávají následující údaje:</p>
+
+<ul>
+<li><strong>Účel:</strong> Autentizace a vytvoření účtu při přihlášení pomocí vašeho účtu Google.</li>
+<li><strong>Údaje:</strong> e-mailová adresa účtu Google, jméno profilu Google, profilový obrázek Google (volitelné) a uživatelské ID Google. Aplikace požaduje výhradně scopes <code>openid</code>, <code>email</code> a <code>profile</code> – žádný přístup ke Gmailu, Google Drive ani jiným službám Google.</li>
+<li><strong>Společnost:</strong> Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irsko (pro uživatele v EU).</li>
+<li><strong>Právní základ:</strong> čl. 6 odst. 1 písm. b) GDPR (plnění smlouvy – poskytnutí zvolené metody přihlášení).</li>
+<li><strong>Předání společnosti Supabase:</strong> Autentizační údaje jsou zpracovávány prostřednictvím společnosti Supabase Inc. (EU, Irsko) jako zpracovatele (správa JWT, účty), smlouva podle čl. 28 GDPR, standardní smluvní doložky EU.</li>
+<li><strong>Ochrana údajů:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+<li><strong>Odvolání:</strong> Přístup svého účtu Google k aplikaci můžete kdykoli odvolat ve svém účtu Google v části „přístup třetích stran“.</li>
+</ul>
+
+<h3>6.13 Cloudová záloha (volitelná prémiová funkce, Scaleway Object Storage)</h3>
+
+<p>Pro prémiové uživatele existuje volitelná možnost vytvořit <strong>šifrovanou cloudovou zálohu</strong> vašich dat o úlech (záloha při ztrátě nebo výměně zařízení). Platí přitom:</p>
+
+<ul>
+<li><strong>Účel:</strong> šifrovaná záloha vašich místních dat o úlech (úly, včelstva, kontroly, fotky, finance) v cloudu, abyste je mohli po ztrátě nebo výměně zařízení obnovit.</li>
+<li><strong>Šifrování (E2E):</strong> záloha je <strong>klientsky</strong> zašifrována vámi zvolenou passphrase (PBKDF2 → AES-256-GCM) <strong>před</strong> nahráním. Poskytovatelé nemohou obsah přečíst. Passphrase není ukládána na serverech; <strong>pokud ji ztratíte, obnovení není možné</strong> (žádná cesta obnovení).</li>
+<li><strong>Společnost (ukládání):</strong> Scaleway S.A.S. (Francie) – Scaleway Object Storage (kompatibilní se S3), datová centra v EU. Šifrované kontejnery se ukládají tam.</li>
+<li><strong>Správa (Supabase):</strong> správa (které zařízení smí nahrávat, metadata záloh) probíhá prostřednictvím společnosti Supabase Inc. (EU, Irsko) jako zpracovatele. Supabase získává pouze metadata (čas, velikost, kontrolní součet) – <strong>ne</strong> obsah.</li>
+<li><strong>Model hlavního zařízení (master):</strong> přesně jedno zařízení („Master“) smí nahrávat zálohy; jiná zařízení mohou zálohy pouze obnovovat. Hlavní zařízení můžete kdykoli změnit.</li>
+<li><strong>Automatické zálohy:</strong> po aktivaci aplikace automaticky vytvoří zálohu přibližně každé dva týdny (pouze s připojením k síti), pokud je passphrase uložena v zařízení.</li>
+<li><strong>Uložení:</strong> zálohy se uchovávají <strong>maximálně 9 měsíců</strong>. Po skončení předplatného se vymažou <strong>nejpozději do 30 dnů</strong>; po tuto dobu zůstávají dostupné pro export a obnovení.</li>
+<li><strong>Souhlas:</strong> ukládání probíhá pouze po vašem výslovném souhlasu (čl. 6 odst. 1 písm. a) GDPR). Souhlas můžete kdykoli odvolat – všechny cloudové zálohy se pak smažou (čl. 17 GDPR).</li>
+<li><strong>Zrušení účtu:</strong> při zrušení vašeho účtu se smažou také všechny cloudové zálohy.</li>
+</ul>
+
+<h3>6.14 Mistral AI (jazykový model AI, OCR a zpracování řeči)</h3>
+
+<p>Pro funkce AI Poskytovatel využívá služby <strong>Mistral AI SAS</strong>, 15 rue des Halles, 75001 Paris, Francie (EU):</p>
+
+<ul>
+<li><strong>Účel:</strong> odpovědi AI asistenta, vyhledávání ve znalostech (embeddings), rozpoznávání textu naskenovaných dokladů (OCR), rozpoznávání řeči (STT) a syntéza řeči (TTS).</li>
+<li><strong>Údaje:</strong> textový obsah a prompty, hlasové nahrávky a přepisy, technická metadata. Přenos je šifrovaný (TLS); API klíč je uložen výhradně na serveru.</li>
+<li><strong>Žádné trénování:</strong> použití volání API k trénování modelů Mistral je vypnuto. Aplikace nenabízí funkci zpětné vazby (palec nahoru/dolů).</li>
+<li><strong>Uchovávání:</strong> vstupy a výstupy se uchovávají po dobu zpracování a až 30 dní pro kontrolu zneužití (nulové uchovávání není sjednáno).</li>
+<li><strong>Místo a zpracování:</strong> EU (Francie); smlouva o zpracování (DPA) podle čl. 28 GDPR; dílčí zpracovatelé: <a href="https://trust.mistral.ai/subprocessors" target="_blank" rel="noopener">trust.mistral.ai/subprocessors</a>.</li>
+<li><strong>Právní základ:</strong> čl. 6 odst. 1 písm. b) GDPR (poskytnutí zakoupené prémiové funkce) nebo souhlas.</li>
+<li><strong>Zásady ochrany osobních údajů:</strong> <a href="https://legal.mistral.ai/terms/privacy-policy" target="_blank" rel="noopener">legal.mistral.ai/terms/privacy-policy</a>.</li>
+</ul>
+
+<ul>
+<li><strong>Lokální rozpoznávání účtenek (ML Kit):</strong> volitelné rozpoznávání textu účtenek probíhá zcela na zařízení prostřednictvím Google ML Kit. Žádná obrazová ani textová data se nepředávají společnosti Google.</li>
+</ul>
+
+<h3>6.15 Cloudflare Turnstile (CAPTCHA při přihlášení)</h3>
+
+<p>Pro ochranu před automatizovanými přihlášeními může být při přihlášení k účtu použit <strong>Cloudflare Turnstile</strong>:</p>
+
+<ul>
+<li><strong>Účel:</strong> rozlišení lidského a automatizovaného přístupu (CAPTCHA) při přihlášení a registraci.</li>
+<li><strong>Údaje:</strong> IP adresa, informace o prohlížeči a zařízení, údaje o interakci; widget se načítá z <em>challenges.cloudflare.com</em> ve WebView. Podle poskytovatele Turnstile nenastavuje reklamní cookies.</li>
+<li><strong>Společnost:</strong> Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA (Cloudflare Germany GmbH jako zástupce v EU).</li>
+<li><strong>Zpracování:</strong> smlouva o zpracování (DPA) podle čl. 28 GDPR; přenos do USA na základě standardních smluvních doložek EU (čl. 46 GDPR).</li>
+<li><strong>Právní základ:</strong> čl. 6 odst. 1 písm. f) GDPR (bezpečnost přihlášení, prevence zneužití) nebo písm. b), pokud je to pro přihlášení nutné.</li>
+<li><strong>Zásady ochrany osobních údajů:</strong> <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a>.</li>
+</ul>
+
+<h3>6.16 Google Play services (poloha)</h3>
+
+<ul>
+<li><strong>Účel:</strong> určení aktuální polohy pro zobrazení včelích úlů na mapě a pro dotazy na počasí.</li>
+<li><strong>Poskytovatel:</strong> Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irsko.</li>
+<li><strong>Údaje:</strong> údaje o poloze (GPS/síť), IP adresa a informace o zařízení a aplikaci.</li>
+<li><strong>Právní základ:</strong> čl. 6 odst. 1 písm. a) GDPR (souhlas prostřednictvím oprávnění k poloze v Androidu). Bez tohoto oprávnění se poloha neurčuje.</li>
+<li><strong>Poznámka:</strong> aplikace používá Fused Location Provider služby Google Play services. Údaje o poloze se nepředávají poskytovateli aplikace, ale používají se pouze lokálně pro zobrazení a dotazy na počasí.</li>
+</ul>
+
+<h3>6.17 Netcup (hosting LiteLLM a hlasového relé)</h3>
+
+<ul>
+<li><strong>Účel:</strong> provoz AI brány (LiteLLM), hlasového relé v reálném čase a zrcadla stavu.</li>
+<li><strong>Společnost:</strong> Netcup GmbH, Emmy-Noether-Straße 10, 76131 Karlsruhe, Německo.</li>
+<li><strong>Údaje:</strong> technické spojovací údaje (IP adresa, časové razítko), autentizační tokeny a hlasové a textové údaje, pokud jsou potřebné k předání službě Azure Speech nebo Mistral AI. Zvuková data se trvale neukládají.</li>
+<li><strong>Místo uložení:</strong> EU (Německo).</li>
+<li><strong>Právní základ:</strong> čl. 6 odst. 1 písm. b) GDPR (poskytnutí funkce).</li>
+<li><strong>Zpracování údajů:</strong> s Netcup je uzavřena smlouva o zpracování údajů (DPA) podle čl. 28 GDPR.</li>
+</ul>
+
+<h2>7. Doba uložení</h2>
+
+<ul>
+<li>Data v zařízení: do odinstalace aplikace nebo do smazání uživatelem.</li>
+<li>Hlášení o pádech a statistiky: podle standardních lhůt služby Firebase (zpravidla do 90 dnů u Crashlytics, do 14 měsíců u Analytics).</li>
+<li>Zpětná vazba: 24 měsíců od odeslání, poté výmaz.</li>
+</ul>
+
+<h2>8. Vaše práva podle GDPR</h2>
+
+<p>Tyto zásady plní rovněž informační povinnost podle <strong>Čl. 13 GDPR</strong> (informace při shromažďování osobních údajů).</p>
+
+<ul>
+<li><strong>Přístup</strong> (čl. 15 GDPR)</li>
+<li><strong>Oprava</strong> (čl. 16 GDPR)</li>
+<li><strong>Výmaz</strong> (čl. 17 GDPR)</li>
+<li><strong>Omezení zpracování</strong> (čl. 18 GDPR)</li>
+<li><strong>Přenositelnost údajů</strong> (čl. 20 GDPR) – funkce exportu v aplikaci poskytuje strukturovaný, strojově čitelný formát JSON</li>
+<li><strong>Námitka</strong> (čl. 21 GDPR)</li>
+<li><strong>Odvolání souhlasu</strong> (čl. 7 odst. 3 GDPR) – kdykoli, s účinky do budoucna</li>
+</ul>
+
+<p>Žádosti zasílejte na <a href="mailto:support@dolphincrusher.com">support@dolphincrusher.com</a>.</p>
+
+<h3>Právo podat stížnost u dozorového úřadu (čl. 77 GDPR)</h3>
+
+<p>Máte právo podat stížnost u dozorového úřadu, zejména v členském státě svého obvyklého bydliště. V <strong>České republice</strong> je jím:</p>
+
+<p><strong>Úřad pro ochranu osobních údajů (ÚOOÚ)</strong> Pplk. Sochora 27, 170 00 Praha 7 E-mail: posta@uoou.gov.cz Web: <a href="https://uoou.gov.cz" target="_blank" rel="noopener">uoou.gov.cz</a></p>
+
+<p>Pro správce je příslušný rovněž: <strong>Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg</strong>, Lautenschlagerstraße 20, 70173 Stuttgart, Německo, <a href="https://www.baden-wuerttemberg.datenschutz.de" target="_blank" rel="noopener">www.baden-wuerttemberg.datenschutz.de</a></p>
+
+<h2>9. Děti a mladiství</h2>
+
+<p>Aplikace je určena včelařkám a včelařům a není určena dětem. Údaje nejsou cíleně shromažďovány od dětí a nejsou nabízeny obsahy zaměřené na děti.</p>
+
+<p>Je-li zpracování založeno na souhlasu (body 6.1 a 6.5), může jej v České republice samostatně udělit osoba od <strong>15 let</strong> (§ 7 zákona č. 110/2019 Sb., o zpracování osobních údajů). U mladších osob je nutný souhlas nositele rodičovské odpovědnosti (čl. 8 GDPR).</p>
+
+<h2>10. Zabezpečení údajů</h2>
+
+<ul>
+<li>Přenosy probíhají výhradně šifrovaně (TLS).</li>
+<li>Citlivé lokální hodnoty se ukládají v šifrovaném úložišti (EncryptedSharedPreferences / Android Keystore).</li>
+<li>Zálohování aplikace přes systém Android je vypnuto.</li>
+</ul>
+
+<h2>11. Změny těchto zásad</h2>
+
+<p>Tyto zásady mohou být upraveny při změně funkcí aplikace nebo právních předpisů. Při podstatné změně bude v aplikaci vyžádáno nové odsouhlasení. Aktuální verze je vždy dostupná v aplikaci v části „Právní informace“.</p>
+
+<h2>12. Jazyk</h2>
+
+<p>Pro uživatele s bydlištěm v České republice je závazné české znění.</p>
+</main>
+
+        <footer>
+            <p>Beemaster – včelaření</p>
+            <p>© 2026 Jens Kübler | <a href="agb.html">VOP</a> | <a href="eula.html">EULA</a> | <a href="impressum.html">Poskytovatel</a></p>
+            <p>Zásady ochrany osobních údajů Verze 1.1 (2026-11-29). <a href="index.html">Deutsche Version</a></p>
+        </footer>
+    </div>
+</body>
+</html>

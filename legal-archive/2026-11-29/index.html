@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datenschutzerklärung | Beemaster</title>
+    <style>
+:root {
+  --honey-gold: #E9CF00;
+  --honey-accent: #FFB300;
+  --honey-cream: #FFF8E1;
+  --honey-light: #FFEBB4;
+  --honey-brown: #4D3B13;
+  --honey-brown-very-light: #F5F0E6;
+  --hive-brown: #8D6E63;
+  --status-active: #4CAF50;
+  --status-critical: #FF5722;
+  --surface: #FFFFFF;
+  --line: #E8E0D2;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--honey-brown);
+  background-color: var(--honey-cream);
+  background-image: radial-gradient(circle at 50% 0, #FFFDF5 0%, var(--honey-cream) 55%);
+  min-height: 100vh;
+}
+.container { max-width: 900px; margin: 0 auto; padding: 1.5rem 1.25rem 0; }
+header {
+  background: var(--honey-gold);
+  color: var(--honey-brown);
+  border-radius: var(--radius-lg);
+  border-bottom: 4px solid var(--honey-accent);
+  box-shadow: 0 4px 16px rgba(77, 59, 19, .16);
+  padding: 2rem 1.5rem 1.75rem;
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+.brand-mark { width: 72px; height: 72px; margin: 0 auto .9rem; }
+.brand-mark svg { display: block; width: 100%; height: 100%; border-radius: 18px; box-shadow: 0 2px 8px rgba(77, 59, 19, .28); }
+.app-name { margin: 0 0 .35rem; font-size: 2.1rem; font-weight: 800; letter-spacing: -.02em; color: var(--honey-brown); }
+.app-name span { color: var(--honey-brown); }
+.subtitle { margin: 0; font-size: 1.05rem; font-weight: 500; color: var(--honey-brown); }
+.last-updated { margin: .6rem 0 0; font-size: .9rem; font-weight: 500; color: var(--honey-brown); }
+.bee-icon { font-size: 3rem; margin-bottom: 1rem; }
+.lang-switch { margin: 0 0 1rem; text-align: right; font-size: .9rem; color: var(--honey-brown); }
+.lang-switch a { color: var(--honey-brown); font-weight: 600; text-decoration: underline; text-decoration-color: var(--honey-accent); text-underline-offset: 2px; }
+.lang-switch a.active { background: var(--honey-light); border-radius: var(--radius-pill); padding: .05rem .55rem; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 0 0 1.75rem; }
+nav a { display: inline-block; padding: .6rem 1.15rem; border-radius: var(--radius-pill); border: 2px solid var(--honey-gold); background: var(--surface); color: var(--honey-brown); font-weight: 600; text-decoration: none; }
+nav a:hover { background: var(--honey-light); }
+nav a.active { background: var(--honey-gold); border-color: var(--honey-gold); }
+main { background: var(--surface); border: 1px solid var(--honey-brown-very-light); border-radius: var(--radius-lg); box-shadow: 0 6px 24px rgba(77, 59, 19, .10); padding: 2.25rem; overflow-wrap: anywhere; }
+main > :first-child { margin-top: 0; }
+h1 { margin: 0 0 1.25rem; padding-bottom: .6rem; border-bottom: 3px solid var(--honey-gold); color: var(--honey-brown); font-size: 1.75rem; line-height: 1.3; }
+h2 { margin: 2rem 0 .75rem; color: var(--honey-brown); font-size: 1.3rem; line-height: 1.35; }
+h3 { margin: 1.5rem 0 .5rem; padding-left: .6rem; border-left: 4px solid var(--honey-accent); color: var(--honey-brown); font-size: 1.08rem; }
+p { margin: 0 0 .9rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.5rem; }
+li { margin-bottom: .4rem; }
+a { color: var(--honey-brown); text-decoration: underline; text-decoration-color: var(--honey-accent); text-underline-offset: 2px; }
+a:hover { background: var(--honey-light); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--honey-accent); outline-offset: 2px; }
+code { background: var(--honey-brown-very-light); border-radius: 6px; padding: .1em .35em; font-size: .92em; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 1.75rem 0; }
+.highlight, .warning, .success { margin: 1.25rem 0; padding: 1rem 1.25rem; border-radius: var(--radius-md); border-left: 4px solid var(--honey-gold); background: var(--honey-cream); }
+.highlight { background: #FFFBEB; }
+.warning { border-left-color: var(--status-critical); background: #FFF4F1; }
+.success { border-left-color: var(--status-active); background: #F3F9F0; }
+.highlight > :last-child, .warning > :last-child, .success > :last-child { margin-bottom: 0; }
+.data-table { width: 100%; margin: 1.25rem 0; border-collapse: collapse; font-size: .95rem; }
+.data-table th, .data-table td { padding: .7rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.data-table th { background: var(--honey-gold); color: var(--honey-brown); font-weight: 700; }
+.data-table tr:nth-child(even) td { background: #FDFBF4; }
+.contact-box { margin-top: 2rem; padding: 1.5rem; border-radius: var(--radius-md); background: var(--honey-brown); color: var(--honey-cream); }
+.contact-box h2, .contact-box h3 { margin-top: 0; padding-left: 0; border-left: 0; color: var(--honey-gold); }
+.contact-box a { color: var(--honey-cream); text-decoration-color: var(--honey-gold); }
+.contact-box a:hover { background: rgba(233, 207, 0, .18); }
+.section { margin-bottom: 2rem; }
+.card { margin: 1.25rem 0; padding: 1.25rem; border-radius: var(--radius-md); background: var(--honey-brown-very-light); }
+.btn { display: inline-block; padding: .6rem 1.2rem; border-radius: var(--radius-pill); background: var(--honey-gold); color: var(--honey-brown); font-weight: 700; text-decoration: none; }
+.muted, .secondary { color: var(--hive-brown); }
+.legal-small { font-size: .9em; opacity: .85; }
+footer { padding: 2rem 1rem 2.5rem; text-align: center; color: var(--honey-brown); font-size: .85rem; opacity: .8; }
+footer p { margin: .25rem 0; }
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .container { padding: 1rem .85rem 0; }
+  header { padding: 1.6rem 1rem 1.4rem; }
+  .brand-mark { width: 60px; height: 60px; }
+  .app-name { font-size: 1.75rem; }
+  main { padding: 1.35rem 1.1rem; border-radius: var(--radius-md); }
+  h1 { font-size: 1.45rem; }
+  .data-table { font-size: .85rem; }
+  .data-table th, .data-table td { padding: .5rem .45rem; }
+  nav a { padding: .5rem .9rem; font-size: .95rem; }
+}
+/* Bewusst KEIN Dark-Theme-Block: Die App ist light-only
+   (BeemasterTheme(darkTheme = false)), der WebView wuerde aber dem System-Darkmode
+   folgen. Ohne Block bleibt das Dokument im Beemaster-Hell-Schema. */
+</style>
+    <meta name="beemaster-legal-version" content="1.1">
+    <meta name="beemaster-legal-date" content="2026-11-29">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><g transform="translate(0,-28.362183)"><rect style="opacity:1;fill:#ffebb4;fill-opacity:1;stroke:#eed089;stroke-width:1.1200;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0" width="1027.7296" height="1025.6576" x="-2.0720356" y="0.41440767" transform="translate(0,28.362183)" /><path style="fill:none;stroke:#4d3b13;stroke-width:103.0734;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 279.67949,144.96004 461.96951,0 230.02567,398.43271 -230.21659,398.72895 -460.35409,0 L 50.847968,543.32695 z" /><path transform="matrix(0,45.525231,-45.525231,0,1207.3846,88.81291)" style="fill:#e9cf00;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 15.15259,15.246049 a 4.2801147,2.115459 0 1 1 -8.560229,0 4.2801147,2.115459 0 1 1 8.560229,0 z" /><path style="fill:#4d3b13;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 6.6907539,15.39364 a 1.0331311,0.88554096 0 1 1 -2.0662622,0 1.0331311,0.88554096 0 1 1 2.0662622,0 z" transform="matrix(0,45.525231,-45.525231,0,1215.2236,85.453375)" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 442.17407,670.32348 c 0,0 -75.06701,-13.55586 -82.34308,99.26431 -7.27612,112.82017 -7.27612,112.82017 -7.27612,112.82017" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 586.27854,670.32348 c 0,0 75.06701,-13.55586 82.34308,99.26431 7.27611,112.82017 7.27611,112.82017 7.27611,112.82017" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 588.24764,546.39215 c 0,0 72.63555,-23.30004 94.66999,87.58645 22.03444,110.88649 22.03444,110.88649 22.03444,110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 440.63495,546.39215 c 0,0 -72.63551,-23.30004 -94.66999,87.58645 -22.03444,110.88649 -22.03444,110.88649 -22.03444,110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 591.57372,501.70609 c 0,0 72.63555,23.30008 94.66999,-87.58645 22.03444,-110.88649 22.03444,-110.88649 22.03444,-110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7630;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 437.27542,501.70609 c 0,0 -72.6356,23.30008 -94.67004,-87.58645 C 320.57094,303.23315 320.57094,303.23315 320.57094,303.23315" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 602.89243,588.26426 c 0,0 -85.12053,-26.10212 -182.53492,0" /><path style="fill:#4d3b13;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 6.6907539,15.39364 a 1.0331311,0.88554096 0 1 1 -2.0662622,0 1.0331311,0.88554096 0 1 1 2.0662622,0 z" transform="matrix(0,45.525231,-45.525231,0,1223.0625,177.28077)" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 602.33247,472.7189 c 0,0 -85.12053,26.10212 -182.53492,0" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 603.45234,674.69363 c 0,0 -85.12053,-26.10212 -182.53491,0" /><path style="fill:none;stroke:#4d3b13;stroke-width:9.1050;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 546.63084,295.97493 c 0,0 -24.29044,-37.33921 0.81354,-72.35485 18.59815,-25.94132 28.26211,-14.86294 28.26211,-14.86294" /><path style="fill:none;stroke:#4d3b13;stroke-width:9.1050;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 488.96786,295.97493 c 0,0 24.29044,-37.33921 -0.81354,-72.35485 -18.59815,-25.94132 -28.26211,-14.86294 -28.26211,-14.86294" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.5300;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 459.4229,499.89963 c 5.52253,-177.88816 -37.63614,-39.9807 -184.68831,102.6488 -51.7562,42.1308 -54.56323,53.5187 -43.93758,91.2697 16.96589,45.1676 70.62016,-0.2341 125.99856,-19.5984 34.904,-12.2049 100.22838,-88.6947 102.62733,-174.3201 z" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.5300;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 568.043,499.89963 c -5.52253,-177.88816 37.63614,-39.9807 184.68831,102.6488 51.7562,42.1308 54.56323,53.5187 43.93758,91.2697 -16.96589,45.1676 -70.62016,-0.2341 -125.99856,-19.5984 -34.904,-12.2049 -100.22838,-88.6947 -102.62733,-174.3201 z" /></g></svg></div>
+            <h1 class="app-name">Bee<span>master</span></h1>
+            <p class="subtitle">Die Bienenverwaltungs-App für Imker</p>
+            <p class="last-updated">Version 1.1 (2026-11-29)</p>
+        </header>
+
+        <div class="lang-switch"><a href="index.html" class="active">🇩🇪 Deutsch</a> | <a href="privacy_at.html">🇦🇹 Deutsch (AT)</a> | <a href="privacy_hu.html">🇭🇺 Magyar</a></div>
+
+        <nav>
+            <a href="index.html" class="active">Datenschutz</a>
+            <a href="agb.html">AGB</a>
+            <a href="eula.html">EULA</a>
+            <a href="impressum.html">Impressum</a>
+            <a href="konto-loeschen.html">Konto löschen</a>
+            <a href="daten-anfordern.html">Daten anfordern</a>
+        </nav>
+
+        <main>
+<h1>Datenschutzerklärung</h1>
+
+<div class="highlight">
+<p><strong>Kurzfassung:</strong> Beemaster speichert alle Daten lokal auf deinem Gerät. Persönliche Daten werden verschlüsselt. Es werden keine Werbung oder Marketing-Daten gesammelt. Deine Bienenstock-Daten bleiben bei dir.</p>
+</div>
+
+<h2>1. Verantwortlicher (Art. 4 Nr. 7 DSGVO)</h2>
+
+<p>Verantwortlich für die Datenverarbeitung im Sinne der DSGVO ist:</p>
+
+<ul>
+<li><strong>Name:</strong> Jens Kübler</li>
+<li><strong>Anschrift:</strong> Max-Beckmann-Straße 39, 76227 Karlsruhe, Deutschland</li>
+<li><strong>E-Mail:</strong> <a href="mailto:support@dolphincrusher.com">support@dolphincrusher.com</a></li>
+</ul>
+
+<p>Ein Datenschutzbeauftragter ist gesetzlich nicht bestellt.</p>
+
+<h2>1a. Rechtsgrundlagen der Verarbeitung</h2>
+
+<p>Sofern wir personenbezogene Daten verarbeiten, beruhen die Verarbeitungen auf folgenden Rechtsgrundlagen:</p>
+
+<ul>
+<li><strong>Art. 6 Abs. 1 lit. a DSGVO</strong> – Einwilligung. Betrifft ausschließlich: Fehler- und Nutzungsstatistiken (Abschnitt 6.1) sowie das Absenden von Feedback (Abschnitt 6.5). Beide sind standardmäßig deaktiviert bzw. rein freiwillig und jederzeit widerrufbar.</li>
+<li><strong>Art. 6 Abs. 1 lit. b DSGVO</strong> – Vertragserfüllung: Bereitstellung der App-Funktionen, Kartendarstellung, Wetterabruf, Freischaltung erworbener Funktionen.</li>
+<li><strong>Art. 6 Abs. 1 lit. c DSGVO</strong> – rechtliche Verpflichtung (z. B. handels-/steuerrechtliche Aufbewahrung).</li>
+<li><strong>Art. 6 Abs. 1 lit. f DSGVO</strong> – berechtigtes Interesse: Abwehr von Missbrauch und Sicherstellung des technischen Betriebs.</li>
+</ul>
+
+<div class="success">
+<p><strong>Kein Kopplungsverbot-Verstoß:</strong> Die Zustimmung zu EULA, AGB und dieser Datenschutzerklärung beim ersten Start ist eine <em>Kenntnisnahme der Vertragsbedingungen</em> und <strong>keine</strong> datenschutzrechtliche Einwilligung. Einwilligungspflichtige Verarbeitungen werden getrennt, freiwillig und widerruflich abgefragt (Art. 7 Abs. 4 DSGVO).</p>
+</div>
+
+<p>Rechtsquelle: Die Datenschutz-Grundverordnung ist amtlich verfügbar unter <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">eur-lex.europa.eu/eli/reg/2016/679/oj</a> (Verordnung (EU) 2016/679).</p>
+
+<h2>2. Welche Daten werden erhoben?</h2>
+
+<h3>📱 Erforderliche App-Daten</h3>
+
+<p>Daten, die für die Grundfunktionen der App benötigt werden:</p>
+
+<table class="data-table">
+<tr>
+<th>Datentyp</th>
+<th>Zweck</th>
+<th>Speicherung</th>
+</tr>
+<tr>
+<td>Bienenstock-Daten</td>
+<td>Verwaltung deiner Imkerei</td>
+<td>Lokal auf Gerät</td>
+</tr>
+<tr>
+<td>Inspektions-Notizen</td>
+<td>Dokumentation</td>
+<td>Lokal auf Gerät</td>
+</tr>
+<tr>
+<td>GPS-Standorte</td>
+<td>Kartenansicht der Bienenstöcke</td>
+<td>Lokal auf Gerät</td>
+</tr>
+<tr>
+<td>Erinnerungen</td>
+<td>Benachrichtigungen</td>
+<td>Lokal auf Gerät</td>
+</tr>
+</table>
+
+<h3>👤 Optionale Persönliche Daten</h3>
+
+<p>Für das Imker-Profil kannst du optional angeben:</p>
+
+<ul>
+<li>Name / Imkerei-Name</li>
+<li>E-Mail-Adresse</li>
+<li>Telefonnummer</li>
+<li>Adresse / Standort</li>
+</ul>
+
+<div class="success">
+<p><strong>✓ Verschlüsselung:</strong> Persönliche Daten werden mit Android Keystore verschlüsselt gespeichert.</p>
+</div>
+
+<h3>🔐 Account-Daten (Premium-Features)</h3>
+
+<p>Für die Nutzung von Premium-Features (KI-Assistent, Cloud-Backup, DSGVO-Vorfallsmeldungen) kannst du einen Account erstellen:</p>
+
+<table class="data-table">
+<tr>
+<th>Datentyp</th>
+<th>Zweck</th>
+<th>Speicherung</th>
+</tr>
+<tr>
+<td>E-Mail-Adresse</td>
+<td>Account-Erstellung, Login</td>
+<td>Verschlüsselt bei Supabase (EU)</td>
+</tr>
+<tr>
+<td>Passwort-Hash</td>
+<td>Authentifizierung</td>
+<td>Verschlüsselt bei Supabase (EU)</td>
+</tr>
+<tr>
+<td>Account-Status</td>
+<td>Premium-Freischaltung</td>
+<td>Verschlüsselt bei Supabase (EU)</td>
+</tr>
+<tr>
+<td>40 Credits</td>
+<td>Einmalige Willkommens-Credits</td>
+<td>Verschlüsselt bei Supabase (EU)</td>
+</tr>
+</table>
+
+<p>Zur Verhinderung von Mehrfachnutzung der einmaligen Gratis-Credits wird zusätzlich ein <strong>pseudonymer Hash deiner E-Mail-Adresse</strong> (HMAC-SHA256 mit einem ausschließlich serverseitigen Geheimnis) gespeichert. Er enthält keinen Klartext, wird nur für diesen Zweck verwendet und 24 Monate nach der letzten Vergabe automatisch gelöscht (Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO – Abwehr von Missbrauch).</p>
+
+<div class="success">
+<p><strong>✓ DSGVO-konform:</strong> Account-Daten werden verschlüsselt im EU-Rechenzentrum (Irland) gespeichert.</p>
+</div>
+
+<p><strong>Freiwillig:</strong> Die Account-Erstellung ist optional. Die Basis-Funktionen der App sind auch ohne Account nutzbar.</p>
+
+<h3>📝 Feedback-System (optional)</h3>
+
+<p>Zur Verbesserung der App kannst du Feedback geben:</p>
+
+<ul>
+<li><strong>Daten:</strong> Feedback-Text, Kategorie (Bug, Feature, UI/UX, Performance, Sonstiges), Rating (1-5 Sterne)</li>
+<li><strong>Speicherung:</strong> Lokal + verschlüsselt an Server</li>
+<li><strong>Freiwillig:</strong> Du entscheidest, ob du Feedback gibst</li>
+<li><strong>Anonym:</strong> Kein Bezug zu deiner Person, außer du gibst Email an</li>
+</ul>
+
+<h3>📸 Medien</h3>
+
+<ul>
+<li><strong>Fotos:</strong> Bienenstock-Bilder (optional, lokal gespeichert)</li>
+<li><strong>Sprachnotizen:</strong> Audio-Aufnahmen (optional, lokal gespeichert)</li>
+<li><strong>Kamera über den Sprachassistenten:</strong> Eine per Sprachbefehl ausgelöste Fotoaufnahme wird für umstehende Personen erkennbar ausgelöst – es läuft ein <strong>sichtbarer Countdown</strong> (Standard 3 Sekunden) mit <strong>hörbarer Sprachansage</strong> (Text-to-Speech „3, 2, 1"). Das Foto bleibt <strong>lokal</strong> auf deinem Gerät (kein automatischer Upload). Bitte fotografiere keine Personen ohne deren Einwilligung (§ 22 KUG – Recht am eigenen Bild).</li>
+</ul>
+
+<h3>📊 Fehler- und Nutzungsstatistiken (nur nach Einwilligung)</h3>
+
+<div class="success">
+<p><strong>Standardmäßig deaktiviert.</strong> Ohne deine ausdrückliche Einwilligung werden <strong>keine</strong> Absturzberichte und <strong>keine</strong> Nutzungsstatistiken erhoben oder übertragen. Du aktivierst sie – falls gewünscht – in den App-Einstellungen unter „Fehler- und Nutzungsstatistiken“ und kannst sie dort jederzeit wieder abschalten.</p>
+</div>
+
+<p>Ist die Einwilligung erteilt, werden folgende Daten verarbeitet:</p>
+
+<table class="data-table">
+<tr>
+<th>Datentyp</th>
+<th>Zweck</th>
+<th>Empfänger</th>
+</tr>
+<tr>
+<td>Absturzberichte (Stacktrace, App-/OS-Version, Gerätemodell)</td>
+<td>Fehler finden und beheben</td>
+<td>Firebase Crashlytics</td>
+</tr>
+<tr>
+<td>Aggregierte Nutzungsereignisse (z. B. geöffnete Bildschirme)</td>
+<td>Verbesserung der App</td>
+<td>Firebase Analytics</td>
+</tr>
+<tr>
+<td>Zufällig erzeugte Installations-ID</td>
+<td>Zuordnung mehrerer Berichte desselben Geräts</td>
+<td>Firebase</td>
+</tr>
+</table>
+
+<p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. a DSGVO (Einwilligung). Der Widerruf ist jederzeit mit Wirkung für die Zukunft möglich und wirkt sofort. Die Nutzung der App ist ohne diese Einwilligung uneingeschränkt möglich – es besteht <strong>keine Kopplung</strong> an die Zustimmung zu den Rechtstexten.</p>
+
+<h3>🗄️ Supabase (Backend-Infrastruktur)</h3>
+
+<ul>
+<li><strong>Zweck:</strong> Datenbank, Authentifizierung, Cloud-Funktionen für Account und Premium-Features</li>
+<li><strong>Unternehmen:</strong> Supabase Inc., USA</li>
+<li><strong>Datenschutz:</strong> <a href="https://supabase.com/legal/dpa" target="_blank" rel="noopener">supabase.com/legal/dpa</a></li>
+<li><strong>Speicherort:</strong> EU-Rechenzentrum (Irland) – wählbar</li>
+<li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung)</li>
+<li><strong>Auftragsverarbeitung:</strong> Mit Supabase besteht ein Auftragsverarbeitungsvertrag (AVV/DPA) gemäß Art. 28 DSGVO. Supabase verpflichtet sich zur Einhaltung der DSGVO, technischer Sicherheitsmaßnahmen (TLS, AES-256) und zur Meldung von Datenpannen innerhalb von 72 Stunden.</li>
+<li><strong>Eigene Meldepflicht des Verantwortlichen:</strong> Unabhängig von der Auftragsverarbeitung melden wir als Verantwortlicher Verletzungen des Schutzes personenbezogener Daten unverzüglich und möglichst binnen <strong>72 Stunden</strong> der zuständigen Aufsichtsbehörde (Art. 33 DSGVO). Die Frist wird intern überwacht. Bei hohem Risiko für deine Rechte und Freiheiten benachrichtigen wir dich unverzüglich per E-Mail in der Sprache deiner Einwilligungs-Jurisdiktion; jeder Zustellversuch wird nachweisbar protokolliert (Art. 34 DSGVO).</li>
+</ul>
+
+<div class="success">
+<p><strong>✓ EU-Datenschutz:</strong> Deine Daten werden im EU-Rechenzentrum (Irland) gespeichert. Supabase unterzeichnete die EU-Standardvertragsklauseln (SCC) für den Fall von Datenübermittlungen in die USA.</p>
+</div>
+
+<h2>3. Daten NICHT erhoben</h2>
+
+<div class="success">
+<p>Beemaster sammelt <strong>nicht</strong>:</p>
+
+<ul>
+<li>❌ Keine Werbe-ID</li>
+<li>❌ Keine Marketing-Daten</li>
+<li>❌ Keine Kontakte ohne Einwilligung</li>
+<li>❌ Keine SMS oder Anrufe</li>
+<li>❌ Keine Browser-Historie</li>
+<li>❌ Keine Gesundheitsdaten</li>
+<li>❌ Keine Finanzdaten</li>
+<li>❌ Keine Social-Media-Profile</li>
+</ul>
+
+<p><strong>Keine Cookies oder Tracking-Technologien:</strong> Die App verwendet keine Cookies, keine Werbe-IDs<br>und keine vergleichbaren Tracking-Technologien zu Werbezwecken.</p>
+</div>
+
+<h2>4. Berechtigungen</h2>
+
+<table class="data-table">
+<tr>
+<th>Berechtigung</th>
+<th>Verwendung</th>
+</tr>
+<tr>
+<td>Standort (GPS)</td>
+<td>Bienenstöcke auf Karte anzeigen</td>
+</tr>
+<tr>
+<td>Kamera</td>
+<td>Fotos von Bienenstöcken</td>
+</tr>
+<tr>
+<td>Mikrofon</td>
+<td>Sprachnotizen</td>
+</tr>
+<tr>
+<td>Benachrichtigungen</td>
+<td>Erinnerungen für Imker-Aufgaben</td>
+</tr>
+<tr>
+<td>Speicher</td>
+<td>Zwischenspeichern von Kartenkacheln (MapLibre) sowie Export- und Importdateien</td>
+</tr>
+</table>
+
+<h2>5. Datenspeicherung</h2>
+
+<h3>Lokal auf deinem Gerät</h3>
+
+<ul>
+<li><strong>Room Database:</strong> Alle Bienenstock-Daten</li>
+<li><strong>DataStore:</strong> App-Einstellungen</li>
+<li><strong>Android Keystore:</strong> Verschlüsselte sensible Daten</li>
+</ul>
+
+<h3>Keine Cloud (Basis-Version)</h3>
+
+<div class="success">
+<p><strong>✓ Deine Daten bleiben bei dir:</strong> In der kostenlosen Version werden keine Daten auf Server gespeichert. Alle Daten bleiben lokal auf deinem Gerät.</p>
+</div>
+
+<h3>Speicherdauer auf Servern</h3>
+
+<p>Soweit im Rahmen von Premium-/Konto-Funktionen serverseitig Daten verarbeitet werden, gelten feste Löschfristen (automatisierte Löschung durch einen täglichen Cleanup-Job):</p>
+
+<ul>
+<li><strong>Kontolöschungs-Audit-Log:</strong> 3 Jahre nach der Kontolöschung, danach automatische Löschung.</li>
+<li><strong>Steuerrelevante Buchungsbelege</strong> (Zahlungen und Premium-Abos): Aufbewahrung für die gesetzliche steuerrechtliche Frist von <strong>8 Jahren</strong> ab Schluss des jeweiligen Kalenderjahres; die Belege überleben eine Kontolöschung (die Verknüpfung zum Konto wird entfernt/anonymisiert) und werden anschließend automatisch gelöscht.</li>
+<li><strong>Handelsbücher/Jahresabschlüsse:</strong> soweit geführt, <strong>10 Jahre</strong>.</li>
+<li><strong>Einwilligungs-Nachweise:</strong> für die Dauer der gesetzlichen Aufbewahrungsfrist (<strong>8 Jahre</strong>).</li>
+<li><strong>Verbrauchsprotokolle der KI-Credits:</strong> 24 Monate.</li>
+<li><strong>Gesprächs-Feedback (optional):</strong> 180 Tage.</li>
+<li><strong>Cloud-Backups (optional):</strong> maximal 9 Monate; nach Ende des Abonnements spätestens 30 Tage.</li>
+</ul>
+
+<h2>6. Empfänger und Drittanbieter</h2>
+
+<p>Nachfolgend sind alle Stellen aufgeführt, an die im Rahmen der Nutzung der App personenbezogene Daten übermittelt werden können. Eine Übermittlung findet nur in dem jeweils genannten Fall statt.</p>
+
+<h3>6.1 Firebase Crashlytics und Firebase Analytics (Google Ireland Limited)</h3>
+
+<ul>
+<li><strong>Zweck:</strong> Absturzberichte und aggregierte Nutzungsstatistiken zur Fehlerbehebung und Verbesserung der App.</li>
+<li><strong>Daten:</strong> Gerätemodell, Betriebssystemversion, App-Version, Absturz-Stacktrace, zufällig erzeugte Installations-ID, Zeitstempel, grobe Region.</li>
+<li><strong>Rechtsgrundlage:</strong> <strong>Einwilligung</strong>, Art. 6 Abs. 1 lit. a DSGVO.</li>
+<li><strong>Standardmäßig deaktiviert.</strong> Die Erhebung findet erst statt, wenn du sie in den App-Einstellungen unter „Fehler- und Nutzungsstatistiken“ aktivierst. Du kannst den Schalter jederzeit wieder ausschalten; die Erhebung endet dann sofort. Die Nutzung der App ist ohne diese Einwilligung vollständig möglich.</li>
+<li><strong>Datenschutzhinweise:</strong> <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
+</ul>
+
+<ul>
+<li><strong>Werbe-ID / Play Install Referrer:</strong> Eine Advertising ID wird nicht erhoben (deaktiviert). Zur Messung von Installationskampagnen kann der Play Install Referrer (Kampagnen-/Referrer-Daten) verarbeitet werden.</li>
+</ul>
+
+<h3>6.2 Google Play Billing und Google Play Core (Google Commerce Limited / Google Ireland Limited)</h3>
+
+<ul>
+<li><strong>Zweck:</strong> Abwicklung von Käufen und Abonnements, Prüfung des Kaufstatus sowie Bereitstellung von App-Updates.</li>
+<li><strong>Daten:</strong> Google-Konto-Kennung, Kauf-Token, Produkt-ID, App- und Geräteangaben. Der Anbieter erhält <strong>keine</strong> Zahlungsdaten.</li>
+<li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung bzw. Bereitstellung der erworbenen Funktionen).</li>
+<li><strong>Hinweis:</strong> Verkäufer der Premium-Funktionen ist Google Commerce Limited, nicht der Anbieter. Siehe <a href="agb.html">AGB §9</a>.</li>
+</ul>
+
+<ul>
+<li><strong>In-App-Bewertungen:</strong> Die App kann den Google-Play-Bewertungsdialog anzeigen. Dabei werden Informationen zum App- und Gerätestatus an Google Play übermittelt; es werden keine Inhalte deiner Bienenstockdaten weitergegeben.</li>
+</ul>
+
+<h3>6.3 Kartendarstellung: MapLibre und CARTO Basemaps</h3>
+
+<ul>
+<li><strong>Zweck:</strong> Anzeige von Standorten deiner Beuten auf einer Karte.</li>
+<li><strong>Daten:</strong> Beim Laden von Kartenkacheln wird deine <strong>IP-Adresse</strong> an den Kartendienst <em>CARTO</em> (basemaps.cartocdn.com) übermittelt, zusammen mit dem angeforderten Kartenausschnitt. Kartendaten stammen von OpenStreetMap-Mitwirkenden.</li>
+<li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der Kartenfunktion).</li>
+<li><strong>Vermeidbarkeit:</strong> Die Übermittlung findet nur statt, wenn du eine Kartenansicht öffnest. Die eingesetzte Kartenbibliothek MapLibre Native überträgt selbst keine Nutzungs- oder Telemetriedaten.</li>
+</ul>
+
+<h3>6.4 Wetterdaten</h3>
+
+<p>Zur Anzeige von Wetterdaten und Ableitung von Behandlungsempfehlungen (z. B. Eignung für die Varroa-Behandlung) werden je nach Standort folgende Anbieter genutzt:</p>
+
+<ul>
+<li><strong>Bright Sky (privates Open-Source-Projekt; Datenquelle: Deutscher Wetterdienst)</strong> für Deutschland und Bulgarien (CC BY 4.0). Dabei werden <strong>geografische Koordinaten</strong> des abgefragten Standorts und die IP-Adresse an <em>api.brightsky.dev</em> übermittelt. Es werden keine Kontodaten oder Kennungen mitgesendet.</li>
+<li><strong>Nationale Wetterdienste</strong> für Tschechien (CHMI/ČHMÚ), Ungarn (HungaroMet), Polen (IMGW-PIB) und die Slowakei (SHMÚ) (jeweils CC BY 4.0 / CC BY-SA). Diese werden auf <strong>öffentliche Stationsdaten</strong> zugegriffen; dabei werden <strong>keine Nutzer-Standortkoordinaten</strong> an die Dienste übermittelt. Es wird lediglich die IP-Adresse des Geräts technisch mitgesendet.</li>
+</ul>
+
+<p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO.</p>
+
+<p><strong>Hinweis:</strong> Bei Bright Sky können die Koordinaten Rückschlüsse auf den Standort deiner Bienenstände zulassen. Die Abfrage erfolgt nur, wenn für einen Standort Koordinaten hinterlegt sind.</p>
+
+<h3>6.5 Feedback-Funktion (Supabase, EU-Region Irland)</h3>
+
+<ul>
+<li><strong>Zweck:</strong> Übermittlung von freiwilligem Nutzer-Feedback.</li>
+<li><strong>Daten:</strong> Kategorie, Bewertung, Freitext-Kommentar, App-Version sowie eine <strong>pseudonyme Gerätekennung</strong>. Diese wird als SHA-256-Hash aus der Android-Geräte-ID gebildet und dient ausschließlich der Begrenzung auf ein Feedback je Gerät und Zeitraum. Ein Rückschluss auf deine Person ist dem Anbieter damit nicht möglich.</li>
+<li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. a DSGVO (freiwillige Übermittlung durch aktives Absenden des Formulars).</li>
+<li><strong>Auftragsverarbeitung:</strong> Supabase Inc., Hosting in der EU (Irland), Vertrag nach Art. 28 DSGVO, Standardvertragsklauseln.</li>
+</ul>
+
+<h3>6.6 Kontoverwaltung und KI-Guthaben (Credits)</h3>
+
+<p>Für KI-Funktionen (insbesondere den Sprachassistenten) kann der Nutzer ein <strong>Konto</strong> erstellen und <strong>Credits</strong> (KI-Guthaben) erwerben. Dabei werden folgende Daten verarbeitet:</p>
+
+<ul>
+<li><strong>Kontodaten:</strong> E-Mail-Adresse und Passwort-Hash zur Anmeldung sowie die Supabase-User-ID. Die Verarbeitung erfolgt über Supabase Inc. (EU, Irland), Rechtsgrundlage Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung).</li>
+<li><strong>Credit-Guthaben und -Verbrauch:</strong> Der aktuelle Credit-Stand sowie der Verbrauch je KI-Anfrage werden serverseitig gespeichert (Nachweis der Leistungserbringung, Art. 6 Abs. 1 lit. b DSGVO).</li>
+<li><strong>Aggregierte Nutzungsstatistiken:</strong> Zur Sicherstellung des Betriebs und zur Kapazitätsplanung werden aggregierte, nicht auf einzelne Personen beziehbare Kennzahlen (z. B. Anzahl der KI-Interaktionen und durchschnittliche Gesprächslänge) auf Grundlage unseres berechtigten Interesses (Art. 6 Abs. 1 lit. f DSGVO) erhoben.</li>
+<li><strong>Einwilligungs-Nachweise:</strong> Die bei der Kontonutzung erteilten Einwilligungen werden gemäß § 6.8 gespeichert.</li>
+</ul>
+
+<p>Das Guthaben verfällt nicht. Bei Löschung des Kontos wird ein verbleibendes Restguthaben auf Wunsch erstattet; die zugehörigen Daten werden mit dem Konto gelöscht (Kontolöschung, Art. 17 DSGVO).</p>
+
+<h3>6.7 Geräteseitige Dienste des Betriebssystems</h3>
+
+<ul>
+<li><strong>Spracherkennung / Sprachausgabe:</strong> Nutzt du Diktier- oder Vorlesefunktionen, verarbeitet der auf deinem Gerät eingerichtete Dienst (je nach Hersteller z. B. Google oder Samsung) die Spracheingabe. Dieser Dienst unterliegt der Datenschutzerklärung des jeweiligen Anbieters; der Anbieter der App erhält die Audiodaten nicht.</li>
+<li><strong>Standortdienste:</strong> Die Standortermittlung erfolgt über die Dienste deines Geräts und nur nach ausdrücklicher Berechtigungserteilung.</li>
+</ul>
+
+<h3>6.8 Consent-Nachweise (Art. 7 Abs. 1 DSGVO)</h3>
+
+<p>Zum Nachweis erteilter Einwilligungen (Beweispflicht des Verantwortlichen nach Art. 7 Abs. 1 DSGVO) wird beim Akzeptieren von EULA, AGB und dieser Datenschutzerklärung ein Einwilligungs-Nachweis gespeichert. Dies erfolgt bei Erstellung und Nutzung eines <strong>Kontos</strong>. Der Nachweis wird verschlüsselt bei Supabase (EU, Irland) gespeichert und enthält:</p>
+
+<ul>
+<li>Benutzerkennung (Supabase-User-ID) und E-Mail-Adresse</li>
+<li>Version der akzeptierten Richtlinie sowie den Zeitpunkt der Zustimmung</li>
+<li>SHA-256-Prüfsumme (Hash) des zum Zustimmungszeitpunkt gültigen Richtlinientexts</li>
+<li>User-Agent (App-Version/Gerät) und – vom Server festgestellte – IP-Adresse</li>
+<li>Art der Einwilligung (z. B. PRIVACY, EULA, TERMS) und Rechtsgebiet</li>
+</ul>
+
+<p><strong>Aufbewahrung:</strong> Ohne Premium-Käufe wird der Nachweis bei Kontolöschung gelöscht. Bei Premium-Käufen wird der Nachweis für die Dauer der Nutzung sowie darüber hinaus nur so lange aufbewahrt, wie dies zur Verteidigung gegen etwaige Ansprüche erforderlich ist (längstens bis zum Ablauf der Verjährungsfrist, 3 Jahre gemäß § 195 BGB); bei Rechtsstreitigkeiten wird die Löschung bis zum Verfahrensende zzgl. 3 Jahren aufgeschoben (Legal Hold).</p>
+
+<p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Nachweisführung bzw. der Verteidigung gegen Rechtsansprüche).</p>
+
+<h3>6.9 Mollie (Alternative Abrechnung)</h3>
+
+<p>Für die „Alternative Abrechnung" (Google User Choice Billing) stellt der Anbieter eine Zahlungsabwicklung über einen Zahlungsdienstleister bereit:</p>
+
+<ul>
+<li><strong>Zweck:</strong> Abwicklung alternativer In-App-Zahlungen (z. B. KI-Credits, Premium-Tiers) außerhalb des Google Play-Billings.</li>
+<li><strong>Unternehmen:</strong> Mollie B.V. (Zahlungsdienstleister).</li>
+<li><strong>Daten:</strong> Bestell-/Zahlungsdaten (Betrag, Währung, Beschreibung, Zahlungsmethode) sowie eine Referenz zur Zuordnung. Der Anbieter erhält keine Zahlungsdaten.</li>
+<li><strong>Verarbeitung:</strong> Der Mollie-API-Zugriff erfolgt <strong>serverseitig</strong> (Supabase Edge Function, EU); der API-Key wird nicht in der App gespeichert. Die App öffnet lediglich die von Mollie bereitgestellte Checkout-Seite.</li>
+<li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung).</li>
+<li><strong>Hinweis:</strong> Diese Abrechnungsart ist derzeit nur in Test-Builds verfügbar; sie wird erst nach erfolgter Freischaltung durch Google Play aktiviert.</li>
+</ul>
+
+<h3>6.10 KI-Sprachassistent – Microsoft Azure AI Speech</h3>
+
+<p>Für den optionalen KI-Sprachassistenten (Premium-Funktion) werden Spracheingabe (Spracherkennung, STT) und Sprachausgabe (Text-to-Speech, TTS) über den Dienst <strong>Azure AI Speech</strong> von Microsoft verarbeitet. Dabei gilt:</p>
+
+<ul>
+<li><strong>Zweck:</strong> Umwandlung deiner Spracheingabe in Text (STT) für die Interaktion mit dem Sprachassistenten sowie die Ausgabe der Antwort als Sprache (TTS).</li>
+<li><strong>KI-Transparenz (EU-KI-Verordnung, Art. 50):</strong> Bevor du den Sprachassistenten erstmals nutzt, weist die App dich klar, sichtbar und barrierefrei darauf hin, dass du mit einem KI-System interagierst (Hinweis „Du interagierst mit einem KI-Assistenten.“). Der Hinweis erscheint zu Beginn jeder Interaktion in der von dir gewählten Sprache und wird für Screenreader zugänglich ausgegeben.</li>
+<li><strong>Unternehmen:</strong> Microsoft Corporation (Microsoft Ireland Operations Ltd. als EU-Anbieter).</li>
+<li><strong>Daten:</strong> Audiodaten (Sprachaufnahme) sowie die für die Verarbeitung erforderlichen technischen Daten. Die Übertragung erfolgt <strong>verschlüsselt</strong> (TLS). Der Azure-Subscription-Key liegt ausschließlich serverseitig; die App sendet nur ein kurzlebiges, JWT-gesichertes Zugriffstoken.</li>
+<li><strong>Speicherort:</strong> EU-Rechenzentrum (Region Schweden Mitte, <em>swedencentral</em>). Azure AI Speech verarbeitet Daten nur in der Region des Ressourcen-Standorts.</li>
+<li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung, Bereitstellung der erworbenen Premium-Funktion) bzw. Einwilligung, soweit die Spracherkennung auf dem Gerät nicht ausreicht.</li>
+<li><strong>Auftragsverarbeitung:</strong> Mit Microsoft besteht ein Auftragsverarbeitungsvertrag (AVV/DPA) gemäß Art. 28 DSGVO im Rahmen der Microsoft Online Services Terms und des Microsoft Data Protection Addendum. Microsoft verarbeitet Daten nicht zur Verbesserung eigener KI-Modelle.</li>
+<li><strong>Datenschutzhinweise:</strong> <a href="https://www.microsoft.com/privacy" target="_blank" rel="noopener">microsoft.com/privacy</a> und <a href="https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all" target="_blank" rel="noopener">Data Protection Addendum</a>.</li>
+</ul>
+
+<h3>6.11 Brevo (E-Mail-Versand für Konto-Funktionen)</h3>
+
+<p>Für den Versand von E-Mails im Rahmen der Konto-Funktionen (z. B. Bestätigung der E-Mail-Adresse, Passwort-Zurücksetzung) setzt der Anbieter den E-Mail-Dienstleister <strong>Brevo</strong> ein:</p>
+
+<ul>
+<li><strong>Zweck:</strong> Versand transaktionaler Konto-E-Mails.</li>
+<li><strong>Unternehmen:</strong> Brevo (ehemals Sendinblue), Paris, Frankreich (EU).</li>
+<li><strong>Daten:</strong> E-Mail-Adresse des Empfängers sowie die für den jeweiligen E-Mail-Typ erforderlichen Inhalte. Es findet kein Tracking zu Werbezwecken statt.</li>
+<li><strong>Speicherort:</strong> EU-Rechenzentren (Frankreich).</li>
+<li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung, Bereitstellung der Konto-Funktion).</li>
+<li><strong>Auftragsverarbeitung:</strong> Mit Brevo besteht ein Auftragsverarbeitungsvertrag (AVV/DPA) gemäß Art. 28 DSGVO; Brevo verarbeitet die Daten ausschließlich weisungsgebunden.</li>
+<li><strong>Technische Absicherung:</strong> Der Versand erfolgt ausschließlich TLS-verschlüsselt (Ports 587/465); die Absender-Domain ist über SPF, DKIM und DMARC authentifiziert. Die SMTP-Zugangsdaten liegen ausschließlich serverseitig und sind nicht im App-Code enthalten.</li>
+<li><strong>Datenschutzhinweise:</strong> <a href="https://www.brevo.com/legal/termsofuse" target="_blank" rel="noopener">brevo.com/legal/termsofuse</a> (dort im Abschnitt „Data Processing Agreement“).</li>
+</ul>
+
+<h3>6.12 Google OAuth (Google Ireland Limited)</h3>
+
+<p>Für die Anmeldung mit deinem Google-Konto („Sign in with Google“) wird Google OAuth 2.0 als Anmeldeart angeboten. Dabei werden folgende Daten verarbeitet:</p>
+
+<ul>
+<li><strong>Zweck:</strong> Authentifizierung und Kontoerstellung bei der Anmeldung mit deinem Google-Konto.</li>
+<li><strong>Daten:</strong> Google-Konto-E-Mail-Adresse, Google-Profilname, Google-Profilbild (optional) sowie die Google-User-ID. Die App fragt ausschließlich die Scopes <code>openid</code>, <code>email</code> und <code>profile</code> an – kein Zugriff auf Gmail, Google Drive oder andere Google-Dienste.</li>
+<li><strong>Unternehmen:</strong> Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland (für Nutzer in der EU).</li>
+<li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung – Bereitstellung der gewählten Anmeldeart).</li>
+<li><strong>Weitergabe an Supabase:</strong> Die Authentifizierungsdaten werden über Supabase Inc. (EU, Irland) als Auftragsverarbeiter verarbeitet (JWT-Verwaltung, Konten), Vertrag nach Art. 28 DSGVO, EU-Standardvertragsklauseln.</li>
+<li><strong>Datenschutzhinweise:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+<li><strong>Entzug:</strong> Du kannst den Zugriff deines Google-Kontos auf die App jederzeit in deinem Google-Konto unter „Drittanbieter-Zugriff“ widerrufen.</li>
+</ul>
+
+<h3>6.13 Cloud-Backup (optionale Premium-Funktion, Scaleway Object Storage)</h3>
+
+<p>Für Premium-Nutzer besteht die optionale Möglichkeit, ein <strong>verschlüsseltes Cloud-Backup</strong> deiner Beutendaten zu erstellen (Sicherung bei Geräteverlust oder Gerätewechsel). Dabei gilt:</p>
+
+<ul>
+<li><strong>Zweck:</strong> Verschlüsselte Sicherung deiner lokalen Beutendaten (Beuten, Völker, Kontrollen, Fotos, Finanzen) in der Cloud, damit du sie nach einem Geräteverlust oder -wechsel wiederherstellen kannst.</li>
+<li><strong>Verschlüsselung (E2E):</strong> Das Backup wird <strong>client-seitig</strong> mit einer von dir gewählten Passphrase verschlüsselt (PBKDF2 → AES-256-GCM), <strong>bevor</strong> es hochgeladen wird. Die Anbieter können die Inhalte nicht lesen. Die Passphrase wird nicht auf Servern gespeichert; <strong>verlierst du sie, ist eine Wiederherstellung nicht möglich</strong> (kein Wiederherstellungsweg).</li>
+<li><strong>Unternehmen (Speicherung):</strong> Scaleway S.A.S. (Frankreich) – Scaleway Object Storage (S3-kompatibel), EU-Rechenzentren. Die verschlüsselten Container werden dort gespeichert.</li>
+<li><strong>Steuerung (Supabase):</strong> Die Verwaltung (welches Gerät darf hochladen, Metadaten der Backups) erfolgt über Supabase Inc. (EU, Irland) als Auftragsverarbeiter. Supabase erhält nur Metadaten (Zeitpunkt, Größe, Prüfsumme) – <strong>nicht</strong> die Inhalte.</li>
+<li><strong>Master-Gerät-Modell:</strong> Genau ein Gerät („Master“) darf Backups hochladen; andere Geräte können Backups nur wiederherstellen. Du kannst das Master-Gerät jederzeit wechseln.</li>
+<li><strong>Automatische Backups:</strong> Nach Aktivierung erstellt die App etwa alle zwei Wochen automatisch ein Backup (nur mit Netzwerkverbindung), sofern die Passphrase auf dem Gerät hinterlegt ist.</li>
+<li><strong>Aufbewahrung:</strong> Backups werden <strong>maximal 9 Monate</strong> aufbewahrt. Nach Ende des Abonnements werden sie <strong>spätestens nach 30 Tagen</strong> gelöscht; innerhalb dieser Frist bleiben sie für Export und Wiederherstellung verfügbar.</li>
+<li><strong>Einwilligung:</strong> Die Speicherung erfolgt nur nach deiner ausdrücklichen Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst die Einwilligung jederzeit widerrufen – alle Cloud-Backups werden dann gelöscht (Art. 17 DSGVO).</li>
+<li><strong>Kontolöschung:</strong> Bei Löschung deines Kontos werden auch alle Cloud-Backups gelöscht.</li>
+</ul>
+
+<h3>6.14 Mistral AI (KI-Sprachmodell, OCR und Sprachverarbeitung)</h3>
+
+<p>Für KI-Funktionen nutzt der Anbieter Dienste der <strong>Mistral AI SAS</strong>, 15 rue des Halles, 75001 Paris, Frankreich (EU):</p>
+
+<ul>
+<li><strong>Zweck:</strong> Antworten des KI-Assistenten, Wissenssuche (Embeddings), Texterkennung gescannter Belege (OCR), Spracherkennung (STT) und Sprachausgabe (TTS).</li>
+<li><strong>Daten:</strong> Textinhalte und Prompts, Sprachaufnahmen und Transkripte, technische Metadaten. Die Übertragung erfolgt verschlüsselt (TLS); der API-Schlüssel liegt ausschließlich serverseitig.</li>
+<li><strong>Kein Training:</strong> Die Nutzung der API-Aufrufe zum Training der Mistral-Modelle ist deaktiviert. Eine Feedback-Funktion (Daumen hoch/runter) bietet die App nicht an.</li>
+<li><strong>Speicherung:</strong> Ein- und Ausgaben werden für die Dauer der Verarbeitung und bis zu 30 Tage zur Missbrauchskontrolle gespeichert (Zero Data Retention ist nicht vereinbart).</li>
+<li><strong>Speicherort und Auftragsverarbeitung:</strong> EU (Frankreich); AVV/DPA nach Art. 28 DSGVO; Sub-Prozessoren: <a href="https://trust.mistral.ai/subprocessors" target="_blank" rel="noopener">trust.mistral.ai/subprocessors</a>.</li>
+<li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der erworbenen Premium-Funktion) bzw. Einwilligung.</li>
+<li><strong>Datenschutzhinweise:</strong> <a href="https://legal.mistral.ai/terms/privacy-policy" target="_blank" rel="noopener">legal.mistral.ai/terms/privacy-policy</a>.</li>
+</ul>
+
+<ul>
+<li><strong>Lokale Belegerkennung (ML Kit):</strong> Die optionale Texterkennung von Belegen erfolgt vollständig lokal auf dem Gerät über Google ML Kit. Dabei werden keine Bild- oder Textdaten an Google übermittelt.</li>
+</ul>
+
+<h3>6.15 Cloudflare Turnstile (CAPTCHA bei der Anmeldung)</h3>
+
+<p>Für den Schutz vor automatisierten Anmeldungen kann bei der Konto-Anmeldung <strong>Cloudflare Turnstile</strong> eingesetzt werden:</p>
+
+<ul>
+<li><strong>Zweck:</strong> Unterscheidung menschlicher von automatisierten Zugriffen (CAPTCHA) bei Anmeldung und Registrierung.</li>
+<li><strong>Daten:</strong> IP-Adresse, Browser- und Geräteinformationen sowie Interaktionsdaten; das Widget wird von <em>challenges.cloudflare.com</em> in einem WebView geladen. Turnstile setzt nach Herstellerangaben keine Werbe-Cookies.</li>
+<li><strong>Unternehmen:</strong> Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA (Cloudflare Germany GmbH als EU-Vertreterin).</li>
+<li><strong>Auftragsverarbeitung:</strong> AVV/DPA nach Art. 28 DSGVO; Übermittlung in die USA auf Basis der EU-Standardvertragsklauseln (Art. 46 DSGVO).</li>
+<li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (Sicherheit der Anmeldung, Missbrauchsabwehr) bzw. lit. b, soweit für die Anmeldung erforderlich.</li>
+<li><strong>Datenschutzhinweise:</strong> <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a>.</li>
+</ul>
+
+<h3>6.16 Google Play services (Standort)</h3>
+
+<ul>
+<li><strong>Zweck:</strong> Ermittlung des aktuellen Standorts für die Kartenansicht der Bienenstöcke und für Wetterabfragen.</li>
+<li><strong>Anbieter:</strong> Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.</li>
+<li><strong>Daten:</strong> Standortdaten (GPS/Netzwerk), IP-Adresse sowie Geräte- und App-Informationen.</li>
+<li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. a DSGVO (Einwilligung über die Android-Standortberechtigung). Ohne diese Berechtigung erfolgt keine Standortermittlung.</li>
+<li><strong>Hinweis:</strong> Die App nutzt den Fused Location Provider von Google Play services. Die Standortdaten werden nicht an den Anbieter der App übertragen, sondern nur lokal zur Anzeige und für Wetterabfragen verwendet.</li>
+</ul>
+
+<h3>6.17 Netcup (Hosting von LiteLLM und Speech-Relay)</h3>
+
+<ul>
+<li><strong>Zweck:</strong> Betrieb des KI-Gateways (LiteLLM), des Echtzeit-Sprach-Relays und des Status-Spiegels.</li>
+<li><strong>Unternehmen:</strong> Netcup GmbH, Emmy-Noether-Straße 10, 76131 Karlsruhe, Deutschland.</li>
+<li><strong>Daten:</strong> Technische Verbindungsdaten (IP-Adresse, Zeitstempel), Authentifizierungs-Token sowie Sprach- und Textdaten, soweit sie zur Weiterleitung an Azure Speech bzw. Mistral AI erforderlich sind. Audiodaten werden nicht dauerhaft gespeichert.</li>
+<li><strong>Speicherort:</strong> EU (Deutschland).</li>
+<li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der Funktion).</li>
+<li><strong>Auftragsverarbeitung:</strong> Mit Netcup besteht ein Auftragsverarbeitungsvertrag (AVV/DPA) gemäß Art. 28 DSGVO.</li>
+</ul>
+
+<h2>7. Deine Rechte (DSGVO)</h2>
+
+<p>Diese Datenschutzerklärung erfüllt zugleich die Informationspflichten nach <strong>Art. 13 DSGVO</strong> (Informationen bei Erhebung personenbezogener Daten).</p>
+
+<p>Du hast das Recht auf:</p>
+
+<ul>
+<li><strong>Auskunft (Art. 15 DSGVO):</strong> Welche Daten über dich gespeichert sind</li>
+<li><strong>Berichtigung (Art. 16 DSGVO):</strong> Korrektur falscher Daten</li>
+<li><strong>Löschung (Art. 17 DSGVO):</strong> Vollständige Löschung aller Daten</li>
+<li><strong>Einschränkung der Verarbeitung (Art. 18 DSGVO)</strong></li>
+<li><strong>Datenübertragbarkeit (Art. 20 DSGVO):</strong> Export in strukturiertem, maschinenlesbarem Format</li>
+<li><strong>Widerspruch (Art. 21 DSGVO):</strong> Gegen Verarbeitungen auf Basis berechtigter Interessen</li>
+<li><strong>Widerruf erteilter Einwilligungen (Art. 7 Abs. 3 DSGVO):</strong> Mit Wirkung für die Zukunft</li>
+<li><strong>Mitteilungspflicht (Art. 19 DSGVO):</strong> Wir teilen Berichtigungen, Löschungen oder Einschränkungen der Verarbeitung allen Empfängern mit, denen deine personenbezogenen Daten offengelegt wurden</li>
+<li><strong>Keine automatisierten Entscheidungen (Art. 22 DSGVO):</strong> Eine automatische Entscheidungsfindung einschließlich Profiling, die dir gegenüber rechtliche Wirkung entfaltet oder dich in ähnlicher Weise erheblich beeinträchtigt, findet nicht statt</li>
+</ul>
+
+<p><strong>Privacy by Design und Datensparsamkeit (Art. 25 DSGVO):</strong> Die App ist nach dem Prinzip der Datensparsamkeit gestaltet: Es werden nur die für die jeweilige Funktion erforderlichen personenbezogenen Daten verarbeitet, und die Voreinstellungen sind datenschutzfreundlich (z. B. keine Statistik-Erhebung ohne Einwilligung).</p>
+
+<h3>Löschung (Art. 17 DSGVO)</h3>
+
+<p>Bei <strong>Kontolöschung</strong> werden deine Daten ohne unangemessene Verzögerung vollständig gelöscht (Konten, Beuten/Völker/Inspektionen, Cloud-Backups samt verschlüsselten Nutzungsbackups). Die <strong>Löschfristen</strong> je Datenart stehen in Abschnitt 6 (Aufbewahrung): Kontolöschungs-Audit-Log <strong>3 Jahre</strong> (Nachweis der vollständigen Löschung), steuerlich aufbewahrte <strong>Belege 8 Jahre</strong> (Bezüge zum Konto werden entfernt/anonymisiert), Cloud-Backups nach Abonnementende spätestens <strong>30 Tage</strong>.</p>
+
+<p><strong>Ausnahmen vom sofortigen Löschen</strong> (gesetzliche Pflichten, Art. 17 Abs. 3 DSGVO):<br>- Aufbewahrung steuerrelevanter Belege (8 Jahre, UStG/§ 147 AO) — versiegelte Aufbewahrung ohne Zugriff auf Inhaltsdaten,<br>- Nachweis bzw. Verteidigung gegen Ansprüche bis zum Ablauf der Verjährungsfrist (max. 3 Jahre; bei laufenden Rechtsstreitigkeiten bis Verfahrensende + 3 Jahre — Legal Hold),<br>- einwandfreie Funktion von Backups: bei einer Datenschutzverletzung stellen wir sicher, dass bereits gelöschte Datensätze in wiederhergestellten Backups <strong>gesperrt</strong> werden und spätestens bei deren Erneuerung endgültig gelöscht werden (Löschsurrogat; Praxis der Aufsichtsbehörden).</p>
+
+<p>Die Ausnahme-Entscheidung pro Fall wird dokumentiert (Verantwortungspflicht, Art. 5 Abs. 2 DSGVO).</p>
+
+<h3>Datenübertragbarkeit (Art. 20 DSGVO)</h3>
+
+<p>Du erhältst die Daten, die du uns bereitgestellt hast, in einem <strong>strukturierten, gängigen und maschinenlesbaren Format</strong> (JSON), ohne dass wir dies behindern — Export über die App (Einstellungen → Export), Umfang: Beuten, Völker, Inspektionen, Einstellungen (siehe Abschnitt 6 „Export"). Die Übermittlung an einen anderen Verantwortlichen kannst du selbst vornehmen; eine direkte Übermittlung durch uns erfolgt, soweit technisch machbar, auf deinen Wunsch. Die Ausübung dieses Rechts berührt das Recht auf Löschung (Art. 17) nicht.</p>
+
+<h3>Mitteilung bei Datenschutzverletzungen (Art. 34 DSGVO)</h3>
+
+<p>Wird eine Datenschutzverletzung voraussichtlich ein <strong>hohes Risiko</strong> für deine Rechte und Freiheiten haben, informieren wir dich <strong>unverzüglich</strong> mit einer dafür <strong>eigens erstellten Mitteilung</strong> (in der Regel per <strong>E-Mail</strong>), nicht gebündelt mit Regeln-Newslettern oder anderen Standard-Mitteilungen — und <strong>in der Sprache, die bisher im Geschäftsverkehr mit dir verwendet wurde</strong> (Leitlinien 9/2022 der EDSA, Rn. 88–92). Die Mitteilung enthält die Art der Verletzung, die voraussichtlichen Folgen und die von uns ergriffenen bzw. vorgeschlagenen Maßnahmen (Art. 33 Abs. 3 lit. b–d DSGVO) sowie Hinweise, wie du dich schützen kannst. Entfällt die Mitteilung wegen Art. 34 Abs. 3 DSGVO (z. B. Verschlüsselung der Daten, Risiko bereits entfallen, unverhältnismäßiger Aufwand), dokumentieren wir die Entscheidung und die Begründung (Rn. 125 der Leitlinien).</p>
+
+<h3>Beschwerderecht bei der Aufsichtsbehörde (Art. 77 DSGVO)</h3>
+
+<p>Unbeschadet anderer Rechtsbehelfe steht dir ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde zu, insbesondere bei der für deinen Aufenthaltsort zuständigen Behörde. Für den Verantwortlichen zuständig ist:</p>
+
+<p><strong>Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg</strong> Lautenschlagerstraße 20, 70173 Stuttgart E-Mail: poststelle@lfdi.bwl.de Web: <a href="https://www.baden-wuerttemberg.datenschutz.de" target="_blank" rel="noopener">www.baden-wuerttemberg.datenschutz.de</a></p>
+
+<p>Du kannst dich auch an die Aufsichtsbehörde deines Wohnsitzstaates wenden. In der <strong>Tschechischen Republik</strong> ist dies:</p>
+
+<p><strong>Úřad pro ochranu osobních údajů (ÚOOÚ)</strong> Pplk. Sochora 27, 170 00 Praha 7, Tschechische Republik E-Mail: posta@uoou.gov.cz Web: <a href="https://uoou.gov.cz" target="_blank" rel="noopener">uoou.gov.cz</a></p>
+
+<h2>8. Kinder- und Jugendschutz</h2>
+
+<p>Diese App richtet sich an Imkerinnen und Imker und ist nicht für Kinder bestimmt. Es werden keine Daten gezielt bei Kindern erhoben und keine auf Kinder ausgerichteten Inhalte angeboten.</p>
+
+<p>Soweit eine Verarbeitung auf einer Einwilligung beruht (siehe Abschnitt 6.1 und 6.5), gilt für die eigenständige Einwilligungsfähigkeit gemäß Art. 8 DSGVO die Altersgrenze des jeweiligen Mitgliedstaats – in <strong>Deutschland 16 Jahre</strong>, in der <strong>Tschechischen Republik 15 Jahre</strong> (§ 7 des Gesetzes Nr. 110/2019 Slg.). Unterhalb dieser Grenze ist die Zustimmung des Trägers der elterlichen Verantwortung erforderlich.</p>
+
+<h2>9. Datensicherheit</h2>
+
+<ul>
+<li>✅ Verschlüsselte Datenübertragung (HTTPS/TLS)</li>
+<li>✅ Verschlüsselte Speicherung (Android Keystore)</li>
+<li>✅ Keine Cloud-Speicherung (lokale Daten)</li>
+<li>✅ Regelmäßige Sicherheits-Updates</li>
+</ul>
+
+<h2>10. Änderungen</h2>
+
+<p>Diese Datenschutzerklärung kann aktualisiert werden. Bei wesentlichen Änderungen wirst du in der App informiert.</p>
+
+<h2>11. Sprache</h2>
+
+<p>Diese Datenschutzerklärung wurde in deutscher Sprache verfasst. Die englische Fassung (<a href="privacy_en.html">English version</a>) ist eine unverbindliche Übersetzung. <strong>Bei Abweichungen zwischen der deutschen und der englischen Fassung ist ausschließlich die deutsche Fassung verbindlich.</strong></p>
+
+<h3>Kontakt bei Fragen</h3>
+
+<p>Bei Fragen zum Datenschutz oder zur Ausübung deiner Rechte:</p>
+
+<ul>
+<li>📧 E-Mail: <a href="mailto:support@dolphincrusher.com">support@dolphincrusher.com</a></li>
+<li>📮 Anschrift: Jens Kübler, Max-Beckmann-Straße 39, 76227 Karlsruhe, Deutschland</li>
+</ul>
+</main>
+
+        <footer>
+            <p>Beemaster - Bienenverwaltung</p>
+            <p>© 2026 Jens Kübler | <a href="agb.html">AGB</a> | <a href="eula.html">EULA</a> | <a href="impressum.html">Impressum</a></p>
+            <p>Datenschutzerklärung Version 1.1 (2026-11-29).</p>
+        </footer>
+    </div>
+</body>
+</html>
