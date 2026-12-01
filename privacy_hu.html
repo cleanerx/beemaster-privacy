@@ -502,6 +502,7 @@ footer p { margin: .25rem 0; }
 <li><strong>AI-átláthatóság (EU AI Act, 50. cikk):</strong> Mielőtt először használod a hangasszisztenst, az alkalmazás világosan, jól láthatóan és akadálymentesen tájékoztat arról, hogy egy AI-rendszerrel lépsz interakcióba („AI-asszisztenssel beszél.” figyelmeztetés). A figyelmeztetés minden interakció elején, az általad választott nyelven jelenik meg, és képernyőolvasóval is elérhető.</li>
 <li><strong>Vállalat:</strong> Microsoft Corporation (Microsoft Ireland Operations Ltd. mint uniós szolgáltató).</li>
 <li><strong>Adatok:</strong> Hangi adatok (hangfelvétel) és a feldolgozáshoz szükséges technikai adatok. Az átvitel <strong>titkosított</strong> (TLS). Az Azure-előfizetési kulcs kizárólag szerveroldalon található; az alkalmazás csak rövid élettartamú, JWT-vel védett hozzáférési tokent küld.</li>
+<li><strong>PII-maszkolás:</strong> A személyes adatokat a továbbítás előtt maszkoljuk (SecretsSanitizer/knownPii); az Azure csak a maszkolt/tokenizált adatot kapja.</li>
 <li><strong>Hely:</strong> Uniós adatközpont (Svédország – Közép régió, <em>swedencentral</em>). Az Azure AI Speech csak az erőforrás helye szerinti régióban dolgozza fel az adatokat.</li>
 <li><strong>Jogalap:</strong> a GDPR 6. cikk (1) bekezdés b) pontja (szerződés teljesítése, a megvásárolt prémium funkció biztosítása), illetve hozzájárulás, amennyiben az eszközön történő beszédfelismerés nem elegendő.</li>
 <li><strong>Adatfeldolgozás:</strong> A Microsofttal a GDPR 28. cikke szerinti adatfeldolgozási szerződés (DPA) áll fenn a Microsoft Online Services Terms és a Microsoft Data Protection Addendum keretein belül. A Microsoft nem használja fel az adatokat saját AI-modelljei fejlesztésére.</li>
@@ -560,6 +561,7 @@ footer p { margin: .25rem 0; }
 <ul>
 <li><strong>Cél:</strong> az AI-asszisztens válaszai, tudáskeresés (embeddings), beolvasott bizonylatok szövegfelismerése (OCR), beszédfelismerés (STT) és beszédszintézis (TTS).</li>
 <li><strong>Adatok:</strong> szöveges tartalmak és promptok, hangfelvételek és átiratok, technikai metaadatok. Az átvitel titkosított (TLS); az API-kulcs kizárólag szerveroldalon található.</li>
+<li><strong>PII-maszkolás:</strong> A személyes adatokat a továbbítás előtt maszkoljuk (SecretsSanitizer/knownPii); a Mistral csak a maszkolt/tokenizált adatot kapja.</li>
 <li><strong>Nincs tanítás:</strong> az API-hívások Mistral-modellek tanítására való felhasználása ki van kapcsolva. Az alkalmazás nem kínál visszajelzési funkciót (hüvelykujj fel/le).</li>
 <li><strong>Tárolás:</strong> a bemeneteket és kimeneteket a feldolgozás időtartamáig, illetve visszaélések ellenőrzése céljából legfeljebb 30 napig tároljuk (nulla adatmegőrzés nincs kikötve).</li>
 <li><strong>Hely és adatfeldolgozás:</strong> EU (Franciaország); adatfeldolgozási szerződés (DPA) a GDPR 28. cikke szerint; alfeldolgozók: <a href="https://trust.mistral.ai/subprocessors" target="_blank" rel="noopener">trust.mistral.ai/subprocessors</a>.</li>
@@ -623,7 +625,7 @@ footer p { margin: .25rem 0; }
 <li><strong>Nincs automatizált döntéshozatal (a GDPR 22. cikke):</strong> Nem kerül sor olyan automatizált döntéshozatalra – ideértve a profilalkotást is –, amely joghatással járna vagy hasonlóan jelentős mértékben érintene téged</li>
 </ul>
 
-<p><strong>Adatminimalizálás és adatvédelmi tervezés (a GDPR 25. cikke):</strong> Az alkalmazás az adattakarékosság elve alapján készült: csak a funkcióhoz szükséges személyes adatok kerülnek feldolgozásra, és az alapértelmezett beállítások adatvédelmi szempontból kedvezőek (pl. hozzájárulás nélkül nincs statisztika-gyűjtés).</p>
+<p><strong>Adatminimalizálás és adatvédelmi tervezés (a GDPR 25. cikke):</strong> Az alkalmazás az adattakarékosság elve alapján készült: csak a funkcióhoz szükséges személyes adatok kerülnek feldolgozásra, és az alapértelmezett beállítások adatvédelmi szempontból kedvezőek (pl. hozzájárulás nélkül nincs statisztika-gyűjtés). A személyes adatokat a külső AI-szolgáltatóknak történő továbbítás előtt maszkoljuk (ismert PII-minták, SecretsSanitizer/knownPii); a szolgáltatók csak maszkolt/tokenizált adatot kapnak.</p>
 
 <h3>Hozzáférés és teljes adatmásolat (a GDPR 15. cikke; Info tv. 17. §)</h3>
 
