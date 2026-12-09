@@ -25,7 +25,7 @@ Rechtstext-Veröffentlichung (AGB/EULA/Privacy/Impressum) und Render-Pipeline.
 - **Status:** `implemented`
 - **Owner:** legal
 
-**Checks/Gates:** `privacy-legal-render`, `privacy-legal-review-hints`
+**Checks/Gates:** `privacy-legal-render`, `privacy-legal-review-hints`, `compliance-processor-disclosure`
 
 **Doku:** `privacy_en.html`
 
@@ -65,6 +65,6 @@ Rechtstext-Veröffentlichung (AGB/EULA/Privacy/Impressum) und Render-Pipeline.
 - **Status:** `implemented`
 - **Owner:** legal
 
-**Checks/Gates:** `privacy-legal-render`
+**Checks/Gates:** `privacy-legal-render`, `marketing-seo`, `business-marketing-consistency`
 
 **Doku:** `impressum.html`

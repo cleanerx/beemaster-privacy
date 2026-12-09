@@ -15,7 +15,8 @@
       ],
       "checks": [
         "privacy-legal-render",
-        "privacy-legal-review-hints"
+        "privacy-legal-review-hints",
+        "compliance-processor-disclosure"
       ],
       "owner": "legal"
     },
@@ -67,7 +68,9 @@
         "impressum.html"
       ],
       "checks": [
-        "privacy-legal-render"
+        "privacy-legal-render",
+        "marketing-seo",
+        "business-marketing-consistency"
       ],
       "owner": "legal"
     }
