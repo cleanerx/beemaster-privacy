@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["ARBU5J42PZ.com.beemaster.app"],
+        "components": [
+          { "/": "/auth/callback" },
+          { "/": "/payment-return" },
+          { "/": "/hives/*" }
+        ]
+      }
+    ]
+  },
+  "webcredentials": { "apps": ["ARBU5J42PZ.com.beemaster.app"] }
+}
