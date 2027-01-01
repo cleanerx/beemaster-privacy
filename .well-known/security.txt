@@ -1,0 +1,7 @@
+# Beemaster: security contact (RFC 9116)
+Contact: mailto:support@dolphincrusher.com
+Expires: 2027-10-18T00:00:00.000Z
+Policy: https://beemaster-app.de/privacy/sicherheit.html
+Policy: https://beemaster-app.de/privacy/sicherheit_en.html
+Preferred-Languages: de, en
+Canonical: https://beemaster-app.de/.well-known/security.txt
