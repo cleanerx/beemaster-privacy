@@ -36,7 +36,7 @@
      ],
      [
       "Consent-Nachweise (EULA/AGB/Datenschutz)",
-      "widerrufen und gelöscht (sofort bzw. zum Steuerdatum); bei steuerrelevanten Käufen wie Buchungsbelege aufbewahrt; Nachweise unter behördlichem/anwaltlichem Legal Hold bleiben bis zum Ablauf bestehen (dokumentiert wird auch der Nutzer-Widerruf)"
+      "ohne Käufe gelöscht; nach Käufen: Einwilligungen und Datenschutzerklärung 3 Jahre ab Ende des Jahres von Widerruf bzw. Kontolöschung, EULA/AGB je Land 5–10 Jahre ab Ende des Jahres der Zustimmung; Nachweise unter behördlichem/anwaltlichem Legal Hold bleiben bis zum Ablauf bestehen"
      ],
      [
       "Cloud-Backups (optional)",
@@ -169,7 +169,7 @@
      ],
      [
       "Consent records (EULA/Terms/Privacy)",
-      "revoked and deleted (immediately or at the tax retention date); for tax-relevant purchases retained like receipts"
+      "deleted if there were no purchases; after purchases: consents and privacy policy 3 years from the end of the year of withdrawal or account deletion, EULA/Terms 5–10 years from the end of the year of acceptance, depending on the country"
      ],
      [
       "Cloud backups (optional)",
@@ -302,7 +302,7 @@
      ],
      [
       "Preuves de consentement (EULA/CGV/Confidentialité)",
-      "révoquées et supprimées (immédiatement ou à la date fiscale) ; pour les achats fiscalement pertinents, conservées comme justificatifs"
+      "supprimées en l'absence d'achats ; après des achats : consentements et politique de confidentialité 3 ans à compter de la fin de l'année du retrait ou de la suppression du compte, EULA/CGV 5 à 10 ans selon le pays à compter de la fin de l'année de l'acceptation"
      ],
      [
       "Sauvegardes cloud (facultatif)",
@@ -435,7 +435,7 @@
      ],
      [
       "Toestemmingsbewijzen (EULA/voorwaarden/privacy)",
-      "ingetrokken en verwijderd (direct of op de fiscale datum); bij fiscaal relevante aankopen bewaard als betalingsbewijs"
+      "verwijderd als er geen aankopen waren; na aankopen: toestemmingen en privacyverklaring 3 jaar vanaf het einde van het jaar van intrekking of accountverwijdering, EULA/voorwaarden 5–10 jaar (per land) vanaf het einde van het jaar van aanvaarding"
      ],
      [
       "Cloudback-ups (optioneel)",
@@ -568,7 +568,7 @@
      ],
      [
       "Доказателства за съгласие (EULA/ОУ/Поверителност)",
-      "оттеглени и изтрити (незабавно или към данъчната дата); при данъчно значими покупки се съхраняват като платежни документи"
+      "изтрити, ако няма покупки; след покупки: съгласия и декларация за защита на данните 3 години от края на годината на оттеглянето или изтриването на акаунта, EULA/ОУ 5–10 години според държавата от края на годината на приемането"
      ],
      [
       "Облачни резервни копия (по избор)",
@@ -701,7 +701,7 @@
      ],
      [
       "Doklady o souhlasu (EULA/VOP/Zásady)",
-      "odvolány a smazány (okamžitě nebo k daňovému datu); u daňově relevantních nákupů uchovávány jako platební doklady"
+      "bez nákupů smazány; po nákupech: souhlasy a zásady ochrany osobních údajů 3 roky od konce roku odvolání nebo smazání účtu, EULA/VOP 5–10 let podle země od konce roku přijetí"
      ],
      [
       "Cloudové zálohy (volitelné)",
@@ -834,7 +834,7 @@
      ],
      [
       "Samtykkedokumentation (EULA/vilkår/privatliv)",
-      "tilbagekaldt og slettet (straks eller på skattedatoen); ved skattemæssigt relevante køb opbevares de som betalingsbilag"
+      "slettet, hvis der ikke er foretaget køb; efter køb: samtykker og privatlivspolitik 3 år fra udgangen af året for tilbagekaldelsen eller kontosletningen, EULA/vilkår 5–10 år afhængigt af landet fra udgangen af året for accepten"
      ],
      [
       "Cloudbackups (valgfrit)",
@@ -967,7 +967,7 @@
      ],
      [
       "Hozzájárulási igazolások (EULA/ÁSZF/Adatvédelem)",
-      "visszavonva és törölve (azonnal vagy az adózási dátumkor); adózásilag releváns vásárlásoknál bizonylatként megőrizve; hatósági/ügyvédi letét (legal hold) alatt álló igazolások a letét lejáratáig megmaradnak (a felhasználói visszavonás dokumentálása is ekkor történik)"
+      "vásárlás nélkül törölve; vásárlás után: a hozzájárulások és az adatvédelmi tájékoztató igazolásai a visszavonás vagy a fióktörlés évének végétől 3 évig, az EULA/ÁSZF igazolásai országtól függően az elfogadás évének végétől 5–10 évig megőrizve; hatósági/ügyvédi letét (legal hold) alatt álló igazolások a letét lejáratáig megmaradnak"
      ],
      [
       "Felhőmentések (opcionális)",
@@ -1100,7 +1100,7 @@
      ],
      [
       "Prove di consenso (EULA/Condizioni/Privacy)",
-      "revocate e cancellate (subito o alla data fiscale); per acquisti fiscalmente rilevanti conservate come giustificativi"
+      "cancellate in assenza di acquisti; dopo acquisti: consensi e informativa privacy 3 anni dalla fine dell'anno della revoca o della cancellazione dell'account, EULA/Condizioni 5–10 anni a seconda del paese dalla fine dell'anno dell'accettazione"
      ],
      [
       "Backup cloud (opzionali)",
@@ -1233,7 +1233,7 @@
      ],
      [
       "Dowody zgody (EULA/Regulamin/Polityka)",
-      "wycofane i usunięte (natychmiast lub w dacie podatkowej); przy zakupach istotnych podatkowo przechowywane jako dowody księgowe"
+      "usuwane, jeśli nie było zakupów; po zakupach: zgody i polityka prywatności 3 lata od końca roku wycofania lub usunięcia konta, EULA/Regulamin 5–10 lat zależnie od kraju od końca roku akceptacji"
      ],
      [
       "Kopie zapasowe w chmurze (opcjonalne)",
@@ -1366,7 +1366,7 @@
      ],
      [
       "Doklady o súhlase (EULA/VOP/Zásady)",
-      "odvolané a zmazané (okamžite alebo k daňovému dátumu); pri daňovo relevantných nákupoch uchovávané ako doklady o platbe"
+      "bez nákupov zmazané; po nákupoch: súhlasy a zásady ochrany osobných údajov 3 roky od konca roka odvolania alebo zrušenia účtu, EULA/VOP 5–10 rokov podľa krajiny od konca roka prijatia"
      ],
      [
       "Cloudové zálohy (voliteľné)",

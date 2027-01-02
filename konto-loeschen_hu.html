@@ -107,8 +107,8 @@ footer p { margin: .25rem 0; }
    (BeemasterTheme(darkTheme = false)), der WebView wuerde aber dem System-Darkmode
    folgen. Ohne Block bleibt das Dokument im Beemaster-Hell-Schema. */
 </style>
-    <meta name="beemaster-legal-version" content="3.9">
-    <meta name="beemaster-legal-date" content="2026-11-23">
+    <meta name="beemaster-legal-version" content="1.5">
+    <meta name="beemaster-legal-date" content="2026-12-03">
 </head>
 <body>
     <div class="container">
@@ -154,7 +154,7 @@ footer p { margin: .25rem 0; }
 <tr><th>Terület</th><th>Kezelés a fióktörléskor</th></tr>
 <tr><td>Profil, kaptár-/családadatok, jegyzetek és minden egyéb fiókhoz kapcsolódó adat (push tokenek, hangmunkamenetek, visszajelzések, incidensek, kézbesítési/felmondási igazolások, visszaélés-védelem)</td><td>törölve</td></tr>
 <tr><td>AI-kreditek, fogyasztási előzmények, beváltási igazolások, prémium jogosultságok és előfizetés-kapcsolatok</td><td>törölve; a maradék egyenleg visszatérítése automatikusan elindul (ha ez hibát ad, nem blokkolja a törlést — a kérelmet az auditnapló alapján utólag kezelik)</td></tr>
-<tr><td>Hozzájárulási igazolások (EULA/ÁSZF/Adatvédelem)</td><td>visszavonva és törölve (azonnal vagy az adózási dátumkor); adózásilag releváns vásárlásoknál bizonylatként megőrizve; hatósági/ügyvédi letét (legal hold) alatt álló igazolások a letét lejáratáig megmaradnak (a felhasználói visszavonás dokumentálása is ekkor történik)</td></tr>
+<tr><td>Hozzájárulási igazolások (EULA/ÁSZF/Adatvédelem)</td><td>vásárlás nélkül törölve; vásárlás után: a hozzájárulások és az adatvédelmi tájékoztató igazolásai a visszavonás vagy a fióktörlés évének végétől 3 évig, az EULA/ÁSZF igazolásai országtól függően az elfogadás évének végétől 5–10 évig megőrizve; hatósági/ügyvédi letét (legal hold) alatt álló igazolások a letét lejáratáig megmaradnak</td></tr>
 <tr><td>Felhőmentések (opcionális)</td><td>törölve (a törlés elindul; hiba nem akadályozza a fiók törlését); előfizetés-mentések az előfizetés lejárta után legfeljebb 30 napig</td></tr>
 <tr><td>Fióktörlési auditnapló</td><td>3 év (a végrehajtás igazolása fiókazonosítóval, a fiókhoz tartozó e-mail-címmel, IP-címmel és időponttal)</td></tr>
 <tr><td>Bizonylatok (fizetések, előfizetések, kredithöz igazítások)</td><td>törvényi megőrzés (országonként 5–10 év); a fiókhoz való kapcsolás megszüntetve</td></tr>
