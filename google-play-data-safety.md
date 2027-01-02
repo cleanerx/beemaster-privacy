@@ -25,7 +25,7 @@ Play-Definitionen: **„Erhoben"** = Daten verlassen das Gerät (an uns oder Auf
 | App-Aktivitäten → **App-Fehler und Diagnose** | Ja (opt-in) | Nein | gemäß Firebase-Retention | Analyse, App-Funktionalität |
 | Geräte-/sonstige **IDs** | Ja (pseudonym) | Nein | gespeichert | App-Funktionalität, Analyse, Betrugsprävention |
 | **Audio** | Ja (optional, Funktion) | Nein | **temporär** (STT/TTS-Verarbeitung) | App-Funktionalität |
-| **Fotos** | Ja (optional) | Nein | gespeichert (lokales + verschlüsseltes Cloud-Backup) | App-Funktionalität |
+| **Fotos** | Ja (optional) | Nein | gespeichert (lokales + verschlüsseltes Cloud-Backup; Belegbilder mit Einwilligung bis 30 Tage bei Mistral AI) | App-Funktionalität |
 | **Standort (genau/ungefähr)** | Ja (optional) | **Ja** | gespeichert (Standorte) / temporär (Wetter) | App-Funktionalität |
 | **Finanzdaten → Kaufhistorie** | Ja | **Ja (Google)** | gespeichert | App-Funktionalität, Betrugsprävention, Recht |
 | Nutzerinhalte → **Andere Inhalte** (Notizen, Beute-/Schwarmdaten, KI-Chat) | Ja (optional, Sync/Chat) | Nein | gespeichert | App-Funktionalität |
@@ -79,7 +79,9 @@ Pfad (neue Console): **„Mit Google Play geschützt" / App-Inhalt → Dateniche
   Firebase-Flags (`google_analytics_adid_collection_enabled=false`,
   `google_analytics_ssaid_collection_enabled=false`) → keine Deklaration „Werbung/IDs zu Marketing".
 - **Firebase:** standardmäßig deaktiviert, Erhebung nur nach opt-in-Einwilligung (DSE 6.1).
-- **ML-Kit Belegerkennung:** vollständig on-device, keine Übermittlung → keine Deklaration.
+- **ML-Kit Belegerkennung:** on-device, keine Übermittlung → keine Deklaration. Mit Einwilligung geht das
+  Belegbild zusätzlich an Mistral AI (Auftragsverarbeiter, bis 30 Tage) → unter **Fotos** deklarieren,
+  sobald die App-Version mit Cloud-Belegerkennung veröffentlicht wird.
 
 ## 6. Nachweis
 
