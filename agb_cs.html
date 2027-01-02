@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Všeobecné obchodní podmínky (VOP) | Beemaster</title>
+    <style>
+:root {
+  --honey-gold: #E9CF00;
+  --honey-accent: #FFB300;
+  --honey-cream: #FFF8E1;
+  --honey-light: #FFEBB4;
+  --honey-brown: #4D3B13;
+  --honey-brown-very-light: #F5F0E6;
+  --hive-brown: #8D6E63;
+  --status-active: #4CAF50;
+  --status-critical: #FF5722;
+  --surface: #FFFFFF;
+  --line: #E8E0D2;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--honey-brown);
+  background-color: var(--honey-cream);
+  background-image: radial-gradient(circle at 50% 0, #FFFDF5 0%, var(--honey-cream) 55%);
+  min-height: 100vh;
+}
+.container { max-width: 900px; margin: 0 auto; padding: 1.5rem 1.25rem 0; }
+header {
+  background: var(--honey-gold);
+  color: var(--honey-brown);
+  border-radius: var(--radius-lg);
+  border-bottom: 4px solid var(--honey-accent);
+  box-shadow: 0 4px 16px rgba(77, 59, 19, .16);
+  padding: 2rem 1.5rem 1.75rem;
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+.brand-mark { width: 72px; height: 72px; margin: 0 auto .9rem; }
+.brand-mark svg { display: block; width: 100%; height: 100%; border-radius: 18px; box-shadow: 0 2px 8px rgba(77, 59, 19, .28); }
+.app-name { margin: 0 0 .35rem; font-size: 2.1rem; font-weight: 800; letter-spacing: -.02em; color: var(--honey-brown); }
+.app-name span { color: var(--honey-brown); }
+.subtitle { margin: 0; font-size: 1.05rem; font-weight: 500; color: var(--honey-brown); }
+.last-updated { margin: .6rem 0 0; font-size: .9rem; font-weight: 500; color: var(--honey-brown); }
+.bee-icon { font-size: 3rem; margin-bottom: 1rem; }
+.lang-switch { margin: 0 0 1rem; text-align: right; font-size: .9rem; color: var(--honey-brown); }
+.lang-switch a { color: var(--honey-brown); font-weight: 600; text-decoration: underline; text-decoration-color: var(--honey-accent); text-underline-offset: 2px; }
+.lang-switch a.active { background: var(--honey-light); border-radius: var(--radius-pill); padding: .05rem .55rem; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 0 0 1.75rem; }
+nav a { display: inline-block; padding: .6rem 1.15rem; border-radius: var(--radius-pill); border: 2px solid var(--honey-gold); background: var(--surface); color: var(--honey-brown); font-weight: 600; text-decoration: none; }
+nav a:hover { background: var(--honey-light); }
+nav a.active { background: var(--honey-gold); border-color: var(--honey-gold); }
+main { background: var(--surface); border: 1px solid var(--honey-brown-very-light); border-radius: var(--radius-lg); box-shadow: 0 6px 24px rgba(77, 59, 19, .10); padding: 2.25rem; overflow-wrap: anywhere; }
+main > :first-child { margin-top: 0; }
+h1 { margin: 0 0 1.25rem; padding-bottom: .6rem; border-bottom: 3px solid var(--honey-gold); color: var(--honey-brown); font-size: 1.75rem; line-height: 1.3; }
+h2 { margin: 2rem 0 .75rem; color: var(--honey-brown); font-size: 1.3rem; line-height: 1.35; }
+h3 { margin: 1.5rem 0 .5rem; padding-left: .6rem; border-left: 4px solid var(--honey-accent); color: var(--honey-brown); font-size: 1.08rem; }
+p { margin: 0 0 .9rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.5rem; }
+li { margin-bottom: .4rem; }
+a { color: var(--honey-brown); text-decoration: underline; text-decoration-color: var(--honey-accent); text-underline-offset: 2px; }
+a:hover { background: var(--honey-light); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--honey-accent); outline-offset: 2px; }
+code { background: var(--honey-brown-very-light); border-radius: 6px; padding: .1em .35em; font-size: .92em; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 1.75rem 0; }
+.highlight, .warning, .success { margin: 1.25rem 0; padding: 1rem 1.25rem; border-radius: var(--radius-md); border-left: 4px solid var(--honey-gold); background: var(--honey-cream); }
+.highlight { background: #FFFBEB; }
+.warning { border-left-color: var(--status-critical); background: #FFF4F1; }
+.success { border-left-color: var(--status-active); background: #F3F9F0; }
+.highlight > :last-child, .warning > :last-child, .success > :last-child { margin-bottom: 0; }
+.data-table { width: 100%; margin: 1.25rem 0; border-collapse: collapse; font-size: .95rem; }
+.data-table th, .data-table td { padding: .7rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.data-table th { background: var(--honey-gold); color: var(--honey-brown); font-weight: 700; }
+.data-table tr:nth-child(even) td { background: #FDFBF4; }
+.contact-box { margin-top: 2rem; padding: 1.5rem; border-radius: var(--radius-md); background: var(--honey-brown); color: var(--honey-cream); }
+.contact-box h2, .contact-box h3 { margin-top: 0; padding-left: 0; border-left: 0; color: var(--honey-gold); }
+.contact-box a { color: var(--honey-cream); text-decoration-color: var(--honey-gold); }
+.contact-box a:hover { background: rgba(233, 207, 0, .18); }
+.section { margin-bottom: 2rem; }
+.card { margin: 1.25rem 0; padding: 1.25rem; border-radius: var(--radius-md); background: var(--honey-brown-very-light); }
+.btn { display: inline-block; padding: .6rem 1.2rem; border-radius: var(--radius-pill); background: var(--honey-gold); color: var(--honey-brown); font-weight: 700; text-decoration: none; }
+.muted, .secondary { color: var(--hive-brown); }
+.legal-small { font-size: .9em; opacity: .85; }
+footer { padding: 2rem 1rem 2.5rem; text-align: center; color: var(--honey-brown); font-size: .85rem; opacity: .8; }
+footer p { margin: .25rem 0; }
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .container { padding: 1rem .85rem 0; }
+  header { padding: 1.6rem 1rem 1.4rem; }
+  .brand-mark { width: 60px; height: 60px; }
+  .app-name { font-size: 1.75rem; }
+  main { padding: 1.35rem 1.1rem; border-radius: var(--radius-md); }
+  h1 { font-size: 1.45rem; }
+  .data-table { font-size: .85rem; }
+  .data-table th, .data-table td { padding: .5rem .45rem; }
+  nav a { padding: .5rem .9rem; font-size: .95rem; }
+}
+/* Bewusst KEIN Dark-Theme-Block: Die App ist light-only
+   (BeemasterTheme(darkTheme = false)), der WebView wuerde aber dem System-Darkmode
+   folgen. Ohne Block bleibt das Dokument im Beemaster-Hell-Schema. */
+</style>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="beemaster-legal-version" content="1.5">
+    <meta name="beemaster-legal-date" content="2026-12-03">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><g transform="translate(0,-28.362183)"><rect style="opacity:1;fill:#ffebb4;fill-opacity:1;stroke:#eed089;stroke-width:1.1200;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0" width="1027.7296" height="1025.6576" x="-2.0720356" y="0.41440767" transform="translate(0,28.362183)" /><path style="fill:none;stroke:#4d3b13;stroke-width:103.0734;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 279.67949,144.96004 461.96951,0 230.02567,398.43271 -230.21659,398.72895 -460.35409,0 L 50.847968,543.32695 z" /><path transform="matrix(0,45.525231,-45.525231,0,1207.3846,88.81291)" style="fill:#e9cf00;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 15.15259,15.246049 a 4.2801147,2.115459 0 1 1 -8.560229,0 4.2801147,2.115459 0 1 1 8.560229,0 z" /><path style="fill:#4d3b13;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 6.6907539,15.39364 a 1.0331311,0.88554096 0 1 1 -2.0662622,0 1.0331311,0.88554096 0 1 1 2.0662622,0 z" transform="matrix(0,45.525231,-45.525231,0,1215.2236,85.453375)" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 442.17407,670.32348 c 0,0 -75.06701,-13.55586 -82.34308,99.26431 -7.27612,112.82017 -7.27612,112.82017 -7.27612,112.82017" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 586.27854,670.32348 c 0,0 75.06701,-13.55586 82.34308,99.26431 7.27611,112.82017 7.27611,112.82017 7.27611,112.82017" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 588.24764,546.39215 c 0,0 72.63555,-23.30004 94.66999,87.58645 22.03444,110.88649 22.03444,110.88649 22.03444,110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 440.63495,546.39215 c 0,0 -72.63551,-23.30004 -94.66999,87.58645 -22.03444,110.88649 -22.03444,110.88649 -22.03444,110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7626;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 591.57372,501.70609 c 0,0 72.63555,23.30008 94.66999,-87.58645 22.03444,-110.88649 22.03444,-110.88649 22.03444,-110.88649" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.7630;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 437.27542,501.70609 c 0,0 -72.6356,23.30008 -94.67004,-87.58645 C 320.57094,303.23315 320.57094,303.23315 320.57094,303.23315" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 602.89243,588.26426 c 0,0 -85.12053,-26.10212 -182.53492,0" /><path style="fill:#4d3b13;fill-opacity:1;fill-rule:evenodd;stroke:#4d3b13;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 6.6907539,15.39364 a 1.0331311,0.88554096 0 1 1 -2.0662622,0 1.0331311,0.88554096 0 1 1 2.0662622,0 z" transform="matrix(0,45.525231,-45.525231,0,1223.0625,177.28077)" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 602.33247,472.7189 c 0,0 -85.12053,26.10212 -182.53492,0" /><path style="fill:none;stroke:#4d3b13;stroke-width:45.5252;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 603.45234,674.69363 c 0,0 -85.12053,-26.10212 -182.53491,0" /><path style="fill:none;stroke:#4d3b13;stroke-width:9.1050;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 546.63084,295.97493 c 0,0 -24.29044,-37.33921 0.81354,-72.35485 18.59815,-25.94132 28.26211,-14.86294 28.26211,-14.86294" /><path style="fill:none;stroke:#4d3b13;stroke-width:9.1050;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 488.96786,295.97493 c 0,0 24.29044,-37.33921 -0.81354,-72.35485 -18.59815,-25.94132 -28.26211,-14.86294 -28.26211,-14.86294" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.5300;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 459.4229,499.89963 c 5.52253,-177.88816 -37.63614,-39.9807 -184.68831,102.6488 -51.7562,42.1308 -54.56323,53.5187 -43.93758,91.2697 16.96589,45.1676 70.62016,-0.2341 125.99856,-19.5984 34.904,-12.2049 100.22838,-88.6947 102.62733,-174.3201 z" /><path style="fill:none;stroke:#4d3b13;stroke-width:22.5300;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" d="m 568.043,499.89963 c -5.52253,-177.88816 37.63614,-39.9807 184.68831,102.6488 51.7562,42.1308 54.56323,53.5187 43.93758,91.2697 -16.96589,45.1676 -70.62016,-0.2341 -125.99856,-19.5984 -34.904,-12.2049 -100.22838,-88.6947 -102.62733,-174.3201 z" /></g></svg></div>
+            <h1 class="app-name">Bee<span>master</span></h1>
+            <p class="subtitle">Aplikace pro včelaře</p>
+            <p class="last-updated">Zásady ochrany osobních údajů – verze 1.5 (2026-12-03)</p>
+        </header>
+
+        <div class="lang-switch"><a href="agb.html">🇩🇪 Deutsch</a> | <a href="agb_at.html">🇦🇹 Deutsch (AT)</a> | <a href="agb_hu.html">🇭🇺 Magyar</a></div>
+
+        <nav>
+            <a href="privacy_cs.html">Ochrana údajů</a>
+            <a href="agb_cs.html" class="active">VOP</a>
+            <a href="eula_cs.html">EULA</a>
+            <a href="impressum_cs.html">Poskytovatel</a>
+            <a href="konto-loeschen_cs.html">Smazání účtu</a>
+            <a href="daten-anfordern_cs.html">Vyžádání dat</a>
+        </nav>
+
+        <main>
+<h1>Všeobecné obchodní podmínky (VOP)</h1>
+
+<div class="highlight">
+<p><strong>Poskytovatel</strong></p>
+
+<p>Jens Kübler</p>
+
+<p>Max-Beckmann-Straße 39</p>
+
+<p>76227 Karlsruhe</p>
+
+<p>Spolková republika Německo</p>
+
+<p>E-mail: <a href="mailto:support@dolphincrusher.com">support@dolphincrusher.com</a></p>
+</div>
+
+<div class="highlight">
+<p><strong>Shrnutí:</strong> Aplikace je pomůckou pro vedení včelařské evidence.<br>Nenahrazuje odborné poradenství ani veterinární péči. Placené funkce se kupují<br>od společnosti Google, nikoli od poskytovatele. Používání je na vlastní odpovědnost.</p>
+</div>
+
+<h2>Čl. 1 Rozsah platnosti</h2>
+
+<ol>
+<li>Tyto všeobecné obchodní podmínky (dále jen „VOP“) upravují užívání mobilní aplikace „Beemaster“ (dále jen „aplikace“) distribuované prostřednictvím obchodu Google Play.</li>
+<li>Smluvní vztahy se řídí zákonem č. 89/2012 Sb., občanský zákoník (dále jen „OZ“). Je-li uživatel spotřebitelem, uplatní se rovněž § 1810 až § 1867 OZ a zákon č. 634/1992 Sb., o ochraně spotřebitele (dále jen „ZOS“). Právní zdroj: <a href="https://e-sbirka.gov.cz/sb/1992/634" target="_blank" rel="noopener">zákon č. 634/1992 Sb. (e-Sbírka)</a>.</li>
+<li>Odchylná ujednání uživatele se neuplatní, ledaže s nimi poskytovatel výslovně písemně souhlasil.</li>
+</ol>
+
+<h2>Čl. 2 Uzavření smlouvy</h2>
+
+<ol>
+<li>Smlouva o užívání aplikace mezi poskytovatelem a uživatelem vzniká stažením a instalací aplikace a odsouhlasením těchto VOP při prvním spuštění.</li>
+<li>Základní verze aplikace je poskytována bezplatně. Pro placené funkce platí čl. 9.</li>
+<li>Znění VOP je uživateli trvale dostupné v aplikaci v části „Právní informace“ a lze je kdykoli zobrazit a uložit.</li>
+</ol>
+
+<h2>Čl. 3 Předpoklady užívání a věková hranice</h2>
+
+<ol>
+<li>Užívání vyžaduje kompatibilní zařízení s operačním systémem Android 8.0 nebo novějším. Technické vybavení (zařízení, připojení k internetu) si zajišťuje uživatel sám.</li>
+<li><strong>Věková hranice:</strong> Aplikace není určena dětem. Nezletilí potřebují k pořízení placených funkcí souhlas zákonného zástupce (§ 31 OZ).</li>
+<li><strong>Způsobilost udělit souhlas se zpracováním osobních údajů:</strong> Je-li zpracování založeno na souhlasu, může jej v České republice samostatně udělit osoba od <strong>15 let</strong> (§ 7 zákona č. 110/2019 Sb.). U mladších osob je nutný souhlas nositele rodičovské odpovědnosti (čl. 8 GDPR).</li>
+</ol>
+
+<h2>Čl. 4 Licence a rozsah užívání</h2>
+
+<ol>
+<li>Poskytovatel uděluje uživateli nevýhradní, nepřenosné právo užívat aplikaci. Pro bezplatné základní funkce platí toto právo místně a časově neomezeně; pro placené funkce (předplatné) platí po dobu příslušného období a končí jeho uplynutím.</li>
+<li>Aplikaci lze užívat <strong>soukromě</strong> – zejména zájmovými a vedlejšími včelařskými provozy k vedení evidence vlastního chovu.</li>
+<li>Zakázáno je: rozmnožování, úprava, dekompilace, další šíření nebo poskytování podlicencí k samotné aplikaci, jakož i nabízení aplikace či jejích funkcí jako vlastní služby třetím osobám (např. další prodej, white-labeling, provoz servisního portálu). Zákonná oprávnění uživatele podle § 66 zákona č. 121/2000 Sb., autorský zákon, tím nejsou dotčena.</li>
+<li>Data pořízená uživatelem (údaje o úlech, kontrolách a výnosech) může uživatel neomezeně užívat, exportovat a předávat pro vlastní provozní účely.</li>
+</ol>
+
+<h2>Čl. 5 Povaha a omezení aplikace</h2>
+
+<ol>
+<li>Aplikace je pomůckou pro vedení evidence a <strong>nenahrazuje</strong> odborné poradenství, veterinární ošetření ani včelařské znalosti.</li>
+<li>Doporučení a údaje obsažené v aplikaci (např. léčba varroázy, pokyny ke krmení, značení matek) vycházejí z obecných standardů a mohou se místně, sezónně nebo individuálně lišit.</li>
+<li>Aplikace nerozpoznává nemoci ani zdravotní stav včel, matek či včelstev. Takové posouzení přísluší výhradně odborníkům.</li>
+<li>Aplikace nepřebírá odpovědnost za hospodářská rozhodnutí uživatele (např. sběr medu, nákup včelstev, počet úlů).</li>
+<li><strong>Předpověď pastvy</strong> (předpověď doby kvetení a nektarové snůšky) je statistický odhad založený na veřejných meteorologických a fenologických údajích (Německá meteorologická služba). Může se regionálně a v jednotlivých případech lišit o několik dní a nenahrazuje vlastní pozorování na stanovišti. Neexistuje žádná záruka, že se předpovídané doby kvetení nebo nektarové poměry skutečně naplní.</li>
+</ol>
+
+<h2>Čl. 6 Omezení odpovědnosti</h2>
+
+<p>Poskytovatel odpovídá za újmu podle § 2894 a násl. OZ. Následující omezení se<br>uplatní pouze v rozsahu, v jakém to právní předpisy připouštějí.</p>
+
+<ol>
+<li>Poskytovatel odpovídá v plném rozsahu za újmu způsobenou úmyslně nebo z hrubé nedbalosti, za újmu na životě a zdraví a v dalších případech, kdy zákon omezení odpovědnosti nepřipouští.</li>
+<li>Při prosté nedbalosti odpovídá poskytovatel pouze za porušení podstatné smluvní povinnosti, a to do výše újmy, kterou bylo možno v době uzavření smlouvy rozumně předvídat.</li>
+<li><strong>Ztráta dat:</strong> Uživatel je výslovně vyzýván k pravidelnému zálohování prostřednictvím funkce exportu. Při prosté nedbalosti a v rozsahu povoleném právními předpisy poskytovatel neodpovídá za ztrátu dat způsobenou poruchou zařízení, odinstalací aplikace nebo zásahem uživatele.</li>
+<li><strong>Včelařská rozhodnutí:</strong> Při prosté nedbalosti a v rozsahu povoleném právními předpisy poskytovatel neodpovídá za ztrátu včelstev nebo matek, neúspěšné ošetření varroázy ani za hospodářské ztráty vzniklé rozhodnutími učiněnými na základě údajů z aplikace.</li>
+<li><strong>Integrace veterinární správy:</strong> Aplikace může odkazovat na webové stránky orgánů a svazů. Údaje pocházejí z veřejně dostupných zdrojů; poskytovatel neručí za jejich aktuálnost a správnost. Odkazy nenahrazují vlastní ověření úředních požadavků.</li>
+<li>Ustanovení tohoto článku se nepoužijí v rozsahu, v jakém by odporovala § 1814 OZ (zakázaná ujednání ve spotřebitelských smlouvách).</li>
+</ol>
+
+<h2>Čl. 7 Povinnosti uživatele</h2>
+
+<ol>
+<li>Nevkládat do aplikace škodlivý obsah.</li>
+<li>Aplikaci neupravovat, neobcházet její ochranu ani do ní neoprávněně nezasahovat.</li>
+<li>Neprovádět automatizované přístupy.</li>
+<li>Chránit své přístupové údaje.</li>
+</ol>
+
+<p>Při závažném porušení může poskytovatel omezit přístup k dotčeným funkcím.</p>
+
+<h2>Čl. 8 Ochrana osobních údajů</h2>
+
+<ol>
+<li>Zásady ochrany osobních údajů jsou dostupné samostatně v části <a href="privacy_cs.html">Ochrana údajů</a> a v aplikaci.</li>
+<li>Zpracování osobních údajů probíhá na právních základech uvedených v zásadách ochrany osobních údajů (čl. 6 odst. 1 GDPR). <strong>Souhlas je vyžadován pouze tam, kde je nezbytný</strong> – zejména pro volitelné statistiky chyb a užívání. Tento souhlas je dobrovolný, vyžaduje se odděleně v nastavení aplikace a lze jej kdykoli odvolat s účinky do budoucna. Aplikaci lze bez tohoto souhlasu užívat bez omezení.</li>
+</ol>
+
+<h2>Čl. 9 Placené funkce, smluvní strana a platba</h2>
+
+<div class="warning">
+<p><strong>Kdo je vaší smluvní stranou při nákupu?</strong></p>
+
+<p>Placené funkce a předplatné nekupujete <strong>od poskytovatele</strong>, nýbrž<br>prostřednictvím obchodu Google Play. Prodávajícím a smluvní stranou kupní smlouvy je<br><strong>Google Commerce Limited</strong>, Gordon House, Barrow Street, Dublin 4, Irsko.</p>
+
+<p>Objednávkový proces, platba, vyúčtování, vrácení peněz i zákonné právo na odstoupení<br>od smlouvy se proto řídí <strong>podmínkami služby Google Play</strong> a pravidly<br>společnosti Google pro vrácení peněz. Poskytovatel nemůže platby přijímat ani vracet.</p>
+</div>
+
+<ol>
+<li>Placené funkce (např. rozšířený počet úlů, integrace veterinární správy) jsou zpoplatněny. Poskytovatel funkce technicky zajišťuje; kupní smlouva vzniká se společností Google Commerce Limited.</li>
+<li>Ceny se zobrazují v obchodě Google Play před nákupem, včetně příslušné daně z přidané hodnoty.</li>
+<li><strong>Předplatné se automaticky obnovuje</strong> vždy o zvolené období, pokud není zrušeno před koncem probíhajícího období. Zrušení se provádí ve správě předplatného v obchodě Google Play. Google informuje uživatele před každým obnovením v souladu se svými podmínkami. Zrušení je účinné ke konci již uhrazeného období; již zaplacené platby za probíhající období se poměrně nevracejí.</li>
+<li><strong>Základní kredity:</strong> Předplatné zahrnuje základní kreditní rozpočet na každé zúčtovací období (HOBBY 400, STANDARD 1 200, PREMIUM 4 000 základních kreditů měsíčně; bezplatná základní verze bez měsíčního rozpočtu obdrží jednorázově 40 uvítacích kreditů). Nevyčerpané základní kredity zůstávají jako zůstatek.</li>
+<li><strong>Jednorázové nákupy</strong> (takto označené v obchodě Play) se neobnovují a nezanikají.</li>
+<li>Zpracování plateb a vrácení peněz prostřednictvím Google Play se navíc řídí podmínkami Google Play. Vaše zákonná práva zůstávají nedotčena.</li>
+<li>Platby probíhají přes Google Play. Poskytovatel <strong>neobdrží a neuchovává žádné platební údaje</strong> (žádné údaje o kartách, účtech ani fakturační údaje).</li>
+<li><strong>Kredity (KI kredit):</strong> Pro KI funkce (zejména hlasového asistenta) může uživatel zakoupit balíčky kreditů prostřednictvím obchodu Google Play. Prodávajícím a smluvní stranou kupní smlouvy je Google (merchant of record); cena zobrazená v nákupním procesu Google včetně příslušné DPH je účtovanou cenou. <strong>Sazby spotřeby:</strong> Jeden kredit odpovídá hodnotě až 1.000 zpracovaných tokenů (orientační cena cca 5 centů). Cloudová hlasová funkce se účtuje 24 kredity za minutu; účtování probíhá po sekundách poměrnou částí (zaokrouhleno nahoru na celé kredity, nejméně 1 kredit za relaci se zvukem, 0 kreditů bez zvuku). Platí pro rozpoznávání v reálném čase i dávkové. Dotaz ve Znalostech stojí 1 kredit za dotaz. Sken účtenky stojí 1 kredit za započatou stránku, nejméně 1 kredit za sken a nejvýše 50 stran na sken a celkem nejvýše 400 stran za měsíc. Platné sazby se zobrazují v aplikaci před použitím; změny platí až po předchozím oznámení. <strong>Při změně sazby spotřeby bude váš stávající zůstatek upraven tak, aby vám z toho nevznikla žádná nevýhoda (zaokrouhleno nahoru ve váš prospěch); nové nákupy podléhají nové sazbě. Úprava stávajících kreditů bez této kompenzace je povolena pouze s výslovným souhlasem uživatele.</strong></li>
+<li><strong>Žádné propadnutí:</strong> Zakoupené kredity nepropadají, a to ani po delší nečinnosti.</li>
+<li><strong>Čerpání:</strong> Čerpání probíhá přesně na tokeny u každého požadavku KI a je zaznamenáváno na straně serveru. Nevyčerpané kredity zůstávají jako kredit.</li>
+<li><strong>Vrácení při zrušení účtu:</strong> Při zrušení účtu poskytovatel na žádost uživatele vrátí pouze zbývající zůstatek <strong>skutečně zakoupených doplňkových kreditů, které dosud nebyly vráceny ani odepsány</strong> (kreditní balíčky). Měsíční rozpočet předplatného a bezplatné kredity jsou rozpočtem pro použití a nevracejí se v hotovosti. Na pořízení kreditů se jinak vztahuje zákonné právo na odstoupení od smlouvy (viz část o právu na odstoupení).</li>
+</ol>
+
+<h2>Čl. 10 Dostupnost a změny</h2>
+
+<ol>
+<li>Poskytovatel je oprávněn aplikaci měnit, rozvíjet nebo její provoz ukončit.</li>
+<li>Podstatné změny, které zhoršují postavení uživatele, oznámí poskytovatel přiměřeně předem v aplikaci. Uživatel může v takovém případě smlouvu vypovědět.</li>
+<li><strong>Změny cen předplatného:</strong> Poskytovatel může do budoucna nabídnout nové ceny. U probíhajících předplatných se zvýšení ceny stane účinným až na konci příslušného období a pouze tehdy, pokud s ním uživatel předem výslovně souhlasí. Poskytovatel, nebo Google u předplatných zakoupených prostřednictvím Google Play, předem jasně a srozumitelně informuje uživatele o nové ceně, datu účinnosti a možnosti nesouhlasit. Pokud uživatel nesouhlasí, nová cena nebude účtována; předplatné skončí na konci aktuálního období. Snížení cen bude oznámeno; platí okamžitě pro nové nákupy a u probíhajících předplatných při příštím obnovení. Zákonná práva uživatele, zejména právo vypovědět smlouvu z vážného důvodu a práva vyplývající z příslušných právních předpisů, zůstávají nedotčena.</li>
+<li>Nevzniká nárok na trvalou dostupnost jednotlivých funkcí.</li>
+</ol>
+
+<h2>Čl. 11 Ukončení</h2>
+
+<ol>
+<li>Uživatel může užívání kdykoli ukončit odinstalováním aplikace.</li>
+<li>Předplatné se ukončuje ve správě předplatného v obchodě Google Play. Pokud uživatel nesouhlasí se zvýšením ceny, může předplatné ukončit na konci aktuálního období. U předplatných Play Google předplatné automaticky ukončí, pokud uživatel zvýšení ceny nepřijme.</li>
+<li><strong>Po skončení předplatného</strong> se používání vrací k bezplatné základní verzi. Data uložená lokálně v zařízení uživatele zůstávají čitelná a exportovatelná. Data uložená na serverech poskytovatele (zejména cloudové zálohy) se vymažou nejpozději do 30 dnů od skončení; tím nejsou dotčeny zákonné povinnosti uchovávat určité doklady (podrobnosti: zásady ochrany osobních údajů).</li>
+</ol>
+
+<h2>Čl. 12 Rozhodné právo a příslušnost soudu</h2>
+
+<ol>
+<li>Smluvní vztah se řídí právem Spolkové republiky Německo s vyloučením Úmluvy OSN o smlouvách o mezinárodní koupi zboží (CISG).</li>
+<li><strong>Ochrana spotřebitele zůstává zachována:</strong> Je-li uživatel spotřebitelem s obvyklým bydlištěm v České republice, nesmí tato volba práva vést k tomu, aby byl zbaven ochrany poskytované kogentními ustanoveními českého práva (čl. 6 odst. 2 nařízení Řím I). Uplatní se zejména § 1810 až § 1867 OZ a zákon č. 634/1992 Sb.</li>
+<li>Spotřebitel může uplatnit svá práva u soudu podle svého bydliště (čl. 17 a násl. nařízení Brusel I bis).</li>
+<li>Je-li uživatel podnikatelem, je výlučně příslušný soud v Karlsruhe (Německo).</li>
+</ol>
+
+<h2>Čl. 13 Právo na odstoupení od smlouvy (spotřebitelé)</h2>
+
+<div class="warning">
+<p><strong>Google je prodávajícím balíčku kreditů; Beemaster poskytuje digitální službu.</strong></p>
+
+<p>U nákupů provedených prostřednictvím Google Play je <strong>Google Commerce Limited</strong> prodávajícím; Google zajišťuje platbu a vrácení peněz. Poskytovatel poskytuje digitální službu a zůstává vaší smluvní stranou pro její poskytování. Vaše zákonná práva zůstávají nedotčena. Funkce odstoupení je dostupná v nastavení aplikace po celou dobu lhůty pro odstoupení.</p>
+</div>
+
+<ol>
+<li>Práva spotřebitele vyplývají z podmínek služby Google Play a z kogentních ustanovení § 1829 a násl. OZ.</li>
+<li>Odstoupení nebo žádost o vrácení peněz podejte prostřednictvím svého účtu Google (Google Play → Účet → Historie objednávek → Nahlásit problém).</li>
+<li><strong>Digitální služby a digitální obsah:</strong> U úplatné smlouvy o poskytování digitálních služeb právo na odstoupení zaniká úplným poskytnutím služby, pokud jste před zahájením poskytování výslovně požádali, aby Poskytovatel zahájil poskytování před uplynutím lhůty pro odstoupení, a potvrdili jste, že si jste vědomi toho, že právo na odstoupení zaniká úplným splněním smlouvy. Pokud odstoupíte před úplným poskytnutím, jste povinni zaplatit náhradu za plnění poskytnuté do okamžiku odstoupení. Pro digitální obsah, který není na hmotném nosiči, platí vyloučení práva na odstoupení podle § 1837 písm. l) OZ, pokud Poskytovatel zahájil plnění smlouvy, vy jste výslovně souhlasili a potvrdili jste, že si jste vědomi toho, že právo na odstoupení zaniká zahájením plnění smlouvy; náhrada za digitální obsah se neposkytuje. Způsob získání tohoto souhlasu v nákupním procesu Google Play určuje Google Play.</li>
+<li>Bezplatná základní verze aplikace je poskytována bez platební povinnosti; případ odstoupení u ní nevzniká.</li>
+</ol>
+
+<p>Pro spory týkající se služeb poskytovaných přímo poskytovatelem (užívání aplikace,<br>podpora) platí čl. 14.</p>
+
+<h2>Čl. 14 Mimosoudní řešení spotřebitelských sporů</h2>
+
+<p><strong>Mimosoudní řešení spotřebitelských sporů (ADR)</strong></p>
+
+<p>V případě, že mezi poskytovatelem a spotřebitelem vznikne spor, který se nepodaří<br>vyřešit vzájemnou dohodou, může spotřebitel podat návrh na mimosoudní řešení takového<br>sporu určenému subjektu mimosoudního řešení spotřebitelských sporů, kterým je:</p>
+
+<p><strong>Česká obchodní inspekce</strong></p>
+
+<p>Ústřední inspektorát – oddělení ADR</p>
+
+<p>Gorazdova 1969/24, 120 00 Praha 2</p>
+
+<p>E-mail: <a href="mailto:adr@coi.gov.cz">adr@coi.gov.cz</a></p>
+
+<p>Web: <a href="https://coi.gov.cz/informace-o-adr/" target="_blank" rel="noopener">coi.gov.cz/informace-o-adr/</a></p>
+
+<p class="legal-small">Dřívější evropská platforma pro řešení sporů on-line
+ (ODR) byla zrušena nařízením (EU) 2024/3228 a od 20. července 2025 není dostupná.
+</p>
+
+<p>Týká-li se spor kupní smlouvy (platba, vrácení peněz), je správným partnerem<br>Google Commerce Limited; viz čl. 9 a 13.</p>
+
+<p>Přehled příslušných subjektů ve všech členských státech EU:<br><a href="https://consumer-redress.ec.europa.eu/dispute-resolution-bodies" target="_blank" rel="noopener">consumer-redress.ec.europa.eu/dispute-resolution-bodies</a>.</p>
+
+<h2>Čl. 15 Oddělitelnost ustanovení</h2>
+
+<div class="success">
+<ol>
+<li>Je-li nebo stane-li se některé ustanovení těchto VOP neplatným nebo neúčinným, zůstávají ostatní ustanovení platná.</li>
+<li>Neplatné ustanovení se nahradí ustanovením platným, které se nejvíce blíží jeho hospodářskému účelu. Vůči spotřebiteli se však vždy použije úprava pro něj příznivější podle kogentních předpisů.</li>
+</ol>
+</div>
+
+<h2>Čl. 16 Jazyk</h2>
+
+<p>Pro uživatele s bydlištěm v České republice je závazné <strong>české znění</strong><br>těchto VOP. Německá a anglická verze slouží pro ostatní jazykové oblasti. Smlouva se<br>uzavírá v českém jazyce.</p>
+
+<h2>Čl. 17 Kontakt</h2>
+
+<p><strong>Bezpečnostní aktualizace a doba podpory (Cyber Resilience Act):</strong> Poskytovatel poskytuje bezpečnostní aktualizace aplikace k odstranění bezpečnostních zranitelností a plní požadavky nařízení (EU) 2024/2847 (Cyber Resilience Act, <a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj" target="_blank" rel="noopener">EUR-Lex</a>). Doba podpory činí nejméně pět let od uvedení příslušné verze na trh; zveřejněné bezpečnostní aktualizace zůstávají k dispozici nejméně deset let nebo do konce doby podpory. Bezpečnostní aktualizace jsou poskytovány bezplatně. Uživatelé budou informováni o konci doby podpory; předpokládané datum konce (alespoň měsíc a rok) bude uvedeno při nákupu. Zranitelnosti lze nahlásit na <a href="mailto:support@dolphincrusher.com">support@dolphincrusher.com</a>. V případě ukončení činnosti budou uživatelé a příslušné orgány dozoru nad trhem informováni předem. Podrobné bezpečnostní informace (zásady koordinovaného zveřejňování zranitelností, pokyny k bezpečnému používání) jsou k dispozici v aplikaci v části „Zabezpečení“ a na webových stránkách uvedených v právních informacích. Bezpečnostní aktualizace se bezplatně poskytují i po skončení předplatného pro aktuální verzi po dobu nejméně pěti let od uvedení na trh. EU prohlášení o shodě bude poskytnuto po dokončení posouzení shody.</p>
+
+<div class="highlight">
+<p><strong>Poskytovatel</strong></p>
+
+<p>Jens Kübler</p>
+
+<p>Max-Beckmann-Straße 39</p>
+
+<p>76227 Karlsruhe</p>
+
+<p>Spolková republika Německo</p>
+
+<p>E-mail: <a href="mailto:support@dolphincrusher.com">support@dolphincrusher.com</a></p>
+</div>
+</main>
+
+        <footer>
+            <p>Beemaster – včelaření</p>
+            <p>© 2026 Jens Kübler | <a href="agb_cs.html">VOP</a> | <a href="eula_cs.html">EULA</a> | <a href="impressum_cs.html">Poskytovatel</a></p>
+            <p>Všeobecné obchodní podmínky (VOP) Verze 2026-12-03.</p>
+        </footer>
+    </div>
+</body>
+</html>
