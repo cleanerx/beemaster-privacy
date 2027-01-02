@@ -1,6 +1,6 @@
-# Google Play Data Safety — Beemaster (v2, Stand 2026-11-23)
+# Google Play Data Safety — Beemaster (v3, Stand 2027-01-02)
 
-**Gültige Quelle:** Datenschutzerklärung **3.9 (2026-11-23)** in der App und auf
+**Gültige Quelle:** Datenschutzerklärung **1.5 (2026-12-03)** in der App und auf
 `https://beemaster-app.de/` (dieselben Texte, Render-Gate geprüft).
 **Entwickler/Kontakt:** Jens Kübler · support@dolphincrusher.com (nicht „Mike Miller" — der alte
 Bogen war veraltet).
@@ -19,10 +19,11 @@ Play-Definitionen: **„Erhoben"** = Daten verlassen das Gerät (an uns oder Auf
 
 | Play-Kategorie | Erhoben? | Weitergegeben? | Dauer | Zweck(e) |
 |---|---|---|---|---|
-| Persönliche Daten → **E-Mail** | Ja (optional, Konto) | Nein | gespeichert (bis Löschung) | App-Funktionalität, Kontoverwaltung |
+| Persönliche Daten → **E-Mail** | Ja (**erforderlich**: Konto für die erste Einrichtung) | Nein | gespeichert (bis Löschung) | App-Funktionalität, Kontoverwaltung |
 | Persönliche Daten → **Name/Anzeigename** | Ja (optional, nur Google-Sign-in) | Nein | gespeichert | App-Funktionalität |
 | App-Aktivitäten → **App-Interaktionen** | Ja (opt-in) | Nein | gespeichert (Retention 3 J) | Analyse (Fehlerbehebung) |
 | App-Aktivitäten → **App-Fehler und Diagnose** | Ja (opt-in) | Nein | gemäß Firebase-Retention | Analyse, App-Funktionalität |
+| Nutzerinhalte → **Feedback** (App-Feedback, Bewertung von KI-Antworten mit Benutzerkennung; Gesprächsverlauf nur mit Einwilligung) | Ja (optional) | Nein | gespeichert (180 Tage) | Analyse, App-Funktionalität |
 | Geräte-/sonstige **IDs** | Ja (pseudonym) | Nein | gespeichert | App-Funktionalität, Analyse, Betrugsprävention |
 | **Audio** | Ja (optional, Funktion) | Nein | **temporär** (STT/TTS-Verarbeitung) | App-Funktionalität |
 | **Fotos** | Ja (optional) | Nein | gespeichert (lokales + verschlüsseltes Cloud-Backup; Belegbilder mit Einwilligung bis 30 Tage bei Mistral AI) | App-Funktionalität |
@@ -56,7 +57,7 @@ Cloud-Backups, EU/Frankreich), **Netcup** (Hosting, DE).
 
 Pfad (neue Console): **„Mit Google Play geschützt" / App-Inhalt → Datenicherheit → Verwalten**.
 
-1. **Datenschutzrichtlinie-URL:** `https://beemaster-app.de/` (aktuelle Fassung 3.9).
+1. **Datenschutzrichtlinie-URL:** `https://beemaster-app.de/` (aktuelle Fassung 1.5).
 2. **Sammeln/Weitergeben:** „Ja, es werden Nutzerdaten erhoben und weitergegeben."
 3. **Kategorien** gemäß Tabelle oben; pro Kategorie: Typ ankreuzen, optional/erforderlich,
    temporär (nur Audio-Verarbeitung), Zweck-Tags:
@@ -85,6 +86,6 @@ Pfad (neue Console): **„Mit Google Play geschützt" / App-Inhalt → Dateniche
 
 ## 6. Nachweis
 
-- Datenschutzerklärung 3.9 (18 Sprachen): App-Assets + `https://beemaster-app.de/` (Render-Gate).
+- Datenschutzerklärung 1.5 (18 Sprachen): App-Assets + `https://beemaster-app.de/` (Render-Gate).
 - Disclosure-Gate: `beemaster-process/scripts/check-processor-disclosure.py` (Code ↔ DSE).
 - Consent-Nachweis: EULA/AGB/DSE-Akzeptanz mit Versions-Hash (Art. 7 Abs. 1).
